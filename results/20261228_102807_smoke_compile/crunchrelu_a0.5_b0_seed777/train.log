@@ -1,0 +1,11 @@
+2026-12-28 10:29:04,479 | INFO | [crunchrelu seed=777] compiling model (fullgraph=True)...
+2026-12-28 10:29:17,077 | INFO | [crunchrelu seed=777] params=6884620 (raw=6884620, act=12, dummy=0) steps=4 tokens=32768
+2026-12-28 10:29:22,618 | INFO | [crunchrelu seed=777] step=0 val_loss=9.04078 ppl=8440.39
+2026-12-28 10:29:22,641 | INFO | [crunchrelu seed=777] step=1/4 tokens=8192 train_loss=9.05231 lr=0.001 step_ms=22.050 tok/s=371512 peakMB=936.8 wall=0.0s
+2026-12-28 10:29:22,661 | INFO | [crunchrelu seed=777] step=2/4 tokens=16384 train_loss=8.48761 lr=0.001 step_ms=18.583 tok/s=440838 peakMB=989.4 wall=0.0s
+2026-12-28 10:29:22,670 | INFO | [crunchrelu seed=777] EVAL step=2 tokens=16384 val_loss=8.29021 ppl=3984.67 (8.7 ms)
+2026-12-28 10:29:22,690 | INFO | [crunchrelu seed=777] step=3/4 tokens=24576 train_loss=8.32594 lr=0.000775 step_ms=18.108 tok/s=452395 peakMB=989.4 wall=0.1s
+2026-12-28 10:29:22,710 | INFO | [crunchrelu seed=777] step=4/4 tokens=32768 train_loss=8.04284 lr=0.000325 step_ms=19.771 tok/s=414342 peakMB=989.4 wall=0.1s
+2026-12-28 10:29:22,721 | INFO | [crunchrelu seed=777] EVAL step=4 tokens=32768 val_loss=7.94066 ppl=2809.20 (9.3 ms)
+2026-12-28 10:29:22,725 | INFO | [crunchrelu seed=777] DONE final_val_loss=7.94066 tokens/s(wall)=318992 peakMB=989.4 wall=0.1s
+2026-12-28 10:29:22,725 | INFO | [crunchrelu seed=777] Crunch final params: [{'module': 'blocks.0.mlp.act', 'a': 0.4976361393928528, 'b': -0.002101813443005085, 'a_norm': 0.4976361393928528, 'b_norm': 0.002101813443005085}, {'module': 'blocks.1.mlp.act', 'a': 0.4969688057899475, 'b': -8.447133586741984e-05, 'a_norm': 0.4969688057899475, 'b_norm': 8.447133586741984e-05}, {'module': 'blocks.2.mlp.act', 'a': 0.49725762009620667, 'b': 0.0013213972561061382, 'a_norm': 0.49725762009620667, 'b_norm': 0.0013213972561061382}, {'module': 'blocks.3.mlp.act', 'a': 0.4995380640029907, 'b': -0.003025153186172247, 'a_norm': 0.4995380640029907, 'b_norm': 0.003025153186172247}, {'module': 'blocks.4.mlp.act', 'a': 0.49971896409988403, 'b': 0.0014823259552940726, 'a_norm': 0.49971896409988403, 'b_norm': 0.0014823259552940726}, {'module': 'blocks.5.mlp.act', 'a': 0.5028548240661621, 'b': 0.002663510153070092, 'a_norm': 0.5028548240661621, 'b_norm': 0.002663510153070092}]

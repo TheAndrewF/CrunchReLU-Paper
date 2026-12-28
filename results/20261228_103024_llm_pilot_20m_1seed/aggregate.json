@@ -1,0 +1,498 @@
+{
+  "created": "2026-12-28T10:37:03.877386",
+  "n_completed": 5,
+  "n_failed": 0,
+  "groups": {
+    "crunchrelu": {
+      "n_seeds": 1,
+      "seeds": [
+        1337
+      ],
+      "final_val_loss": {
+        "values": [
+          2.492583207786083
+        ],
+        "mean": 2.492583207786083,
+        "std": null,
+        "min": 2.492583207786083,
+        "max": 2.492583207786083
+      },
+      "best_val_loss": {
+        "mean": 2.492583207786083,
+        "std": null
+      },
+      "wall_tokens_per_sec": {
+        "mean": 303081.84976814437,
+        "std": null
+      },
+      "event_tokens_per_sec": {
+        "mean": 321207.23979313154,
+        "std": null
+      },
+      "event_step_ms": {
+        "mean": 25.50671864713941,
+        "std": null
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1369.52197265625,
+        "std": null
+      },
+      "total_params": 6884620,
+      "raw_params": 6884620,
+      "activation_params": 12,
+      "param_match_dummy": 0,
+      "tokens_seen": 20004864,
+      "crunch_a_mean": 0.5474276418487231,
+      "crunch_b_mean": -0.7332710673411688,
+      "crunch_a_range": [
+        -0.34362706542015076,
+        1.3160516023635864
+      ],
+      "crunch_b_range": [
+        -1.0562067031860352,
+        -0.20603832602500916
+      ]
+    },
+    "crunchrelu_fixed": {
+      "n_seeds": 1,
+      "seeds": [
+        1337
+      ],
+      "final_val_loss": {
+        "values": [
+          2.5707729533314705
+        ],
+        "mean": 2.5707729533314705,
+        "std": null,
+        "min": 2.5707729533314705,
+        "max": 2.5707729533314705
+      },
+      "best_val_loss": {
+        "mean": 2.5707729533314705,
+        "std": null
+      },
+      "wall_tokens_per_sec": {
+        "mean": 237615.89586248048,
+        "std": null
+      },
+      "event_tokens_per_sec": {
+        "mean": 252808.85444624847,
+        "std": null
+      },
+      "event_step_ms": {
+        "mean": 32.404822836944035,
+        "std": null
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1369.5107421875,
+        "std": null
+      },
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "tokens_seen": 20004864,
+      "crunch_a_mean": null,
+      "crunch_b_mean": null,
+      "crunch_a_range": null,
+      "crunch_b_range": null
+    },
+    "gelu": {
+      "n_seeds": 1,
+      "seeds": [
+        1337
+      ],
+      "final_val_loss": {
+        "values": [
+          2.305115260183811
+        ],
+        "mean": 2.305115260183811,
+        "std": null,
+        "min": 2.305115260183811,
+        "max": 2.305115260183811
+      },
+      "best_val_loss": {
+        "mean": 2.305115260183811,
+        "std": null
+      },
+      "wall_tokens_per_sec": {
+        "mean": 331190.6304475796,
+        "std": null
+      },
+      "event_tokens_per_sec": {
+        "mean": 351033.3289797309,
+        "std": null
+      },
+      "event_step_ms": {
+        "mean": 23.347245696764144,
+        "std": null
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1369.4990234375,
+        "std": null
+      },
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "tokens_seen": 20004864,
+      "crunch_a_mean": null,
+      "crunch_b_mean": null,
+      "crunch_a_range": null,
+      "crunch_b_range": null
+    },
+    "relu2": {
+      "n_seeds": 1,
+      "seeds": [
+        1337
+      ],
+      "final_val_loss": {
+        "values": [
+          2.2586258463561535
+        ],
+        "mean": 2.2586258463561535,
+        "std": null,
+        "min": 2.2586258463561535,
+        "max": 2.2586258463561535
+      },
+      "best_val_loss": {
+        "mean": 2.2586258463561535,
+        "std": null
+      },
+      "wall_tokens_per_sec": {
+        "mean": 250888.6513241669,
+        "std": null
+      },
+      "event_tokens_per_sec": {
+        "mean": 265186.5938175595,
+        "std": null
+      },
+      "event_step_ms": {
+        "mean": 30.893930363238805,
+        "std": null
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1561.4990234375,
+        "std": null
+      },
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "tokens_seen": 20004864,
+      "crunch_a_mean": null,
+      "crunch_b_mean": null,
+      "crunch_a_range": null,
+      "crunch_b_range": null
+    },
+    "silu": {
+      "n_seeds": 1,
+      "seeds": [
+        1337
+      ],
+      "final_val_loss": {
+        "values": [
+          2.418203227221966
+        ],
+        "mean": 2.418203227221966,
+        "std": null,
+        "min": 2.418203227221966,
+        "max": 2.418203227221966
+      },
+      "best_val_loss": {
+        "mean": 2.418203227221966,
+        "std": null
+      },
+      "wall_tokens_per_sec": {
+        "mean": 336210.7098623714,
+        "std": null
+      },
+      "event_tokens_per_sec": {
+        "mean": 355963.87105174636,
+        "std": null
+      },
+      "event_step_ms": {
+        "mean": 23.01715243763394,
+        "std": null
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1369.4990234375,
+        "std": null
+      },
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "tokens_seen": 20004864,
+      "crunch_a_mean": null,
+      "crunch_b_mean": null,
+      "crunch_a_range": null,
+      "crunch_b_range": null
+    }
+  },
+  "paired_deltas_vs_gelu": {
+    "crunchrelu": {
+      "n_pairs": 1,
+      "delta_vs_gelu_mean": 0.18746794760227203,
+      "delta_vs_gelu_std": null,
+      "deltas": [
+        0.18746794760227203
+      ]
+    },
+    "crunchrelu_fixed": {
+      "n_pairs": 1,
+      "delta_vs_gelu_mean": 0.2656576931476593,
+      "delta_vs_gelu_std": null,
+      "deltas": [
+        0.2656576931476593
+      ]
+    },
+    "relu2": {
+      "n_pairs": 1,
+      "delta_vs_gelu_mean": -0.0464894138276577,
+      "delta_vs_gelu_std": null,
+      "deltas": [
+        -0.0464894138276577
+      ]
+    },
+    "silu": {
+      "n_pairs": 1,
+      "delta_vs_gelu_mean": 0.1130879670381546,
+      "delta_vs_gelu_std": null,
+      "deltas": [
+        0.1130879670381546
+      ]
+    }
+  },
+  "runs": [
+    {
+      "subdir": "crunchrelu_a0.5_b0_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu",
+      "activation_label": "crunchrelu(a0=0.5,b0=0,learned)",
+      "seed": 1337,
+      "crunch_init_a": 0.5,
+      "crunch_init_b": 0.0,
+      "final_val_loss": 2.492583207786083,
+      "best_val_loss": 2.492583207786083,
+      "initial_val_loss": 9.054506063461304,
+      "final_train_loss": 2.4273044722420827,
+      "tokens_seen": 20004864,
+      "total_wall_s": 66.00482350000038,
+      "wall_tokens_per_sec": 303081.84976814437,
+      "event_step_ms_mean": 25.50671864713941,
+      "event_tokens_per_sec_mean": 321207.23979313154,
+      "peak_mem_allocated_mb": 1369.52197265625,
+      "peak_mem_reserved_mb": 1648.0,
+      "total_params": 6884620,
+      "raw_params": 6884620,
+      "activation_params": 12,
+      "param_match_dummy": 0,
+      "crunch_a_mean": 0.5474276418487231,
+      "crunch_a_min": -0.34362706542015076,
+      "crunch_a_max": 1.3160516023635864,
+      "crunch_b_mean": -0.7332710673411688,
+      "crunch_b_min": -1.0562067031860352,
+      "crunch_b_max": -0.20603832602500916,
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "a": 1.175046682357788,
+          "b": -1.0039386749267578,
+          "a_norm": 1.175046682357788,
+          "b_norm": 1.0039386749267578
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "a": 1.3160516023635864,
+          "b": -1.016262173652649,
+          "a_norm": 1.3160516023635864,
+          "b_norm": 1.016262173652649
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "a": 0.9694228172302246,
+          "b": -1.0562067031860352,
+          "a_norm": 0.9694228172302246,
+          "b_norm": 1.0562067031860352
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "a": 0.20644547045230865,
+          "b": -0.7835203409194946,
+          "a_norm": 0.20644547045230865,
+          "b_norm": 0.7835203409194946
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "a": -0.34362706542015076,
+          "b": -0.33366018533706665,
+          "a_norm": 0.34362706542015076,
+          "b_norm": 0.33366018533706665
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "a": -0.03877365589141846,
+          "b": -0.20603832602500916,
+          "a_norm": 0.03877365589141846,
+          "b_norm": 0.20603832602500916
+        }
+      ],
+      "lr": 0.001,
+      "max_tokens": 20000000,
+      "batch_size": 32,
+      "block_size": 256,
+      "compile_model": false,
+      "use_cuda_kernel": true
+    },
+    {
+      "subdir": "crunchrelu_fixed_a0.5_b0_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu_fixed",
+      "activation_label": "crunchrelu_fixed(a0=0.5,b0=0,fixed)",
+      "seed": 1337,
+      "crunch_init_a": 0.5,
+      "crunch_init_b": 0.0,
+      "final_val_loss": 2.5707729533314705,
+      "best_val_loss": 2.5707729533314705,
+      "initial_val_loss": 9.054516434669495,
+      "final_train_loss": 2.5060613495962962,
+      "tokens_seen": 20004864,
+      "total_wall_s": 84.18992310000067,
+      "wall_tokens_per_sec": 237615.89586248048,
+      "event_step_ms_mean": 32.404822836944035,
+      "event_tokens_per_sec_mean": 252808.85444624847,
+      "peak_mem_allocated_mb": 1369.5107421875,
+      "peak_mem_reserved_mb": 1684.0,
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "crunch_a_mean": null,
+      "crunch_a_min": null,
+      "crunch_a_max": null,
+      "crunch_b_mean": null,
+      "crunch_b_min": null,
+      "crunch_b_max": null,
+      "crunch_final_params": [],
+      "lr": 0.001,
+      "max_tokens": 20000000,
+      "batch_size": 32,
+      "block_size": 256,
+      "compile_model": false,
+      "use_cuda_kernel": true
+    },
+    {
+      "subdir": "gelu_seed1337",
+      "status": "completed",
+      "activation": "gelu",
+      "activation_label": "gelu",
+      "seed": 1337,
+      "crunch_init_a": 0.5,
+      "crunch_init_b": 0.0,
+      "final_val_loss": 2.305115260183811,
+      "best_val_loss": 2.305115260183811,
+      "initial_val_loss": 9.049896001815796,
+      "final_train_loss": 2.230881094932556,
+      "tokens_seen": 20004864,
+      "total_wall_s": 60.40286819999983,
+      "wall_tokens_per_sec": 331190.6304475796,
+      "event_step_ms_mean": 23.347245696764144,
+      "event_tokens_per_sec_mean": 351033.3289797309,
+      "peak_mem_allocated_mb": 1369.4990234375,
+      "peak_mem_reserved_mb": 1612.0,
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "crunch_a_mean": null,
+      "crunch_a_min": null,
+      "crunch_a_max": null,
+      "crunch_b_mean": null,
+      "crunch_b_min": null,
+      "crunch_b_max": null,
+      "crunch_final_params": [],
+      "lr": 0.001,
+      "max_tokens": 20000000,
+      "batch_size": 32,
+      "block_size": 256,
+      "compile_model": false,
+      "use_cuda_kernel": true
+    },
+    {
+      "subdir": "relu2_seed1337",
+      "status": "completed",
+      "activation": "relu2",
+      "activation_label": "relu2",
+      "seed": 1337,
+      "crunch_init_a": 0.5,
+      "crunch_init_b": 0.0,
+      "final_val_loss": 2.2586258463561535,
+      "best_val_loss": 2.2586258463561535,
+      "initial_val_loss": 9.05175256729126,
+      "final_train_loss": 2.18451460202535,
+      "tokens_seen": 20004864,
+      "total_wall_s": 79.73602590000064,
+      "wall_tokens_per_sec": 250888.6513241669,
+      "event_step_ms_mean": 30.893930363238805,
+      "event_tokens_per_sec_mean": 265186.5938175595,
+      "peak_mem_allocated_mb": 1561.4990234375,
+      "peak_mem_reserved_mb": 1856.0,
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "crunch_a_mean": null,
+      "crunch_a_min": null,
+      "crunch_a_max": null,
+      "crunch_b_mean": null,
+      "crunch_b_min": null,
+      "crunch_b_max": null,
+      "crunch_final_params": [],
+      "lr": 0.001,
+      "max_tokens": 20000000,
+      "batch_size": 32,
+      "block_size": 256,
+      "compile_model": false,
+      "use_cuda_kernel": true
+    },
+    {
+      "subdir": "silu_seed1337",
+      "status": "completed",
+      "activation": "silu",
+      "activation_label": "silu",
+      "seed": 1337,
+      "crunch_init_a": 0.5,
+      "crunch_init_b": 0.0,
+      "final_val_loss": 2.418203227221966,
+      "best_val_loss": 2.418203227221966,
+      "initial_val_loss": 9.045945644378662,
+      "final_train_loss": 2.351444885844276,
+      "tokens_seen": 20004864,
+      "total_wall_s": 59.50097189999997,
+      "wall_tokens_per_sec": 336210.7098623714,
+      "event_step_ms_mean": 23.01715243763394,
+      "event_tokens_per_sec_mean": 355963.87105174636,
+      "peak_mem_allocated_mb": 1369.4990234375,
+      "peak_mem_reserved_mb": 1648.0,
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "crunch_a_mean": null,
+      "crunch_a_min": null,
+      "crunch_a_max": null,
+      "crunch_b_mean": null,
+      "crunch_b_min": null,
+      "crunch_b_max": null,
+      "crunch_final_params": [],
+      "lr": 0.001,
+      "max_tokens": 20000000,
+      "batch_size": 32,
+      "block_size": 256,
+      "compile_model": false,
+      "use_cuda_kernel": true
+    }
+  ],
+  "failed_runs": []
+}

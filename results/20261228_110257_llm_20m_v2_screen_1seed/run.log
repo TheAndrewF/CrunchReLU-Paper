@@ -1,0 +1,10 @@
+2026-12-28 11:03:17,456 | INFO | Experiment directory: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261228_110257_llm_20m_v2_screen_1seed
+2026-12-28 11:03:17,456 | INFO | Environment: {"python": "3.12.0", "torch": "2.12.0.dev20260408+cu128", "cuda_available": true, "cuda": "12.8", "platform": "win32", "triton": "3.9.0", "gpu": "NVIDIA GeForce RTX 5060 Ti", "vram_gb": 15.9, "compute_capability": [12, 0]}
+2026-12-28 11:03:17,456 | INFO | Data: 24000000 train tokens, 2000000 val tokens, vocab=8192, tokenizer=byte-level BPE (tokenizers BPE + ByteLevel)
+2026-12-28 11:03:17,458 | INFO | === Starting run gelu_seed1337 ===
+2026-12-28 11:04:26,481 | INFO | === Finished run gelu_seed1337: val_loss=2.30550 ===
+2026-12-28 11:04:26,481 | INFO | === Starting run crunchrelu_v1_scaled_a0.5_b0_seed1337 ===
+2026-12-28 11:05:37,112 | INFO | === Finished run crunchrelu_v1_scaled_a0.5_b0_seed1337: val_loss=2.48322 ===
+2026-12-28 11:05:37,113 | INFO | === Starting run crunchrelu_v2_a0_b0_seed1337 ===
+2026-12-28 11:07:29,173 | INFO | === Finished run crunchrelu_v2_a0_b0_seed1337: val_loss=2.29383 ===
+2026-12-28 11:07:29,173 | INFO | === Starting run crunchrelu_v2_fixed_a0_b0_seed1337 ===

@@ -1,0 +1,10 @@
+{
+  "report_dir": "20261228_120322_analysis_20m_3seed_canonical_final",
+  "shape_dir": "20261228_113936_analysis_activation_shapes",
+  "n_runs": 30,
+  "run_dirs": [
+    "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_104256_llm_20m_3seed_main",
+    "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_111407_llm_20m_v2_3seed",
+    "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_113814_llm_20m_v3_3seed"
+  ]
+}

@@ -1,0 +1,28 @@
+2026-12-28 11:38:19,481 | INFO | Experiment directory: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261228_113814_llm_20m_v3_3seed
+2026-12-28 11:38:19,481 | INFO | Environment: {"python": "3.12.0", "torch": "2.12.0.dev20260408+cu128", "cuda_available": true, "cuda": "12.8", "platform": "win32", "triton": "3.9.0", "gpu": "NVIDIA GeForce RTX 5060 Ti", "vram_gb": 15.9, "compute_capability": [12, 0]}
+2026-12-28 11:38:19,481 | INFO | Data: 24000000 train tokens, 2000000 val tokens, vocab=8192, tokenizer=byte-level BPE (tokenizers BPE + ByteLevel)
+2026-12-28 11:38:19,482 | INFO | === Starting run gelu_seed1337 ===
+2026-12-28 11:39:41,525 | INFO | === Finished run gelu_seed1337: val_loss=2.30507 ===
+2026-12-28 11:39:41,527 | INFO | === Starting run gelu_seed1338 ===
+2026-12-28 11:40:41,542 | INFO | === Finished run gelu_seed1338: val_loss=2.30559 ===
+2026-12-28 11:40:41,544 | INFO | === Starting run gelu_seed1339 ===
+2026-12-28 11:41:41,497 | INFO | === Finished run gelu_seed1339: val_loss=2.30365 ===
+2026-12-28 11:41:41,498 | INFO | === Starting run relu2_seed1337 ===
+2026-12-28 11:43:02,090 | INFO | === Finished run relu2_seed1337: val_loss=2.26072 ===
+2026-12-28 11:43:02,091 | INFO | === Starting run relu2_seed1338 ===
+2026-12-28 11:44:22,370 | INFO | === Finished run relu2_seed1338: val_loss=2.24519 ===
+2026-12-28 11:44:22,371 | INFO | === Starting run relu2_seed1339 ===
+2026-12-28 11:45:42,500 | INFO | === Finished run relu2_seed1339: val_loss=2.26069 ===
+2026-12-28 11:45:42,501 | INFO | === Starting run crunchrelu_v3_a0_b0_seed1337 ===
+2026-12-28 11:47:40,097 | INFO | === Finished run crunchrelu_v3_a0_b0_seed1337: val_loss=2.25516 ===
+2026-12-28 11:47:40,098 | INFO | === Starting run crunchrelu_v3_a0_b0_seed1338 ===
+2026-12-28 11:49:37,302 | INFO | === Finished run crunchrelu_v3_a0_b0_seed1338: val_loss=2.23630 ===
+2026-12-28 11:49:37,303 | INFO | === Starting run crunchrelu_v3_a0_b0_seed1339 ===
+2026-12-28 11:51:34,408 | INFO | === Finished run crunchrelu_v3_a0_b0_seed1339: val_loss=2.25491 ===
+2026-12-28 11:51:34,409 | INFO | === Starting run crunchrelu_v3_fixed_a0_b0_seed1337 ===
+2026-12-28 11:53:24,735 | INFO | === Finished run crunchrelu_v3_fixed_a0_b0_seed1337: val_loss=2.25821 ===
+2026-12-28 11:53:24,736 | INFO | === Starting run crunchrelu_v3_fixed_a0_b0_seed1338 ===
+2026-12-28 11:55:14,075 | INFO | === Finished run crunchrelu_v3_fixed_a0_b0_seed1338: val_loss=2.24014 ===
+2026-12-28 11:55:14,077 | INFO | === Starting run crunchrelu_v3_fixed_a0_b0_seed1339 ===
+2026-12-28 11:57:04,761 | INFO | === Finished run crunchrelu_v3_fixed_a0_b0_seed1339: val_loss=2.25901 ===
+2026-12-28 11:57:04,763 | INFO | All runs done. Summary: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261228_113814_llm_20m_v3_3seed\run_summary.json

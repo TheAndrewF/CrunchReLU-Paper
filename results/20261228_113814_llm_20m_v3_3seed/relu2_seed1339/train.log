@@ -1,0 +1,17 @@
+2026-12-28 11:44:22,528 | INFO | [relu2 seed=1339] params=6884620 (raw=6884608, act=0, dummy=12) steps=2442 tokens=20004864
+2026-12-28 11:44:22,886 | INFO | [relu2 seed=1339] step=0 val_loss=9.03606 ppl=8400.63
+2026-12-28 11:44:31,005 | INFO | [relu2 seed=1339] EVAL step=250 tokens=2048000 val_loss=3.56937 ppl=35.49 (351.6 ms)
+2026-12-28 11:44:39,090 | INFO | [relu2 seed=1339] EVAL step=500 tokens=4096000 val_loss=3.03679 ppl=20.84 (354.7 ms)
+2026-12-28 11:44:47,186 | INFO | [relu2 seed=1339] EVAL step=750 tokens=6144000 val_loss=2.78999 ppl=16.28 (352.4 ms)
+2026-12-28 11:44:54,999 | INFO | [relu2 seed=1339] step=1000/2442 tokens=8192000 train_loss=3.35247 lr=0.000711 step_ms=30.766 tok/s=266266 peakMB=1561.5 wall=32.1s
+2026-12-28 11:44:55,354 | INFO | [relu2 seed=1339] EVAL step=1000 tokens=8192000 val_loss=2.62200 ppl=13.76 (352.6 ms)
+2026-12-28 11:45:03,507 | INFO | [relu2 seed=1339] EVAL step=1250 tokens=10240000 val_loss=2.50867 ppl=12.29 (354.9 ms)
+2026-12-28 11:45:11,688 | INFO | [relu2 seed=1339] EVAL step=1500 tokens=12288000 val_loss=2.42422 ppl=11.29 (353.1 ms)
+2026-12-28 11:45:19,825 | INFO | [relu2 seed=1339] EVAL step=1750 tokens=14336000 val_loss=2.35527 ppl=10.54 (351.8 ms)
+2026-12-28 11:45:27,546 | INFO | [relu2 seed=1339] step=2000/2442 tokens=16384000 train_loss=2.36396 lr=0.000177 step_ms=30.840 tok/s=265626 peakMB=1561.5 wall=64.7s
+2026-12-28 11:45:27,906 | INFO | [relu2 seed=1339] EVAL step=2000 tokens=16384000 val_loss=2.30754 ppl=10.05 (357.6 ms)
+2026-12-28 11:45:35,983 | INFO | [relu2 seed=1339] EVAL step=2250 tokens=18432000 val_loss=2.27508 ppl=9.73 (347.6 ms)
+2026-12-28 11:45:42,004 | INFO | [relu2 seed=1339] step=2442/2442 tokens=20004864 train_loss=2.20795 lr=0.0001 step_ms=30.820 tok/s=265798 peakMB=1561.5 wall=79.1s
+2026-12-28 11:45:42,363 | INFO | [relu2 seed=1339] EVAL step=2442 tokens=20004864 val_loss=2.26069 ppl=9.59 (356.8 ms)
+2026-12-28 11:45:42,366 | INFO | [relu2 seed=1339] DONE final_val_loss=2.26069 tokens/s(wall)=251707 peakMB=1561.5 wall=79.5s
+2026-12-28 11:45:42,366 | INFO | [relu2 seed=1339] Crunch final params: []

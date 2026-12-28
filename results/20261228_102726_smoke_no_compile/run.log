@@ -1,0 +1,8 @@
+2026-12-28 10:27:30,997 | INFO | Experiment directory: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261228_102726_smoke_no_compile
+2026-12-28 10:27:30,997 | INFO | Environment: {"python": "3.12.0", "torch": "2.12.0.dev20260408+cu128", "cuda_available": true, "cuda": "12.8", "platform": "win32", "triton": "3.9.0", "gpu": "NVIDIA GeForce RTX 5060 Ti", "vram_gb": 15.9, "compute_capability": [12, 0]}
+2026-12-28 10:27:30,997 | INFO | Data: 24000000 train tokens, 2000000 val tokens, vocab=8192, tokenizer=byte-level BPE (tokenizers BPE + ByteLevel)
+2026-12-28 10:27:30,999 | INFO | === Starting run gelu_seed777 ===
+2026-12-28 10:27:53,621 | INFO | === Finished run gelu_seed777: val_loss=8.13235 ===
+2026-12-28 10:27:53,622 | INFO | === Starting run crunchrelu_a0.5_b0_seed777 ===
+2026-12-28 10:27:55,123 | INFO | === Finished run crunchrelu_a0.5_b0_seed777: val_loss=8.29050 ===
+2026-12-28 10:27:55,125 | INFO | All runs done. Summary: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261228_102726_smoke_no_compile\run_summary.json

@@ -1,0 +1,6 @@
+2026-12-28 10:29:42,568 | INFO | Experiment directory: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261228_102937_probe_gelu_2m
+2026-12-28 10:29:42,568 | INFO | Environment: {"python": "3.12.0", "torch": "2.12.0.dev20260408+cu128", "cuda_available": true, "cuda": "12.8", "platform": "win32", "triton": "3.9.0", "gpu": "NVIDIA GeForce RTX 5060 Ti", "vram_gb": 15.9, "compute_capability": [12, 0]}
+2026-12-28 10:29:42,568 | INFO | Data: 24000000 train tokens, 2000000 val tokens, vocab=8192, tokenizer=byte-level BPE (tokenizers BPE + ByteLevel)
+2026-12-28 10:29:42,569 | INFO | === Starting run gelu_seed1337 ===
+2026-12-28 10:30:09,988 | INFO | === Finished run gelu_seed1337: val_loss=3.74024 ===
+2026-12-28 10:30:09,989 | INFO | All runs done. Summary: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261228_102937_probe_gelu_2m\run_summary.json

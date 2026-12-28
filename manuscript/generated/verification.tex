@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+Activation & Gate & Eager ms & vs GELU & Compile ms & vs GELU \\
+\midrule
+CrunchReLU V1 & PASS & 1.040 & 2.90$\times$ & 0.572 & 0.96$\times$ \\
+CrunchReLU V2 & PASS & 1.403 & 5.71$\times$ & 0.602 & 1.23$\times$ \\
+CrunchReLU V1$\times$0.4 & PASS & 0.663 & 2.68$\times$ & 0.552 & 1.12$\times$ \\
+CrunchReLU V3 & PASS & 1.436 & 5.83$\times$ & 0.602 & 1.23$\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Verification gate status and isolated bf16 forward+backward median latency (shape $16\times256\times1024$, 25 warmup, 100 timed iterations, CUDA events). Gate = gradcheck (fp64), range finiteness (fp32/bf16 over $[-100,100]$), and \texttt{torch.compile(fullgraph=True)} forward/backward match in fp32/bf16. Ratios use GELU measured in the same verification run; isolated latencies vary across runs. Compile numbers are isolated activation latency, not full-model training step time.}
+\label{tab:verification}
+\end{table}

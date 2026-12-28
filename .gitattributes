@@ -1,0 +1,14 @@
+# Preserve the exact bytes recorded in MANIFEST.sha256 on every platform.
+# All text files in this artifact (including results/) use LF line endings;
+# binary files are never converted.
+* text=auto eol=lf
+
+# Explicit binary formats.
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.whl binary
+*.gz binary
+*.zip binary

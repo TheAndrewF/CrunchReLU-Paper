@@ -1,0 +1,49 @@
+2026-12-28 11:02:29,978 | INFO | Run directory: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261228_110209_verify_ScaledCrunchReLUV1
+2026-12-28 11:02:29,978 | INFO | Environment: {"python_version": "3.12.0", "torch_version": "2.12.0.dev20260408+cu128", "cuda_available": true, "cuda_version": "12.8", "triton_version": "3.9.0", "device": "cuda:0", "gpu_name": "NVIDIA GeForce RTX 5060 Ti", "compute_capability": [12, 0], "total_vram_gb": 15.9, "bf16_supported": true}
+2026-12-28 11:02:29,978 | INFO | Config: shape=(16, 256, 1024), dtypes=['float32', 'bfloat16'], warmup=25, iters=100, seed=42
+2026-12-28 11:02:29,980 | INFO | === Verifying ScaledCrunchReLUV1 (params=2) ===
+2026-12-28 11:02:29,980 | WARNING | ScaledCrunchReLUV1 has 2 learnable parameter(s); remember AGENTS.md requires matching total parameter count against baselines (GELU=0, SiLU=0).
+2026-12-28 11:02:32,381 | INFO | [ScaledCrunchReLUV1] gradcheck_float64: PASS
+2026-12-28 11:02:33,079 | INFO | [ScaledCrunchReLUV1] range_finiteness_float32: PASS
+2026-12-28 11:02:37,587 | INFO | [ScaledCrunchReLUV1] torch_compile_fullgraph_float32: PASS
+2026-12-28 11:02:38,096 | INFO | [ScaledCrunchReLUV1] range_finiteness_bfloat16: PASS
+2026-12-28 11:02:39,684 | INFO | [ScaledCrunchReLUV1] torch_compile_fullgraph_bfloat16: PASS
+2026-12-28 11:02:39,684 | INFO | === Verifying GELU (params=0) ===
+2026-12-28 11:02:39,768 | INFO | [GELU] gradcheck_float64: PASS
+2026-12-28 11:02:39,770 | INFO | [GELU] range_finiteness_float32: PASS
+2026-12-28 11:02:39,831 | INFO | [GELU] torch_compile_fullgraph_float32: PASS
+2026-12-28 11:02:39,835 | INFO | [GELU] range_finiteness_bfloat16: PASS
+2026-12-28 11:02:39,883 | INFO | [GELU] torch_compile_fullgraph_bfloat16: PASS
+2026-12-28 11:02:39,883 | INFO | === Verifying SiLU (params=0) ===
+2026-12-28 11:02:39,953 | INFO | [SiLU] gradcheck_float64: PASS
+2026-12-28 11:02:39,954 | INFO | [SiLU] range_finiteness_float32: PASS
+2026-12-28 11:02:40,004 | INFO | [SiLU] torch_compile_fullgraph_float32: PASS
+2026-12-28 11:02:40,007 | INFO | [SiLU] range_finiteness_bfloat16: PASS
+2026-12-28 11:02:40,052 | INFO | [SiLU] torch_compile_fullgraph_bfloat16: PASS
+2026-12-28 11:02:44,773 | INFO | === Benchmark Summary (median ms / peak MB) ===
+2026-12-28 11:02:44,773 | INFO | ScaledCrunchReLUV1 | eager   | float32  | fwd     | median=  0.284 ms (min=  0.121, p95=  0.351) | mem=   64.9 MB | vsGELU=3.364x vsSiLU=3.325x
+2026-12-28 11:02:44,774 | INFO | GELU           | eager   | float32  | fwd     | median=  0.084 ms (min=  0.071, p95=  0.100) | mem=   48.0 MB | vsGELU=1.000x vsSiLU=0.988x
+2026-12-28 11:02:44,774 | INFO | SiLU           | eager   | float32  | fwd     | median=  0.085 ms (min=  0.070, p95=  0.141) | mem=   48.0 MB | vsGELU=1.012x vsSiLU=1.000x
+2026-12-28 11:02:44,774 | INFO | ScaledCrunchReLUV1 | eager   | float32  | fwd_bwd | median=  0.680 ms (min=  0.365, p95=  1.113) | mem=   64.0 MB | vsGELU=2.547x vsSiLU=2.638x
+2026-12-28 11:02:44,774 | INFO | GELU           | eager   | float32  | fwd_bwd | median=  0.267 ms (min=  0.098, p95=  0.468) | mem=   48.0 MB | vsGELU=1.000x vsSiLU=1.036x
+2026-12-28 11:02:44,774 | INFO | SiLU           | eager   | float32  | fwd_bwd | median=  0.258 ms (min=  0.101, p95=  0.413) | mem=   48.0 MB | vsGELU=0.966x vsSiLU=1.000x
+2026-12-28 11:02:44,774 | INFO | ScaledCrunchReLUV1 | eager   | bfloat16 | fwd     | median=  0.291 ms (min=  0.022, p95=  0.442) | mem=   32.0 MB | vsGELU=5.133x vsSiLU=2.375x
+2026-12-28 11:02:44,774 | INFO | GELU           | eager   | bfloat16 | fwd     | median=  0.057 ms (min=  0.017, p95=  0.198) | mem=   24.0 MB | vsGELU=1.000x vsSiLU=0.463x
+2026-12-28 11:02:44,774 | INFO | SiLU           | eager   | bfloat16 | fwd     | median=  0.123 ms (min=  0.015, p95=  0.232) | mem=   24.0 MB | vsGELU=2.162x vsSiLU=1.000x
+2026-12-28 11:02:44,774 | INFO | ScaledCrunchReLUV1 | eager   | bfloat16 | fwd_bwd | median=  0.663 ms (min=  0.137, p95=  0.877) | mem=   48.0 MB | vsGELU=2.680x vsSiLU=2.650x
+2026-12-28 11:02:44,774 | INFO | GELU           | eager   | bfloat16 | fwd_bwd | median=  0.247 ms (min=  0.187, p95=  0.341) | mem=   24.0 MB | vsGELU=1.000x vsSiLU=0.989x
+2026-12-28 11:02:44,774 | INFO | SiLU           | eager   | bfloat16 | fwd_bwd | median=  0.250 ms (min=  0.055, p95=  0.450) | mem=   24.0 MB | vsGELU=1.011x vsSiLU=1.000x
+2026-12-28 11:02:44,774 | INFO | ScaledCrunchReLUV1 | compile | float32  | fwd     | median=  0.156 ms (min=  0.084, p95=  0.231) | mem=   48.0 MB | vsGELU=1.031x vsSiLU=1.031x
+2026-12-28 11:02:44,774 | INFO | GELU           | compile | float32  | fwd     | median=  0.151 ms (min=  0.086, p95=  0.224) | mem=   64.0 MB | vsGELU=1.000x vsSiLU=1.000x
+2026-12-28 11:02:44,774 | INFO | SiLU           | compile | float32  | fwd     | median=  0.151 ms (min=  0.082, p95=  0.171) | mem=   64.0 MB | vsGELU=1.000x vsSiLU=1.000x
+2026-12-28 11:02:44,775 | INFO | ScaledCrunchReLUV1 | compile | float32  | fwd_bwd | median=  0.550 ms (min=  0.214, p95=  0.726) | mem=   64.0 MB | vsGELU=1.098x vsSiLU=1.111x
+2026-12-28 11:02:44,775 | INFO | GELU           | compile | float32  | fwd_bwd | median=  0.500 ms (min=  0.201, p95=  0.634) | mem=   80.0 MB | vsGELU=1.000x vsSiLU=1.012x
+2026-12-28 11:02:44,775 | INFO | SiLU           | compile | float32  | fwd_bwd | median=  0.495 ms (min=  0.215, p95=  0.598) | mem=   80.0 MB | vsGELU=0.988x vsSiLU=1.000x
+2026-12-28 11:02:44,775 | INFO | ScaledCrunchReLUV1 | compile | bfloat16 | fwd     | median=  0.153 ms (min=  0.078, p95=  0.225) | mem=   24.0 MB | vsGELU=1.048x vsSiLU=1.034x
+2026-12-28 11:02:44,775 | INFO | GELU           | compile | bfloat16 | fwd     | median=  0.146 ms (min=  0.017, p95=  0.171) | mem=   32.0 MB | vsGELU=1.000x vsSiLU=0.987x
+2026-12-28 11:02:44,775 | INFO | SiLU           | compile | bfloat16 | fwd     | median=  0.148 ms (min=  0.078, p95=  0.185) | mem=   32.0 MB | vsGELU=1.013x vsSiLU=1.000x
+2026-12-28 11:02:44,775 | INFO | ScaledCrunchReLUV1 | compile | bfloat16 | fwd_bwd | median=  0.552 ms (min=  0.215, p95=  0.708) | mem=   32.0 MB | vsGELU=1.119x vsSiLU=0.940x
+2026-12-28 11:02:44,775 | INFO | GELU           | compile | bfloat16 | fwd_bwd | median=  0.493 ms (min=  0.376, p95=  0.603) | mem=   40.0 MB | vsGELU=1.000x vsSiLU=0.840x
+2026-12-28 11:02:44,775 | INFO | SiLU           | compile | bfloat16 | fwd_bwd | median=  0.587 ms (min=  0.265, p95=  0.851) | mem=   40.0 MB | vsGELU=1.190x vsSiLU=1.000x
+2026-12-28 11:02:44,775 | INFO | Verification status: ALL PASSED
+2026-12-28 11:02:44,775 | INFO | Artifacts saved to: C:\Users\Andrew\Desktop\Andrew's AI research\results\20261228_110209_verify_ScaledCrunchReLUV1

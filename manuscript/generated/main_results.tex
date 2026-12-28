@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Activation & Final val loss & $\Delta$ vs GELU & $\Delta$ vs ReLU$^2$ & ms/step & Peak MB \\
+\midrule
+GELU & 2.3055 $\pm$ 0.0008 & -- & +0.0491 $\pm$ 0.0074 & 23.03 & 1369.5 \\
+SiLU & 2.4207 $\pm$ 0.0046 & +0.1152 $\pm$ 0.0044 & +0.1642 $\pm$ 0.0101 & 23.09 & 1369.5 \\
+ReLU$^2$ & 2.2564 $\pm$ 0.0081 & -0.0491 $\pm$ 0.0074 & -- & 30.82 & 1561.5 \\
+V1 (learned) & 2.5024 $\pm$ 0.0052 & +0.1969 $\pm$ 0.0060 & +0.2460 $\pm$ 0.0130 & 25.89 & 1369.5 \\
+V1 (fixed) & 2.5652 $\pm$ 0.0080 & +0.2597 $\pm$ 0.0073 & +0.3088 $\pm$ 0.0005 & 32.46 & 1369.5 \\
+V1$\times$0.4 (learned) & 2.4709 $\pm$ 0.0024 & +0.1654 $\pm$ 0.0029 & +0.2145 $\pm$ 0.0102 & 26.18 & 1369.5 \\
+V2 (learned) & 2.3026 $\pm$ 0.0049 & -0.0029 $\pm$ 0.0044 & +0.0462 $\pm$ 0.0086 & 42.97 & 1849.5 \\
+V2 (fixed) & 2.3106 $\pm$ 0.0076 & +0.0051 $\pm$ 0.0072 & +0.0542 $\pm$ 0.0100 & 39.86 & 1753.5 \\
+V3 (learned) & 2.2488 $\pm$ 0.0108 & -0.0567 $\pm$ 0.0101 & -0.0076 $\pm$ 0.0035 & 45.29 & 1849.5 \\
+V3 (fixed) & 2.2525 $\pm$ 0.0107 & -0.0531 $\pm$ 0.0099 & -0.0040 $\pm$ 0.0037 & 42.49 & 1753.5 \\
+\bottomrule
+\end{tabular}
+\caption{Matched 20M-token GPT pretraining results (mean $\pm$ sample std over 3 seeds). Lower loss is better; deltas are paired by seed. V1/V2/V3 abbreviate CrunchReLU variants, and V1$\times$0.4 is the scaled control. Source report: \texttt{20261228\_120322\_analysis\_20m\_3seed\_canonical\_final}/.}
+\label{tab:main-results}
+\end{table}

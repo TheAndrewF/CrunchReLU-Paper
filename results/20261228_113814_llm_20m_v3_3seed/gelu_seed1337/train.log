@@ -1,0 +1,17 @@
+2026-12-28 11:38:41,381 | INFO | [gelu seed=1337] params=6884620 (raw=6884608, act=0, dummy=12) steps=2442 tokens=20004864
+2026-12-28 11:38:41,672 | INFO | [gelu seed=1337] step=0 val_loss=9.04990 ppl=8517.65
+2026-12-28 11:38:47,781 | INFO | [gelu seed=1337] EVAL step=250 tokens=2048000 val_loss=3.62545 ppl=37.54 (272.8 ms)
+2026-12-28 11:38:53,884 | INFO | [gelu seed=1337] EVAL step=500 tokens=4096000 val_loss=3.11990 ppl=22.64 (271.9 ms)
+2026-12-28 11:39:00,018 | INFO | [gelu seed=1337] EVAL step=750 tokens=6144000 val_loss=2.87043 ppl=17.64 (294.6 ms)
+2026-12-28 11:39:05,831 | INFO | [gelu seed=1337] step=1000/2442 tokens=8192000 train_loss=3.41516 lr=0.000711 step_ms=23.087 tok/s=354834 peakMB=1369.5 wall=24.2s
+2026-12-28 11:39:06,101 | INFO | [gelu seed=1337] EVAL step=1000 tokens=8192000 val_loss=2.69651 ppl=14.83 (267.2 ms)
+2026-12-28 11:39:12,215 | INFO | [gelu seed=1337] EVAL step=1250 tokens=10240000 val_loss=2.57656 ppl=13.15 (274.9 ms)
+2026-12-28 11:39:18,313 | INFO | [gelu seed=1337] EVAL step=1500 tokens=12288000 val_loss=2.47699 ppl=11.91 (267.3 ms)
+2026-12-28 11:39:24,414 | INFO | [gelu seed=1337] EVAL step=1750 tokens=14336000 val_loss=2.41011 ppl=11.14 (275.1 ms)
+2026-12-28 11:39:30,240 | INFO | [gelu seed=1337] step=2000/2442 tokens=16384000 train_loss=2.43092 lr=0.000177 step_ms=23.089 tok/s=354801 peakMB=1369.5 wall=48.6s
+2026-12-28 11:39:30,526 | INFO | [gelu seed=1337] EVAL step=2000 tokens=16384000 val_loss=2.35661 ppl=10.56 (283.7 ms)
+2026-12-28 11:39:36,624 | INFO | [gelu seed=1337] EVAL step=2250 tokens=18432000 val_loss=2.32062 ppl=10.18 (272.8 ms)
+2026-12-28 11:39:41,132 | INFO | [gelu seed=1337] step=2442/2442 tokens=20004864 train_loss=2.25018 lr=0.0001 step_ms=23.140 tok/s=354015 peakMB=1369.5 wall=59.5s
+2026-12-28 11:39:41,402 | INFO | [gelu seed=1337] EVAL step=2442 tokens=20004864 val_loss=2.30507 ppl=10.02 (268.3 ms)
+2026-12-28 11:39:41,404 | INFO | [gelu seed=1337] DONE final_val_loss=2.30507 tokens/s(wall)=334927 peakMB=1369.5 wall=59.7s
+2026-12-28 11:39:41,404 | INFO | [gelu seed=1337] Crunch final params: []

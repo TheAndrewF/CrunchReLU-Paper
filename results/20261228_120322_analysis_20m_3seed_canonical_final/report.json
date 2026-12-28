@@ -1,0 +1,1331 @@
+{
+  "created": "2026-12-28T12:03:22.732405",
+  "run_dirs": [
+    "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_104256_llm_20m_3seed_main",
+    "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_111407_llm_20m_v2_3seed",
+    "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_113814_llm_20m_v3_3seed"
+  ],
+  "n_runs": 30,
+  "groups": {
+    "gelu": {
+      "display": "GELU",
+      "n_seeds": 3,
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "source_runs": [
+        "20261228_104256_llm_20m_3seed_main/gelu_seed1337",
+        "20261228_104256_llm_20m_3seed_main/gelu_seed1338",
+        "20261228_104256_llm_20m_3seed_main/gelu_seed1339"
+      ],
+      "final_val_loss": {
+        "values": [
+          2.3057436011731625,
+          2.30464843288064,
+          2.306139886379242
+        ],
+        "mean": 2.305510640144348,
+        "std": 0.0007725357696137055,
+        "min": 2.30464843288064,
+        "max": 2.306139886379242
+      },
+      "best_val_loss": {
+        "mean": 2.305510640144348,
+        "std": 0.0007725357696137055
+      },
+      "event_step_ms": {
+        "mean": 23.027375506522162,
+        "std": 0.1721009474170395
+      },
+      "event_tokens_per_sec": {
+        "mean": 355850.5153747285,
+        "std": 2657.821315727806
+      },
+      "wall_tokens_per_sec": {
+        "mean": 335813.77784443507,
+        "std": 2805.0891427849792
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1369.4990234375,
+        "std": 0.0
+      },
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "tokens_seen": 20004864,
+      "use_cuda_kernel": true,
+      "compile_model": false,
+      "learned_a_by_layer": null,
+      "learned_b_by_layer": null
+    },
+    "silu": {
+      "display": "SiLU",
+      "n_seeds": 3,
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "source_runs": [
+        "20261228_104256_llm_20m_3seed_main/silu_seed1337",
+        "20261228_104256_llm_20m_3seed_main/silu_seed1338",
+        "20261228_104256_llm_20m_3seed_main/silu_seed1339"
+      ],
+      "final_val_loss": {
+        "values": [
+          2.41618050634861,
+          2.4204708337783813,
+          2.4253699854016304
+        ],
+        "mean": 2.420673775176207,
+        "std": 0.004598099631879367,
+        "min": 2.41618050634861,
+        "max": 2.4253699854016304
+      },
+      "best_val_loss": {
+        "mean": 2.420673775176207,
+        "std": 0.004598099631879367
+      },
+      "event_step_ms": {
+        "mean": 23.091031058200453,
+        "std": 0.07634260358144782
+      },
+      "event_tokens_per_sec": {
+        "mean": 354796.46774082165,
+        "std": 1155.5113488758705
+      },
+      "wall_tokens_per_sec": {
+        "mean": 334809.27436959354,
+        "std": 1059.016214705928
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1369.4990234375,
+        "std": 0.0
+      },
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "tokens_seen": 20004864,
+      "use_cuda_kernel": true,
+      "compile_model": false,
+      "learned_a_by_layer": null,
+      "learned_b_by_layer": null
+    },
+    "relu2": {
+      "display": "ReLU\u00b2",
+      "n_seeds": 3,
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "source_runs": [
+        "20261228_104256_llm_20m_3seed_main/relu2_seed1337",
+        "20261228_104256_llm_20m_3seed_main/relu2_seed1338",
+        "20261228_104256_llm_20m_3seed_main/relu2_seed1339"
+      ],
+      "final_val_loss": {
+        "values": [
+          2.262955393642187,
+          2.2473928816616535,
+          2.2589386105537415
+        ],
+        "mean": 2.2564289619525275,
+        "std": 0.008079090101134214,
+        "min": 2.2473928816616535,
+        "max": 2.262955393642187
+      },
+      "best_val_loss": {
+        "mean": 2.2564289619525275,
+        "std": 0.008079090101134214
+      },
+      "event_step_ms": {
+        "mean": 30.815737236038085,
+        "std": 0.1013454076408385
+      },
+      "event_tokens_per_sec": {
+        "mean": 265874.58219794935,
+        "std": 888.427132653604
+      },
+      "wall_tokens_per_sec": {
+        "mean": 251602.57159712844,
+        "std": 722.1203708274049
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1561.4990234375,
+        "std": 0.0
+      },
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "tokens_seen": 20004864,
+      "use_cuda_kernel": true,
+      "compile_model": false,
+      "learned_a_by_layer": null,
+      "learned_b_by_layer": null
+    },
+    "crunchrelu": {
+      "display": "CrunchReLU V1 (learned)",
+      "n_seeds": 3,
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "source_runs": [
+        "20261228_104256_llm_20m_3seed_main/crunchrelu_a0.5_b0_seed1337",
+        "20261228_104256_llm_20m_3seed_main/crunchrelu_a0.5_b0_seed1338",
+        "20261228_104256_llm_20m_3seed_main/crunchrelu_a0.5_b0_seed1339"
+      ],
+      "final_val_loss": {
+        "values": [
+          2.500457748770714,
+          2.508359558880329,
+          2.4984880089759827
+        ],
+        "mean": 2.5024351055423417,
+        "std": 0.0052243974992556026,
+        "min": 2.4984880089759827,
+        "max": 2.508359558880329
+      },
+      "best_val_loss": {
+        "mean": 2.5024351055423417,
+        "std": 0.0052243974992556026
+      },
+      "event_step_ms": {
+        "mean": 25.893639543371858,
+        "std": 0.045665916800409545
+      },
+      "event_tokens_per_sec": {
+        "mean": 316415.82992168167,
+        "std": 577.4775705353147
+      },
+      "wall_tokens_per_sec": {
+        "mean": 298620.6303793839,
+        "std": 764.9311597722939
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1369.52197265625,
+        "std": 0.0
+      },
+      "total_params": 6884620,
+      "raw_params": 6884620,
+      "activation_params": 12,
+      "param_match_dummy": 0,
+      "tokens_seen": 20004864,
+      "use_cuda_kernel": true,
+      "compile_model": false,
+      "learned_a_by_layer": {
+        "mean": [
+          1.174502690633138,
+          1.3676789999008179,
+          0.9952372908592224,
+          -0.02302302544315656,
+          -0.3628527720769246,
+          0.02313840133138001
+        ],
+        "std": [
+          0.053561496870909706,
+          0.03590691366886333,
+          0.05625807300604642,
+          0.1132188788493453,
+          0.01915752515125676,
+          0.01872922366355037
+        ],
+        "per_seed": [
+          [
+            1.210701584815979,
+            1.3762928247451782,
+            0.9350009560585022,
+            0.037751954048871994,
+            -0.34410569071769714,
+            0.003434838494285941
+          ],
+          [
+            1.1129744052886963,
+            1.3282486200332642,
+            1.0464186668395996,
+            0.04683077335357666,
+            -0.3823959231376648,
+            0.025269364938139915
+          ],
+          [
+            1.1998320817947388,
+            1.3984955549240112,
+            1.0042922496795654,
+            -0.15365180373191833,
+            -0.362056702375412,
+            0.04071100056171417
+          ]
+        ]
+      },
+      "learned_b_by_layer": {
+        "mean": [
+          -0.9873701333999634,
+          -1.0332221587498982,
+          -1.0238646467526753,
+          -0.7089324792226156,
+          -0.38108013073603314,
+          -0.21154700219631195
+        ],
+        "std": [
+          0.05751004430702606,
+          0.044250091205325096,
+          0.04132470390542041,
+          0.056961829083188364,
+          0.06917115439166342,
+          0.0032041278492174856
+        ],
+        "per_seed": [
+          [
+            -1.0244115591049194,
+            -0.9966011047363281,
+            -1.0072063207626343,
+            -0.6525952219963074,
+            -0.32213491201400757,
+            -0.2093823105096817
+          ],
+          [
+            -0.9211173057556152,
+            -1.0823911428451538,
+            -1.0709185600280762,
+            -0.7664989829063416,
+            -0.36387571692466736,
+            -0.21003088355064392
+          ],
+          [
+            -1.0165815353393555,
+            -1.020674228668213,
+            -0.9934690594673157,
+            -0.7077032327651978,
+            -0.45722976326942444,
+            -0.21522781252861023
+          ]
+        ]
+      }
+    },
+    "crunchrelu_fixed": {
+      "display": "CrunchReLU V1 (fixed)",
+      "n_seeds": 3,
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "source_runs": [
+        "20261228_104256_llm_20m_3seed_main/crunchrelu_fixed_a0.5_b0_seed1337",
+        "20261228_104256_llm_20m_3seed_main/crunchrelu_fixed_a0.5_b0_seed1338",
+        "20261228_104256_llm_20m_3seed_main/crunchrelu_fixed_a0.5_b0_seed1339"
+      ],
+      "final_val_loss": {
+        "values": [
+          2.571186065673828,
+          2.5561435148119926,
+          2.568249061703682
+        ],
+        "mean": 2.565192880729834,
+        "std": 0.007973378563470341,
+        "min": 2.5561435148119926,
+        "max": 2.571186065673828
+      },
+      "best_val_loss": {
+        "mean": 2.565192880729834,
+        "std": 0.007973378563470341
+      },
+      "event_step_ms": {
+        "mean": 32.460711205396706,
+        "std": 0.18132557751041858
+      },
+      "event_tokens_per_sec": {
+        "mean": 252438.4042902824,
+        "std": 1479.9376560102473
+      },
+      "wall_tokens_per_sec": {
+        "mean": 237423.75013954044,
+        "std": 1315.4751304822223
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1369.5107421875,
+        "std": 0.0
+      },
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "tokens_seen": 20004864,
+      "use_cuda_kernel": true,
+      "compile_model": false,
+      "learned_a_by_layer": null,
+      "learned_b_by_layer": null
+    },
+    "crunchrelu_v1_scaled": {
+      "display": "CrunchReLU V1 \u00d70.4 (learned)",
+      "n_seeds": 3,
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "source_runs": [
+        "20261228_111407_llm_20m_v2_3seed/crunchrelu_v1_scaled_a0.5_b0_seed1337",
+        "20261228_111407_llm_20m_v2_3seed/crunchrelu_v1_scaled_a0.5_b0_seed1338",
+        "20261228_111407_llm_20m_v2_3seed/crunchrelu_v1_scaled_a0.5_b0_seed1339"
+      ],
+      "final_val_loss": {
+        "values": [
+          2.4682236462831497,
+          2.47292073816061,
+          2.4716922491788864
+        ],
+        "mean": 2.470945544540882,
+        "std": 0.002435948252455121,
+        "min": 2.4682236462831497,
+        "max": 2.47292073816061
+      },
+      "best_val_loss": {
+        "mean": 2.470945544540882,
+        "std": 0.002435948252455121
+      },
+      "event_step_ms": {
+        "mean": 26.179144636217462,
+        "std": 0.0618043965882766
+      },
+      "event_tokens_per_sec": {
+        "mean": 312924.4044823995,
+        "std": 737.6440092381034
+      },
+      "wall_tokens_per_sec": {
+        "mean": 295932.7938257002,
+        "std": 67.96834072405306
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1369.52197265625,
+        "std": 0.0
+      },
+      "total_params": 6884620,
+      "raw_params": 6884620,
+      "activation_params": 12,
+      "param_match_dummy": 0,
+      "tokens_seen": 20004864,
+      "use_cuda_kernel": true,
+      "compile_model": false,
+      "learned_a_by_layer": {
+        "mean": [
+          1.236334999402364,
+          1.3500447670618694,
+          1.0402149359385173,
+          0.2237055649360021,
+          -0.309334139029185,
+          0.21131703505913416
+        ],
+        "std": [
+          0.055667869934102075,
+          0.07364446181076052,
+          0.08229702188031006,
+          0.3306151160829194,
+          0.05763080709259836,
+          0.08254243662915611
+        ],
+        "per_seed": [
+          [
+            1.2993288040161133,
+            1.35417902469635,
+            0.9780328273773193,
+            0.4568251073360443,
+            -0.2758767008781433,
+            0.11938571184873581
+          ],
+          [
+            1.1937589645385742,
+            1.2744202613830566,
+            1.0090738534927368,
+            0.3689621686935425,
+            -0.3758801221847534,
+            0.2790709435939789
+          ],
+          [
+            1.2159172296524048,
+            1.4215350151062012,
+            1.1335381269454956,
+            -0.1546705812215805,
+            -0.2762455940246582,
+            0.2354944497346878
+          ]
+        ]
+      },
+      "learned_b_by_layer": {
+        "mean": [
+          -0.9529502590497335,
+          -0.9556343952814738,
+          -1.00394606590271,
+          -0.7549737095832825,
+          -0.4535464942455292,
+          -0.23937700192133585
+        ],
+        "std": [
+          0.05851922784278447,
+          0.026561770691284174,
+          0.05432983952345711,
+          0.10154916312660464,
+          0.08773545298031203,
+          0.02125607864169121
+        ],
+        "per_seed": [
+          [
+            -1.0052274465560913,
+            -0.9277155995368958,
+            -1.0539896488189697,
+            -0.727380633354187,
+            -0.4125606417655945,
+            -0.21546971797943115
+          ],
+          [
+            -0.889733076095581,
+            -0.9805907607078552,
+            -1.011687994003296,
+            -0.8674677610397339,
+            -0.3938045799732208,
+            -0.24651896953582764
+          ],
+          [
+            -0.9638902544975281,
+            -0.9585968255996704,
+            -0.9461605548858643,
+            -0.6700727343559265,
+            -0.5542742609977722,
+            -0.2561423182487488
+          ]
+        ]
+      }
+    },
+    "crunchrelu_v2": {
+      "display": "CrunchReLU V2 (learned)",
+      "n_seeds": 3,
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "source_runs": [
+        "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_a0_b0_seed1337",
+        "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_a0_b0_seed1338",
+        "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_a0_b0_seed1339"
+      ],
+      "final_val_loss": {
+        "values": [
+          2.2993809953331947,
+          2.300262190401554,
+          2.308192018419504
+        ],
+        "mean": 2.3026117347180843,
+        "std": 0.004852710668108503,
+        "min": 2.2993809953331947,
+        "max": 2.308192018419504
+      },
+      "best_val_loss": {
+        "mean": 2.3026117347180843,
+        "std": 0.004852710668108503
+      },
+      "event_step_ms": {
+        "mean": 42.966632190497215,
+        "std": 0.31645927556159464
+      },
+      "event_tokens_per_sec": {
+        "mean": 190670.18294577976,
+        "std": 1407.05472768141
+      },
+      "wall_tokens_per_sec": {
+        "mean": 181648.76459870776,
+        "std": 1398.7870945440595
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1849.52783203125,
+        "std": 0.0
+      },
+      "total_params": 6884620,
+      "raw_params": 6884620,
+      "activation_params": 12,
+      "param_match_dummy": 0,
+      "tokens_seen": 20004864,
+      "use_cuda_kernel": true,
+      "compile_model": false,
+      "learned_a_by_layer": {
+        "mean": [
+          -0.3468075692653656,
+          -0.2964797914028168,
+          -0.40943723917007446,
+          -0.5915761391321818,
+          -0.6510645349820455,
+          -0.5390177170435587
+        ],
+        "std": [
+          0.02014008143332618,
+          0.05679074846509617,
+          0.07529532004554018,
+          0.027256802252761392,
+          0.010421547606547019,
+          0.02085600926428851
+        ],
+        "per_seed": [
+          [
+            -0.3363216817378998,
+            -0.24200010299682617,
+            -0.354041188955307,
+            -0.5944607853889465,
+            -0.6463979482650757,
+            -0.5330625772476196
+          ],
+          [
+            -0.370027095079422,
+            -0.2921101152896881,
+            -0.3791021406650543,
+            -0.6172758936882019,
+            -0.6437917947769165,
+            -0.562203586101532
+          ],
+          [
+            -0.334073930978775,
+            -0.35532915592193604,
+            -0.49516838788986206,
+            -0.562991738319397,
+            -0.6630038619041443,
+            -0.5217869877815247
+          ]
+        ]
+      },
+      "learned_b_by_layer": {
+        "mean": [
+          -0.015504982632895311,
+          -0.002527541907814642,
+          -0.007602022572730978,
+          -0.0251484668503205,
+          -0.055864110589027405,
+          -0.07872192313273747
+        ],
+        "std": [
+          0.025299353867804887,
+          0.0016729282818825515,
+          0.004803473143962878,
+          0.004199322921131258,
+          0.0008676052495393039,
+          0.0024849250391754223
+        ],
+        "per_seed": [
+          [
+            -0.028043728321790695,
+            -0.0006804991280660033,
+            -0.003319608746096492,
+            -0.029933039098978043,
+            -0.05610809847712517,
+            -0.07735981792211533
+          ],
+          [
+            -0.03208604082465172,
+            -0.0029611513018608093,
+            -0.006690517067909241,
+            -0.02207411453127861,
+            -0.0549006350338459,
+            -0.07721588760614395
+          ],
+          [
+            0.013614821247756481,
+            -0.003940975293517113,
+            -0.012795941904187202,
+            -0.02343824692070484,
+            -0.056583598256111145,
+            -0.08159006386995316
+          ]
+        ]
+      }
+    },
+    "crunchrelu_v2_fixed": {
+      "display": "CrunchReLU V2 (fixed)",
+      "n_seeds": 3,
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "source_runs": [
+        "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_fixed_a0_b0_seed1337",
+        "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_fixed_a0_b0_seed1338",
+        "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_fixed_a0_b0_seed1339"
+      ],
+      "final_val_loss": {
+        "values": [
+          2.3055796958506107,
+          2.306937202811241,
+          2.3194062374532223
+        ],
+        "mean": 2.3106410453716912,
+        "std": 0.007621164639124316,
+        "min": 2.3055796958506107,
+        "max": 2.3194062374532223
+      },
+      "best_val_loss": {
+        "mean": 2.3106410453716912,
+        "std": 0.007621164639124316
+      },
+      "event_step_ms": {
+        "mean": 39.861170545583754,
+        "std": 0.07989471432708631
+      },
+      "event_tokens_per_sec": {
+        "mean": 205516.09957906636,
+        "std": 409.45965353892467
+      },
+      "wall_tokens_per_sec": {
+        "mean": 193845.713332606,
+        "std": 149.07902794578985
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1753.5107421875,
+        "std": 0.0
+      },
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "tokens_seen": 20004864,
+      "use_cuda_kernel": true,
+      "compile_model": false,
+      "learned_a_by_layer": null,
+      "learned_b_by_layer": null
+    },
+    "crunchrelu_v3": {
+      "display": "CrunchReLU V3 (learned)",
+      "n_seeds": 3,
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "source_runs": [
+        "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_a0_b0_seed1337",
+        "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_a0_b0_seed1338",
+        "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_a0_b0_seed1339"
+      ],
+      "final_val_loss": {
+        "values": [
+          2.255155738443136,
+          2.2363013848662376,
+          2.2549066096544266
+        ],
+        "mean": 2.2487879109879336,
+        "std": 0.010814366242604572,
+        "min": 2.2363013848662376,
+        "max": 2.255155738443136
+      },
+      "best_val_loss": {
+        "mean": 2.2487879109879336,
+        "std": 0.010814366242604572
+      },
+      "event_step_ms": {
+        "mean": 45.285963237431616,
+        "std": 0.040247905084052224
+      },
+      "event_tokens_per_sec": {
+        "mean": 180895.21413308417,
+        "std": 160.50177362810996
+      },
+      "wall_tokens_per_sec": {
+        "mean": 171718.00716365743,
+        "std": 397.6660523440572
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1849.52783203125,
+        "std": 0.0
+      },
+      "total_params": 6884620,
+      "raw_params": 6884620,
+      "activation_params": 12,
+      "param_match_dummy": 0,
+      "tokens_seen": 20004864,
+      "use_cuda_kernel": true,
+      "compile_model": false,
+      "learned_a_by_layer": {
+        "mean": [
+          -0.134869654973348,
+          -0.0009930615002910297,
+          -0.02497342973947525,
+          -0.2456583579381307,
+          -0.2926979164282481,
+          -0.2555785874525706
+        ],
+        "std": [
+          0.01739552343301619,
+          0.02775582380190962,
+          0.04523590884583372,
+          0.0201302523317447,
+          0.010565127038467743,
+          0.003909904355704228
+        ],
+        "per_seed": [
+          [
+            -0.14508837461471558,
+            -0.03232329711318016,
+            0.023628320544958115,
+            -0.22426044940948486,
+            -0.3028298318386078,
+            -0.2552090883255005
+          ],
+          [
+            -0.11478406190872192,
+            0.020519962534308434,
+            -0.06584807485342026,
+            -0.26422014832496643,
+            -0.29351669549942017,
+            -0.25966012477874756
+          ],
+          [
+            -0.14473652839660645,
+            0.008824150077998638,
+            -0.03270053490996361,
+            -0.2484944760799408,
+            -0.2817472219467163,
+            -0.25186654925346375
+          ]
+        ]
+      },
+      "learned_b_by_layer": {
+        "mean": [
+          0.024499887290100258,
+          -0.010028672967261324,
+          -0.0049079028734316426,
+          -0.0014893144834786654,
+          -0.050813558200995125,
+          -0.10039784510930379
+        ],
+        "std": [
+          0.013346567129105097,
+          0.010515867612264498,
+          0.009412231695507162,
+          0.0065800632905431726,
+          0.01643090331357523,
+          0.020491474064774688
+        ],
+        "per_seed": [
+          [
+            0.02878902480006218,
+            -0.0214217659085989,
+            -0.0007401858456432819,
+            -0.007293200120329857,
+            -0.033939898014068604,
+            -0.1240130066871643
+          ],
+          [
+            0.035174574702978134,
+            -0.000694607209879905,
+            -0.015684442594647408,
+            -0.002833948703482747,
+            -0.05173811316490173,
+            -0.08987230062484741
+          ],
+          [
+            0.009536062367260456,
+            -0.007969645783305168,
+            0.001700919819995761,
+            0.005659205373376608,
+            -0.06676266342401505,
+            -0.08730822801589966
+          ]
+        ]
+      }
+    },
+    "crunchrelu_v3_fixed": {
+      "display": "CrunchReLU V3 (fixed)",
+      "n_seeds": 3,
+      "seeds": [
+        1337,
+        1338,
+        1339
+      ],
+      "source_runs": [
+        "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_fixed_a0_b0_seed1337",
+        "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_fixed_a0_b0_seed1338",
+        "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_fixed_a0_b0_seed1339"
+      ],
+      "final_val_loss": {
+        "values": [
+          2.2582135275006294,
+          2.240140289068222,
+          2.259006477892399
+        ],
+        "mean": 2.2524534314870834,
+        "std": 0.010670862184065755,
+        "min": 2.240140289068222,
+        "max": 2.259006477892399
+      },
+      "best_val_loss": {
+        "mean": 2.2524534314870834,
+        "std": 0.010670862184065755
+      },
+      "event_step_ms": {
+        "mean": 42.49104494509402,
+        "std": 0.25497144192737353
+      },
+      "event_tokens_per_sec": {
+        "mean": 192799.68089770878,
+        "std": 1160.9780029680633
+      },
+      "wall_tokens_per_sec": {
+        "mean": 183046.57629468254,
+        "std": 1166.2260982106268
+      },
+      "peak_mem_allocated_mb": {
+        "mean": 1753.5107421875,
+        "std": 0.0
+      },
+      "total_params": 6884620,
+      "raw_params": 6884608,
+      "activation_params": 0,
+      "param_match_dummy": 12,
+      "tokens_seen": 20004864,
+      "use_cuda_kernel": true,
+      "compile_model": false,
+      "learned_a_by_layer": null,
+      "learned_b_by_layer": null
+    }
+  },
+  "paired_deltas_vs_gelu": {
+    "silu": {
+      "n_pairs": 3,
+      "mean": 0.11516313503185908,
+      "std": 0.004433513067411478,
+      "deltas": [
+        0.11043690517544746,
+        0.11582240089774132,
+        0.11923009902238846
+      ]
+    },
+    "relu2": {
+      "n_pairs": 3,
+      "mean": -0.04908167819182078,
+      "std": 0.0074147112648576124,
+      "deltas": [
+        -0.04278820753097534,
+        -0.05725555121898651,
+        -0.04720127582550049
+      ]
+    },
+    "crunchrelu": {
+      "n_pairs": 3,
+      "mean": 0.19692446539799371,
+      "std": 0.005995297337753019,
+      "deltas": [
+        0.19471414759755135,
+        0.2037111259996891,
+        0.19234812259674072
+      ]
+    },
+    "crunchrelu_fixed": {
+      "n_pairs": 3,
+      "mean": 0.2596822405854861,
+      "std": 0.007283534808322833,
+      "deltas": [
+        0.26544246450066566,
+        0.2514950819313526,
+        0.26210917532444
+      ]
+    },
+    "crunchrelu_v1_scaled": {
+      "n_pairs": 3,
+      "mean": 0.16543490439653397,
+      "std": 0.0028979159453887834,
+      "deltas": [
+        0.16248004510998726,
+        0.16827230527997017,
+        0.16555236279964447
+      ]
+    },
+    "crunchrelu_v2": {
+      "n_pairs": 3,
+      "mean": -0.002898905426263809,
+      "std": 0.004400122956210131,
+      "deltas": [
+        -0.006362605839967728,
+        -0.004386242479085922,
+        0.0020521320402622223
+      ]
+    },
+    "crunchrelu_v2_fixed": {
+      "n_pairs": 3,
+      "mean": 0.005130405227343242,
+      "std": 0.007151860952851054,
+      "deltas": [
+        -0.0001639053225517273,
+        0.00228876993060112,
+        0.013266351073980331
+      ]
+    },
+    "crunchrelu_v3": {
+      "n_pairs": 3,
+      "mean": -0.056722729156414665,
+      "std": 0.010072126463180163,
+      "deltas": [
+        -0.050587862730026245,
+        -0.06834704801440239,
+        -0.05123327672481537
+      ]
+    },
+    "crunchrelu_v3_fixed": {
+      "n_pairs": 3,
+      "mean": -0.05305720865726471,
+      "std": 0.009918783834877563,
+      "deltas": [
+        -0.047530073672533035,
+        -0.06450814381241798,
+        -0.04713340848684311
+      ]
+    }
+  },
+  "paired_deltas_vs_relu2": {
+    "gelu": {
+      "n_pairs": 3,
+      "mean": 0.04908167819182078,
+      "std": 0.0074147112648576124,
+      "deltas": [
+        0.04278820753097534,
+        0.05725555121898651,
+        0.04720127582550049
+      ]
+    },
+    "silu": {
+      "n_pairs": 3,
+      "mean": 0.16424481322367987,
+      "std": 0.010105424135838535,
+      "deltas": [
+        0.1532251127064228,
+        0.17307795211672783,
+        0.16643137484788895
+      ]
+    },
+    "crunchrelu": {
+      "n_pairs": 3,
+      "mean": 0.2460061435898145,
+      "std": 0.01299656767792168,
+      "deltas": [
+        0.2375023551285267,
+        0.2609666772186756,
+        0.2395493984222412
+      ]
+    },
+    "crunchrelu_fixed": {
+      "n_pairs": 3,
+      "mean": 0.30876391877730686,
+      "std": 0.0005400121452262417,
+      "deltas": [
+        0.308230672031641,
+        0.3087506331503391,
+        0.3093104511499405
+      ]
+    },
+    "crunchrelu_v1_scaled": {
+      "n_pairs": 3,
+      "mean": 0.21451658258835474,
+      "std": 0.010244211325610944,
+      "deltas": [
+        0.2052682526409626,
+        0.22552785649895668,
+        0.21275363862514496
+      ]
+    },
+    "crunchrelu_v2": {
+      "n_pairs": 3,
+      "mean": 0.04618277276555697,
+      "std": 0.00864120797784747,
+      "deltas": [
+        0.036425601691007614,
+        0.05286930873990059,
+        0.04925340786576271
+      ]
+    },
+    "crunchrelu_v2_fixed": {
+      "n_pairs": 3,
+      "mean": 0.054212083419164024,
+      "std": 0.010045925961201276,
+      "deltas": [
+        0.042624302208423615,
+        0.05954432114958763,
+        0.06046762689948082
+      ]
+    },
+    "crunchrelu_v3": {
+      "n_pairs": 3,
+      "mean": -0.007641050964593887,
+      "std": 0.0035324194334984457,
+      "deltas": [
+        -0.007799655199050903,
+        -0.011091496795415878,
+        -0.00403200089931488
+      ]
+    },
+    "crunchrelu_v3_fixed": {
+      "n_pairs": 3,
+      "mean": -0.003975530465443929,
+      "std": 0.003719910775904865,
+      "deltas": [
+        -0.0047418661415576935,
+        -0.007252592593431473,
+        6.786733865737915e-05
+      ]
+    }
+  },
+  "duplicates": [
+    {
+      "activation": "gelu",
+      "seed": 1337,
+      "kept": "gelu_seed1337",
+      "discarded": "20261228_111407_llm_20m_v2_3seed/gelu_seed1337",
+      "delta_val_loss_discarded_minus_kept": -0.0008134394884109497
+    },
+    {
+      "activation": "gelu",
+      "seed": 1338,
+      "kept": "gelu_seed1338",
+      "discarded": "20261228_111407_llm_20m_v2_3seed/gelu_seed1338",
+      "delta_val_loss_discarded_minus_kept": 0.0018965564668178558
+    },
+    {
+      "activation": "gelu",
+      "seed": 1339,
+      "kept": "gelu_seed1339",
+      "discarded": "20261228_111407_llm_20m_v2_3seed/gelu_seed1339",
+      "delta_val_loss_discarded_minus_kept": -0.0015075691044330597
+    },
+    {
+      "activation": "gelu",
+      "seed": 1337,
+      "kept": "gelu_seed1337",
+      "discarded": "20261228_113814_llm_20m_v3_3seed/gelu_seed1337",
+      "delta_val_loss_discarded_minus_kept": -0.0006696917116641998
+    },
+    {
+      "activation": "gelu",
+      "seed": 1338,
+      "kept": "gelu_seed1338",
+      "discarded": "20261228_113814_llm_20m_v3_3seed/gelu_seed1338",
+      "delta_val_loss_discarded_minus_kept": 0.0009395331144332886
+    },
+    {
+      "activation": "gelu",
+      "seed": 1339,
+      "kept": "gelu_seed1339",
+      "discarded": "20261228_113814_llm_20m_v3_3seed/gelu_seed1339",
+      "delta_val_loss_discarded_minus_kept": -0.002492070198059082
+    },
+    {
+      "activation": "relu2",
+      "seed": 1337,
+      "kept": "relu2_seed1337",
+      "discarded": "20261228_113814_llm_20m_v3_3seed/relu2_seed1337",
+      "delta_val_loss_discarded_minus_kept": -0.002238612622022629
+    },
+    {
+      "activation": "relu2",
+      "seed": 1338,
+      "kept": "relu2_seed1338",
+      "discarded": "20261228_113814_llm_20m_v3_3seed/relu2_seed1338",
+      "delta_val_loss_discarded_minus_kept": -0.002202581614255905
+    },
+    {
+      "activation": "relu2",
+      "seed": 1339,
+      "kept": "relu2_seed1339",
+      "discarded": "20261228_113814_llm_20m_v3_3seed/relu2_seed1339",
+      "delta_val_loss_discarded_minus_kept": 0.0017497092485427856
+    }
+  ],
+  "selected_runs": [
+    {
+      "activation": "gelu",
+      "seed": 1337,
+      "source": "20261228_104256_llm_20m_3seed_main/gelu_seed1337",
+      "final_val_loss": 2.3057436011731625
+    },
+    {
+      "activation": "gelu",
+      "seed": 1338,
+      "source": "20261228_104256_llm_20m_3seed_main/gelu_seed1338",
+      "final_val_loss": 2.30464843288064
+    },
+    {
+      "activation": "gelu",
+      "seed": 1339,
+      "source": "20261228_104256_llm_20m_3seed_main/gelu_seed1339",
+      "final_val_loss": 2.306139886379242
+    },
+    {
+      "activation": "silu",
+      "seed": 1337,
+      "source": "20261228_104256_llm_20m_3seed_main/silu_seed1337",
+      "final_val_loss": 2.41618050634861
+    },
+    {
+      "activation": "silu",
+      "seed": 1338,
+      "source": "20261228_104256_llm_20m_3seed_main/silu_seed1338",
+      "final_val_loss": 2.4204708337783813
+    },
+    {
+      "activation": "silu",
+      "seed": 1339,
+      "source": "20261228_104256_llm_20m_3seed_main/silu_seed1339",
+      "final_val_loss": 2.4253699854016304
+    },
+    {
+      "activation": "relu2",
+      "seed": 1337,
+      "source": "20261228_104256_llm_20m_3seed_main/relu2_seed1337",
+      "final_val_loss": 2.262955393642187
+    },
+    {
+      "activation": "relu2",
+      "seed": 1338,
+      "source": "20261228_104256_llm_20m_3seed_main/relu2_seed1338",
+      "final_val_loss": 2.2473928816616535
+    },
+    {
+      "activation": "relu2",
+      "seed": 1339,
+      "source": "20261228_104256_llm_20m_3seed_main/relu2_seed1339",
+      "final_val_loss": 2.2589386105537415
+    },
+    {
+      "activation": "crunchrelu",
+      "seed": 1337,
+      "source": "20261228_104256_llm_20m_3seed_main/crunchrelu_a0.5_b0_seed1337",
+      "final_val_loss": 2.500457748770714
+    },
+    {
+      "activation": "crunchrelu",
+      "seed": 1338,
+      "source": "20261228_104256_llm_20m_3seed_main/crunchrelu_a0.5_b0_seed1338",
+      "final_val_loss": 2.508359558880329
+    },
+    {
+      "activation": "crunchrelu",
+      "seed": 1339,
+      "source": "20261228_104256_llm_20m_3seed_main/crunchrelu_a0.5_b0_seed1339",
+      "final_val_loss": 2.4984880089759827
+    },
+    {
+      "activation": "crunchrelu_fixed",
+      "seed": 1337,
+      "source": "20261228_104256_llm_20m_3seed_main/crunchrelu_fixed_a0.5_b0_seed1337",
+      "final_val_loss": 2.571186065673828
+    },
+    {
+      "activation": "crunchrelu_fixed",
+      "seed": 1338,
+      "source": "20261228_104256_llm_20m_3seed_main/crunchrelu_fixed_a0.5_b0_seed1338",
+      "final_val_loss": 2.5561435148119926
+    },
+    {
+      "activation": "crunchrelu_fixed",
+      "seed": 1339,
+      "source": "20261228_104256_llm_20m_3seed_main/crunchrelu_fixed_a0.5_b0_seed1339",
+      "final_val_loss": 2.568249061703682
+    },
+    {
+      "activation": "crunchrelu_v1_scaled",
+      "seed": 1337,
+      "source": "20261228_111407_llm_20m_v2_3seed/crunchrelu_v1_scaled_a0.5_b0_seed1337",
+      "final_val_loss": 2.4682236462831497
+    },
+    {
+      "activation": "crunchrelu_v1_scaled",
+      "seed": 1338,
+      "source": "20261228_111407_llm_20m_v2_3seed/crunchrelu_v1_scaled_a0.5_b0_seed1338",
+      "final_val_loss": 2.47292073816061
+    },
+    {
+      "activation": "crunchrelu_v1_scaled",
+      "seed": 1339,
+      "source": "20261228_111407_llm_20m_v2_3seed/crunchrelu_v1_scaled_a0.5_b0_seed1339",
+      "final_val_loss": 2.4716922491788864
+    },
+    {
+      "activation": "crunchrelu_v2",
+      "seed": 1337,
+      "source": "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_a0_b0_seed1337",
+      "final_val_loss": 2.2993809953331947
+    },
+    {
+      "activation": "crunchrelu_v2",
+      "seed": 1338,
+      "source": "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_a0_b0_seed1338",
+      "final_val_loss": 2.300262190401554
+    },
+    {
+      "activation": "crunchrelu_v2",
+      "seed": 1339,
+      "source": "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_a0_b0_seed1339",
+      "final_val_loss": 2.308192018419504
+    },
+    {
+      "activation": "crunchrelu_v2_fixed",
+      "seed": 1337,
+      "source": "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_fixed_a0_b0_seed1337",
+      "final_val_loss": 2.3055796958506107
+    },
+    {
+      "activation": "crunchrelu_v2_fixed",
+      "seed": 1338,
+      "source": "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_fixed_a0_b0_seed1338",
+      "final_val_loss": 2.306937202811241
+    },
+    {
+      "activation": "crunchrelu_v2_fixed",
+      "seed": 1339,
+      "source": "20261228_111407_llm_20m_v2_3seed/crunchrelu_v2_fixed_a0_b0_seed1339",
+      "final_val_loss": 2.3194062374532223
+    },
+    {
+      "activation": "crunchrelu_v3",
+      "seed": 1337,
+      "source": "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_a0_b0_seed1337",
+      "final_val_loss": 2.255155738443136
+    },
+    {
+      "activation": "crunchrelu_v3",
+      "seed": 1338,
+      "source": "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_a0_b0_seed1338",
+      "final_val_loss": 2.2363013848662376
+    },
+    {
+      "activation": "crunchrelu_v3",
+      "seed": 1339,
+      "source": "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_a0_b0_seed1339",
+      "final_val_loss": 2.2549066096544266
+    },
+    {
+      "activation": "crunchrelu_v3_fixed",
+      "seed": 1337,
+      "source": "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_fixed_a0_b0_seed1337",
+      "final_val_loss": 2.2582135275006294
+    },
+    {
+      "activation": "crunchrelu_v3_fixed",
+      "seed": 1338,
+      "source": "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_fixed_a0_b0_seed1338",
+      "final_val_loss": 2.240140289068222
+    },
+    {
+      "activation": "crunchrelu_v3_fixed",
+      "seed": 1339,
+      "source": "20261228_113814_llm_20m_v3_3seed/crunchrelu_v3_fixed_a0_b0_seed1339",
+      "final_val_loss": 2.259006477892399
+    }
+  ],
+  "plots": [
+    "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_120322_analysis_20m_3seed_canonical_final\\val_loss_curves.png",
+    "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_120322_analysis_20m_3seed_canonical_final\\final_val_loss.png",
+    "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_120322_analysis_20m_3seed_canonical_final\\learned_params_by_layer.png"
+  ]
+}

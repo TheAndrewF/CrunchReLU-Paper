@@ -1,0 +1,528 @@
+[
+  {
+    "run_dir": "20261210_113146_verify_baselines",
+    "runs": []
+  },
+  {
+    "run_dir": "20261210_113224_verify_baselines",
+    "runs": []
+  },
+  {
+    "run_dir": "20261210_113832_verify_CubicPolyReLU",
+    "runs": []
+  },
+  {
+    "run_dir": "20261228_102355_verify_CubicCrunchReLU",
+    "runs": []
+  },
+  {
+    "run_dir": "20261228_102726_smoke_no_compile",
+    "runs": [
+      {
+        "subdir": "crunchrelu_a0.5_b0_seed777",
+        "status": "completed",
+        "activation": "crunchrelu",
+        "seed": 777,
+        "final_val_loss": 8.290496826171875
+      },
+      {
+        "subdir": "gelu_seed777",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 777,
+        "final_val_loss": 8.132354736328125
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_102807_smoke_compile",
+    "runs": [
+      {
+        "subdir": "crunchrelu_a0.5_b0_seed777",
+        "status": "completed",
+        "activation": "crunchrelu",
+        "seed": 777,
+        "final_val_loss": 7.9406561851501465
+      },
+      {
+        "subdir": "gelu_seed777",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 777,
+        "final_val_loss": 7.8292388916015625
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_102937_probe_gelu_2m",
+    "runs": [
+      {
+        "subdir": "gelu_seed1337",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1337,
+        "final_val_loss": 3.74024348706007
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_103024_llm_pilot_20m_1seed",
+    "runs": [
+      {
+        "subdir": "crunchrelu_a0.5_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu",
+        "seed": 1337,
+        "final_val_loss": 2.492583207786083
+      },
+      {
+        "subdir": "crunchrelu_fixed_a0.5_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_fixed",
+        "seed": 1337,
+        "final_val_loss": 2.5707729533314705
+      },
+      {
+        "subdir": "gelu_seed1337",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1337,
+        "final_val_loss": 2.305115260183811
+      },
+      {
+        "subdir": "relu2_seed1337",
+        "status": "completed",
+        "activation": "relu2",
+        "seed": 1337,
+        "final_val_loss": 2.2586258463561535
+      },
+      {
+        "subdir": "silu_seed1337",
+        "status": "completed",
+        "activation": "silu",
+        "seed": 1337,
+        "final_val_loss": 2.418203227221966
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_103727_ablation_crunch_no_kernel",
+    "runs": [
+      {
+        "subdir": "crunchrelu_a0.5_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu",
+        "seed": 1337,
+        "final_val_loss": 2.4829093366861343
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_103936_ablation_crunch_b1",
+    "runs": [
+      {
+        "subdir": "crunchrelu_a0.5_b1_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu",
+        "seed": 1337,
+        "final_val_loss": 2.57450333237648
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_104110_ablation_crunch_b01",
+    "runs": [
+      {
+        "subdir": "crunchrelu_a0.5_b0.1_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu",
+        "seed": 1337,
+        "final_val_loss": 2.5066069439053535
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_104256_llm_20m_3seed_main",
+    "runs": [
+      {
+        "subdir": "crunchrelu_a0.5_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu",
+        "seed": 1337,
+        "final_val_loss": 2.500457748770714
+      },
+      {
+        "subdir": "crunchrelu_a0.5_b0_seed1338",
+        "status": "completed",
+        "activation": "crunchrelu",
+        "seed": 1338,
+        "final_val_loss": 2.508359558880329
+      },
+      {
+        "subdir": "crunchrelu_a0.5_b0_seed1339",
+        "status": "completed",
+        "activation": "crunchrelu",
+        "seed": 1339,
+        "final_val_loss": 2.4984880089759827
+      },
+      {
+        "subdir": "crunchrelu_fixed_a0.5_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_fixed",
+        "seed": 1337,
+        "final_val_loss": 2.571186065673828
+      },
+      {
+        "subdir": "crunchrelu_fixed_a0.5_b0_seed1338",
+        "status": "completed",
+        "activation": "crunchrelu_fixed",
+        "seed": 1338,
+        "final_val_loss": 2.5561435148119926
+      },
+      {
+        "subdir": "crunchrelu_fixed_a0.5_b0_seed1339",
+        "status": "completed",
+        "activation": "crunchrelu_fixed",
+        "seed": 1339,
+        "final_val_loss": 2.568249061703682
+      },
+      {
+        "subdir": "gelu_seed1337",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1337,
+        "final_val_loss": 2.3057436011731625
+      },
+      {
+        "subdir": "gelu_seed1338",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1338,
+        "final_val_loss": 2.30464843288064
+      },
+      {
+        "subdir": "gelu_seed1339",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1339,
+        "final_val_loss": 2.306139886379242
+      },
+      {
+        "subdir": "relu2_seed1337",
+        "status": "completed",
+        "activation": "relu2",
+        "seed": 1337,
+        "final_val_loss": 2.262955393642187
+      },
+      {
+        "subdir": "relu2_seed1338",
+        "status": "completed",
+        "activation": "relu2",
+        "seed": 1338,
+        "final_val_loss": 2.2473928816616535
+      },
+      {
+        "subdir": "relu2_seed1339",
+        "status": "completed",
+        "activation": "relu2",
+        "seed": 1339,
+        "final_val_loss": 2.2589386105537415
+      },
+      {
+        "subdir": "silu_seed1337",
+        "status": "completed",
+        "activation": "silu",
+        "seed": 1337,
+        "final_val_loss": 2.41618050634861
+      },
+      {
+        "subdir": "silu_seed1338",
+        "status": "completed",
+        "activation": "silu",
+        "seed": 1338,
+        "final_val_loss": 2.4204708337783813
+      },
+      {
+        "subdir": "silu_seed1339",
+        "status": "completed",
+        "activation": "silu",
+        "seed": 1339,
+        "final_val_loss": 2.4253699854016304
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_110130_verify_CrunchReLUV2",
+    "runs": []
+  },
+  {
+    "run_dir": "20261228_110209_verify_ScaledCrunchReLUV1",
+    "runs": []
+  },
+  {
+    "run_dir": "20261228_110257_llm_20m_v2_screen_1seed",
+    "runs": [
+      {
+        "subdir": "crunchrelu_v1_scaled_a0.5_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_v1_scaled",
+        "seed": 1337,
+        "final_val_loss": 2.483216628432274
+      },
+      {
+        "subdir": "crunchrelu_v2_a0_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_v2",
+        "seed": 1337,
+        "final_val_loss": 2.2938289381563663
+      },
+      {
+        "subdir": "crunchrelu_v2_fixed_a0_b0_seed1337",
+        "status": "incomplete",
+        "activation": null,
+        "seed": null,
+        "final_val_loss": null
+      },
+      {
+        "subdir": "gelu_seed1337",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1337,
+        "final_val_loss": 2.305496633052826
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_111026_llm_20m_v2_fixed_rerun_1seed",
+    "runs": [
+      {
+        "subdir": "crunchrelu_v2_fixed_a0_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_v2_fixed",
+        "seed": 1337,
+        "final_val_loss": 2.3048754781484604
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_111407_llm_20m_v2_3seed",
+    "runs": [
+      {
+        "subdir": "crunchrelu_v1_scaled_a0.5_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_v1_scaled",
+        "seed": 1337,
+        "final_val_loss": 2.4682236462831497
+      },
+      {
+        "subdir": "crunchrelu_v1_scaled_a0.5_b0_seed1338",
+        "status": "completed",
+        "activation": "crunchrelu_v1_scaled",
+        "seed": 1338,
+        "final_val_loss": 2.47292073816061
+      },
+      {
+        "subdir": "crunchrelu_v1_scaled_a0.5_b0_seed1339",
+        "status": "completed",
+        "activation": "crunchrelu_v1_scaled",
+        "seed": 1339,
+        "final_val_loss": 2.4716922491788864
+      },
+      {
+        "subdir": "crunchrelu_v2_a0_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_v2",
+        "seed": 1337,
+        "final_val_loss": 2.2993809953331947
+      },
+      {
+        "subdir": "crunchrelu_v2_a0_b0_seed1338",
+        "status": "completed",
+        "activation": "crunchrelu_v2",
+        "seed": 1338,
+        "final_val_loss": 2.300262190401554
+      },
+      {
+        "subdir": "crunchrelu_v2_a0_b0_seed1339",
+        "status": "completed",
+        "activation": "crunchrelu_v2",
+        "seed": 1339,
+        "final_val_loss": 2.308192018419504
+      },
+      {
+        "subdir": "crunchrelu_v2_fixed_a0_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_v2_fixed",
+        "seed": 1337,
+        "final_val_loss": 2.3055796958506107
+      },
+      {
+        "subdir": "crunchrelu_v2_fixed_a0_b0_seed1338",
+        "status": "completed",
+        "activation": "crunchrelu_v2_fixed",
+        "seed": 1338,
+        "final_val_loss": 2.306937202811241
+      },
+      {
+        "subdir": "crunchrelu_v2_fixed_a0_b0_seed1339",
+        "status": "completed",
+        "activation": "crunchrelu_v2_fixed",
+        "seed": 1339,
+        "final_val_loss": 2.3194062374532223
+      },
+      {
+        "subdir": "gelu_seed1337",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1337,
+        "final_val_loss": 2.3049301616847515
+      },
+      {
+        "subdir": "gelu_seed1338",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1338,
+        "final_val_loss": 2.306544989347458
+      },
+      {
+        "subdir": "gelu_seed1339",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1339,
+        "final_val_loss": 2.304632317274809
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_113211_analysis_20m_3seed_canonical",
+    "runs": []
+  },
+  {
+    "run_dir": "20261228_113251_verify_CrunchReLUV3",
+    "runs": []
+  },
+  {
+    "run_dir": "20261228_113331_llm_20m_v3_screen_1seed",
+    "runs": [
+      {
+        "subdir": "crunchrelu_v3_a0_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_v3",
+        "seed": 1337,
+        "final_val_loss": 2.259099341928959
+      },
+      {
+        "subdir": "crunchrelu_v3_fixed_a0_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_v3_fixed",
+        "seed": 1337,
+        "final_val_loss": 2.2627589479088783
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_113814_llm_20m_v3_3seed",
+    "runs": [
+      {
+        "subdir": "crunchrelu_v3_a0_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_v3",
+        "seed": 1337,
+        "final_val_loss": 2.255155738443136
+      },
+      {
+        "subdir": "crunchrelu_v3_a0_b0_seed1338",
+        "status": "completed",
+        "activation": "crunchrelu_v3",
+        "seed": 1338,
+        "final_val_loss": 2.2363013848662376
+      },
+      {
+        "subdir": "crunchrelu_v3_a0_b0_seed1339",
+        "status": "completed",
+        "activation": "crunchrelu_v3",
+        "seed": 1339,
+        "final_val_loss": 2.2549066096544266
+      },
+      {
+        "subdir": "crunchrelu_v3_fixed_a0_b0_seed1337",
+        "status": "completed",
+        "activation": "crunchrelu_v3_fixed",
+        "seed": 1337,
+        "final_val_loss": 2.2582135275006294
+      },
+      {
+        "subdir": "crunchrelu_v3_fixed_a0_b0_seed1338",
+        "status": "completed",
+        "activation": "crunchrelu_v3_fixed",
+        "seed": 1338,
+        "final_val_loss": 2.240140289068222
+      },
+      {
+        "subdir": "crunchrelu_v3_fixed_a0_b0_seed1339",
+        "status": "completed",
+        "activation": "crunchrelu_v3_fixed",
+        "seed": 1339,
+        "final_val_loss": 2.259006477892399
+      },
+      {
+        "subdir": "gelu_seed1337",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1337,
+        "final_val_loss": 2.3050739094614983
+      },
+      {
+        "subdir": "gelu_seed1338",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1338,
+        "final_val_loss": 2.3055879659950733
+      },
+      {
+        "subdir": "gelu_seed1339",
+        "status": "completed",
+        "activation": "gelu",
+        "seed": 1339,
+        "final_val_loss": 2.303647816181183
+      },
+      {
+        "subdir": "relu2_seed1337",
+        "status": "completed",
+        "activation": "relu2",
+        "seed": 1337,
+        "final_val_loss": 2.2607167810201645
+      },
+      {
+        "subdir": "relu2_seed1338",
+        "status": "completed",
+        "activation": "relu2",
+        "seed": 1338,
+        "final_val_loss": 2.2451903000473976
+      },
+      {
+        "subdir": "relu2_seed1339",
+        "status": "completed",
+        "activation": "relu2",
+        "seed": 1339,
+        "final_val_loss": 2.2606883198022842
+      }
+    ]
+  },
+  {
+    "run_dir": "20261228_113936_analysis_activation_shapes",
+    "runs": []
+  },
+  {
+    "run_dir": "20261228_115717_verify_CubicCrunchReLU",
+    "runs": []
+  },
+  {
+    "run_dir": "20261228_115745_analysis_20m_3seed_canonical_v2",
+    "runs": []
+  },
+  {
+    "run_dir": "20261228_120322_analysis_20m_3seed_canonical_final",
+    "runs": []
+  }
+]

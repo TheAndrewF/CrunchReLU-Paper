@@ -1,0 +1,17 @@
+2026-12-28 11:30:03,314 | INFO | [crunchrelu_v2_fixed seed=1339] params=6884620 (raw=6884608, act=0, dummy=12) steps=2442 tokens=20004864
+2026-12-28 11:30:03,789 | INFO | [crunchrelu_v2_fixed seed=1339] step=0 val_loss=9.05355 ppl=8548.82
+2026-12-28 11:30:14,291 | INFO | [crunchrelu_v2_fixed seed=1339] EVAL step=250 tokens=2048000 val_loss=3.68798 ppl=39.96 (473.4 ms)
+2026-12-28 11:30:24,883 | INFO | [crunchrelu_v2_fixed seed=1339] EVAL step=500 tokens=4096000 val_loss=3.14959 ppl=23.33 (460.3 ms)
+2026-12-28 11:30:35,570 | INFO | [crunchrelu_v2_fixed seed=1339] EVAL step=750 tokens=6144000 val_loss=2.88453 ppl=17.90 (486.1 ms)
+2026-12-28 11:30:45,634 | INFO | [crunchrelu_v2_fixed seed=1339] step=1000/2442 tokens=8192000 train_loss=3.47322 lr=0.000711 step_ms=40.119 tok/s=204195 peakMB=1753.5 wall=41.8s
+2026-12-28 11:30:46,106 | INFO | [crunchrelu_v2_fixed seed=1339] EVAL step=1000 tokens=8192000 val_loss=2.70380 ppl=14.94 (468.8 ms)
+2026-12-28 11:30:56,700 | INFO | [crunchrelu_v2_fixed seed=1339] EVAL step=1250 tokens=10240000 val_loss=2.58840 ppl=13.31 (475.8 ms)
+2026-12-28 11:31:07,185 | INFO | [crunchrelu_v2_fixed seed=1339] EVAL step=1500 tokens=12288000 val_loss=2.49484 ppl=12.12 (455.7 ms)
+2026-12-28 11:31:17,855 | INFO | [crunchrelu_v2_fixed seed=1339] EVAL step=1750 tokens=14336000 val_loss=2.42424 ppl=11.29 (470.1 ms)
+2026-12-28 11:31:27,951 | INFO | [crunchrelu_v2_fixed seed=1339] step=2000/2442 tokens=16384000 train_loss=2.43733 lr=0.000177 step_ms=40.140 tok/s=204086 peakMB=1753.5 wall=84.2s
+2026-12-28 11:31:28,408 | INFO | [crunchrelu_v2_fixed seed=1339] EVAL step=2000 tokens=16384000 val_loss=2.36841 ppl=10.68 (455.1 ms)
+2026-12-28 11:31:38,900 | INFO | [crunchrelu_v2_fixed seed=1339] EVAL step=2250 tokens=18432000 val_loss=2.33463 ppl=10.33 (456.6 ms)
+2026-12-28 11:31:46,571 | INFO | [crunchrelu_v2_fixed seed=1339] step=2442/2442 tokens=20004864 train_loss=2.27239 lr=0.0001 step_ms=39.766 tok/s=206003 peakMB=1753.5 wall=102.8s
+2026-12-28 11:31:47,041 | INFO | [crunchrelu_v2_fixed seed=1339] EVAL step=2442 tokens=20004864 val_loss=2.31941 ppl=10.17 (468.4 ms)
+2026-12-28 11:31:47,043 | INFO | [crunchrelu_v2_fixed seed=1339] DONE final_val_loss=2.31941 tokens/s(wall)=193749 peakMB=1753.5 wall=103.3s
+2026-12-28 11:31:47,044 | INFO | [crunchrelu_v2_fixed seed=1339] Crunch final params: []

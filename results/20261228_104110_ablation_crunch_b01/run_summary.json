@@ -1,0 +1,164 @@
+{
+  "finished": "2026-12-28T10:42:43.868792",
+  "experiment_dir": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_104110_ablation_crunch_b01",
+  "run_config": {
+    "args": {
+      "activations": [
+        "crunchrelu"
+      ],
+      "seeds": [
+        1337
+      ],
+      "run_label": "ablation_crunch_b01",
+      "data_dir": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\data\\tinystories_bpe8k",
+      "results_dir": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results",
+      "max_tokens": 20000000,
+      "batch_size": 32,
+      "block_size": 256,
+      "n_layer": 6,
+      "n_head": 4,
+      "n_embd": 256,
+      "d_ff": 1024,
+      "lr": 0.001,
+      "min_lr_ratio": 0.1,
+      "warmup_steps": 100,
+      "weight_decay": 0.1,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "grad_clip": 1.0,
+      "eval_interval": 500,
+      "eval_batches": 32,
+      "val_batch_size": 32,
+      "log_interval": 500,
+      "crunch_init_a": 0.5,
+      "crunch_init_b": 0.1,
+      "amp_dtype": "bfloat16",
+      "compile": false,
+      "no_cuda_kernel": false,
+      "no_match_parameters": false,
+      "dry_run": false
+    },
+    "data_manifest": {
+      "created_utc": "2026-12-28T13:26:11.841541+00:00",
+      "dataset": "roneneldan/TinyStories",
+      "splits": {
+        "train": "train",
+        "validation": "validation"
+      },
+      "seed": 1337,
+      "streaming_shuffle": true,
+      "shuffle_buffer_size": 10000,
+      "tokenizer": {
+        "type": "byte-level BPE (tokenizers BPE + ByteLevel)",
+        "vocab_size": 8192,
+        "eos_token": "<|endoftext|>",
+        "eos_id": 0,
+        "training_stories": 20000,
+        "file": "tokenizer.json",
+        "sha256": "60f122523e3c8c92275a5c452fc805af15c9b099e8bee61dbce2d387a5ae3bcf"
+      },
+      "train": {
+        "file": "train.bin",
+        "dtype": "uint16",
+        "tokens": 24000000,
+        "stories": 109568,
+        "sha256": "254f9009fd6da6f977e35bf9dd1c7fbfc957e514f50a1990e14b90430f6c3564"
+      },
+      "validation": {
+        "file": "val.bin",
+        "dtype": "uint16",
+        "tokens": 2000000,
+        "stories": 10240,
+        "sha256": "ce2336e21a83032052b4773d584fcbd6e5b752f89dc3d9038f95019bf7afa52a"
+      }
+    },
+    "environment": {
+      "python": "3.12.0",
+      "torch": "2.12.0.dev20260408+cu128",
+      "cuda_available": true,
+      "cuda": "12.8",
+      "platform": "win32",
+      "triton": "3.9.0",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "vram_gb": 15.9,
+      "compute_capability": [
+        12,
+        0
+      ]
+    },
+    "created": "2026-12-28T10:41:30.572341"
+  },
+  "runs": [
+    {
+      "subdir": "crunchrelu_a0.5_b0.1_seed1337",
+      "status": "completed",
+      "activation": "crunchrelu",
+      "seed": 1337,
+      "summary_path": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results\\20261228_104110_ablation_crunch_b01\\crunchrelu_a0.5_b0.1_seed1337\\summary.json",
+      "final_val_loss": 2.5066069439053535,
+      "training": {
+        "steps": 2442,
+        "tokens_requested": 20000000,
+        "tokens_seen": 20004864,
+        "total_wall_s": 64.82013780000034,
+        "wall_tokens_per_sec": 308621.12730651884,
+        "peak_mem_allocated_mb": 1369.52197265625,
+        "peak_mem_reserved_mb": 1612.0,
+        "final_train_loss_interval": 2.4593393403480497,
+        "final_grad_norm_interval": 0.9480586736989777
+      },
+      "parameter_counts": {
+        "raw": 6884620,
+        "activation": 12,
+        "param_match_dummy": 0,
+        "total": 6884620,
+        "trainable": 6884620,
+        "matched_target": 6884620
+      },
+      "crunch_final_params": [
+        {
+          "module": "blocks.0.mlp.act",
+          "a": 1.2186286449432373,
+          "b": -0.9278732538223267,
+          "a_norm": 1.2186286449432373,
+          "b_norm": 0.9278732538223267
+        },
+        {
+          "module": "blocks.1.mlp.act",
+          "a": 1.419116497039795,
+          "b": -0.9616363048553467,
+          "a_norm": 1.419116497039795,
+          "b_norm": 0.9616363048553467
+        },
+        {
+          "module": "blocks.2.mlp.act",
+          "a": 1.1676620244979858,
+          "b": -0.9802926182746887,
+          "a_norm": 1.1676620244979858,
+          "b_norm": 0.9802926182746887
+        },
+        {
+          "module": "blocks.3.mlp.act",
+          "a": -0.030607063323259354,
+          "b": -0.5173065066337585,
+          "a_norm": 0.030607063323259354,
+          "b_norm": 0.5173065066337585
+        },
+        {
+          "module": "blocks.4.mlp.act",
+          "a": -0.33745428919792175,
+          "b": -0.2530582547187805,
+          "a_norm": 0.33745428919792175,
+          "b_norm": 0.2530582547187805
+        },
+        {
+          "module": "blocks.5.mlp.act",
+          "a": 0.024248061701655388,
+          "b": -0.14091144502162933,
+          "a_norm": 0.024248061701655388,
+          "b_norm": 0.14091144502162933
+        }
+      ]
+    }
+  ]
+}

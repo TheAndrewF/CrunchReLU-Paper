@@ -1,0 +1,11 @@
+2026-12-28 10:28:15,433 | INFO | [gelu seed=777] compiling model (fullgraph=True)...
+2026-12-28 10:28:54,008 | INFO | [gelu seed=777] params=6884620 (raw=6884608, act=0, dummy=12) steps=4 tokens=32768
+2026-12-28 10:29:03,973 | INFO | [gelu seed=777] step=0 val_loss=8.99923 ppl=8096.87
+2026-12-28 10:29:03,997 | INFO | [gelu seed=777] step=1/4 tokens=8192 train_loss=9.00197 lr=0.001 step_ms=23.403 tok/s=350039 peakMB=936.8 wall=0.0s
+2026-12-28 10:29:04,017 | INFO | [gelu seed=777] step=2/4 tokens=16384 train_loss=8.50313 lr=0.001 step_ms=18.247 tok/s=448946 peakMB=989.4 wall=0.0s
+2026-12-28 10:29:04,025 | INFO | [gelu seed=777] EVAL step=2 tokens=16384 val_loss=8.13346 ppl=3406.56 (7.0 ms)
+2026-12-28 10:29:04,044 | INFO | [gelu seed=777] step=3/4 tokens=24576 train_loss=8.17719 lr=0.000775 step_ms=18.832 tok/s=435008 peakMB=989.4 wall=0.1s
+2026-12-28 10:29:04,063 | INFO | [gelu seed=777] step=4/4 tokens=32768 train_loss=7.94212 lr=0.000325 step_ms=17.537 tok/s=467129 peakMB=989.4 wall=0.1s
+2026-12-28 10:29:04,074 | INFO | [gelu seed=777] EVAL step=4 tokens=32768 val_loss=7.82924 ppl=2513.02 (9.4 ms)
+2026-12-28 10:29:04,076 | INFO | [gelu seed=777] DONE final_val_loss=7.82924 tokens/s(wall)=326367 peakMB=989.4 wall=0.1s
+2026-12-28 10:29:04,076 | INFO | [gelu seed=777] Crunch final params: []

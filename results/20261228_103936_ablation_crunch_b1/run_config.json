@@ -1,0 +1,87 @@
+{
+  "args": {
+    "activations": [
+      "crunchrelu"
+    ],
+    "seeds": [
+      1337
+    ],
+    "run_label": "ablation_crunch_b1",
+    "data_dir": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\data\\tinystories_bpe8k",
+    "results_dir": "C:\\Users\\Andrew\\Desktop\\Andrew's AI research\\results",
+    "max_tokens": 20000000,
+    "batch_size": 32,
+    "block_size": 256,
+    "n_layer": 6,
+    "n_head": 4,
+    "n_embd": 256,
+    "d_ff": 1024,
+    "lr": 0.001,
+    "min_lr_ratio": 0.1,
+    "warmup_steps": 100,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "eval_interval": 500,
+    "eval_batches": 32,
+    "val_batch_size": 32,
+    "log_interval": 500,
+    "crunch_init_a": 0.5,
+    "crunch_init_b": 1.0,
+    "amp_dtype": "bfloat16",
+    "compile": false,
+    "no_cuda_kernel": false,
+    "no_match_parameters": false,
+    "dry_run": false
+  },
+  "data_manifest": {
+    "created_utc": "2026-12-28T13:26:11.841541+00:00",
+    "dataset": "roneneldan/TinyStories",
+    "splits": {
+      "train": "train",
+      "validation": "validation"
+    },
+    "seed": 1337,
+    "streaming_shuffle": true,
+    "shuffle_buffer_size": 10000,
+    "tokenizer": {
+      "type": "byte-level BPE (tokenizers BPE + ByteLevel)",
+      "vocab_size": 8192,
+      "eos_token": "<|endoftext|>",
+      "eos_id": 0,
+      "training_stories": 20000,
+      "file": "tokenizer.json",
+      "sha256": "60f122523e3c8c92275a5c452fc805af15c9b099e8bee61dbce2d387a5ae3bcf"
+    },
+    "train": {
+      "file": "train.bin",
+      "dtype": "uint16",
+      "tokens": 24000000,
+      "stories": 109568,
+      "sha256": "254f9009fd6da6f977e35bf9dd1c7fbfc957e514f50a1990e14b90430f6c3564"
+    },
+    "validation": {
+      "file": "val.bin",
+      "dtype": "uint16",
+      "tokens": 2000000,
+      "stories": 10240,
+      "sha256": "ce2336e21a83032052b4773d584fcbd6e5b752f89dc3d9038f95019bf7afa52a"
+    }
+  },
+  "environment": {
+    "python": "3.12.0",
+    "torch": "2.12.0.dev20260408+cu128",
+    "cuda_available": true,
+    "cuda": "12.8",
+    "platform": "win32",
+    "triton": "3.9.0",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "vram_gb": 15.9,
+    "compute_capability": [
+      12,
+      0
+    ]
+  },
+  "created": "2026-12-28T10:39:56.431695"
+}

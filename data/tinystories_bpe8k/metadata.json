@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-12-28T13:26:11.841541+00:00",
+  "dataset": "roneneldan/TinyStories",
+  "splits": {
+    "train": "train",
+    "validation": "validation"
+  },
+  "seed": 1337,
+  "streaming_shuffle": true,
+  "shuffle_buffer_size": 10000,
+  "tokenizer": {
+    "type": "byte-level BPE (tokenizers BPE + ByteLevel)",
+    "vocab_size": 8192,
+    "eos_token": "<|endoftext|>",
+    "eos_id": 0,
+    "training_stories": 20000,
+    "file": "tokenizer.json",
+    "sha256": "60f122523e3c8c92275a5c452fc805af15c9b099e8bee61dbce2d387a5ae3bcf"
+  },
+  "train": {
+    "file": "train.bin",
+    "dtype": "uint16",
+    "tokens": 24000000,
+    "stories": 109568,
+    "sha256": "254f9009fd6da6f977e35bf9dd1c7fbfc957e514f50a1990e14b90430f6c3564"
+  },
+  "validation": {
+    "file": "val.bin",
+    "dtype": "uint16",
+    "tokens": 2000000,
+    "stories": 10240,
+    "sha256": "ce2336e21a83032052b4773d584fcbd6e5b752f89dc3d9038f95019bf7afa52a"
+  }
+}

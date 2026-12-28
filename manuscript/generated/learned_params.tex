@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Learned parameter & L0 & L1 & L2 & L3 & L4 & L5 \\
+\midrule
+V1 (learned) ($a$) & +1.17 & +1.37 & +1.00 & -0.02 & -0.36 & +0.02 \\
+\quad ($b$) & -0.99 & -1.03 & -1.02 & -0.71 & -0.38 & -0.21 \\
+\addlinespace
+V1$\times$0.4 (learned) ($a$) & +1.24 & +1.35 & +1.04 & +0.22 & -0.31 & +0.21 \\
+\quad ($b$) & -0.95 & -0.96 & -1.00 & -0.75 & -0.45 & -0.24 \\
+\addlinespace
+V2 (learned) ($a$) & -0.35 & -0.30 & -0.41 & -0.59 & -0.65 & -0.54 \\
+\quad ($b$) & -0.02 & -0.00 & -0.01 & -0.03 & -0.06 & -0.08 \\
+\addlinespace
+V3 (learned) ($a$) & -0.13 & -0.00 & -0.02 & -0.25 & -0.29 & -0.26 \\
+\quad ($b$) & +0.02 & -0.01 & -0.00 & -0.00 & -0.05 & -0.10 \\
+\bottomrule
+\end{tabular}
+\caption{Final learned activation parameters by transformer block (mean over 3 seeds). Both \texttt{a} and \texttt{b} are initialized at the value shown in the variant name (V1, V1$\times$0.4: $a_0=0.5,b_0=0$; V2/V3: $a_0=0,b_0=0$).}
+\label{tab:learned-params}
+\end{table}

@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, code, or data cache, please cite this artifact (and the TinyStories dataset where applicable)."
+type: software
+title: "CrunchReLU: A Controlled Study of Learnable Piecewise-Cubic Activations in Small-Scale Language Model Pretraining"
+version: 1.0.0
+date-released: 2026-12-28
+abstract: >-
+  Reproducibility artifact for a controlled study of CrunchReLU, a family of
+  learnable piecewise-cubic activations, in 20M-token pretraining of a
+  6.88M-parameter GPT-style language model on byte-level BPE TinyStories.
+  Includes benchmark code, exact tokenized data cache, verification gates,
+  all timestamped raw training outputs, analysis scripts, manuscript sources,
+  and a SHA-256 manifest.
+authors:
+  - family-names: Arrabal Ferreira
+    given-names: Andrew
+    alias: TheAndrewF
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - activation functions
+  - CrunchReLU
+  - PolyReLU
+  - language model pretraining
+  - reproducibility
+  - TinyStories
+repository-code: "https://github.com/TheAndrewF/CrunchReLU-Paper"
+url: "https://github.com/TheAndrewF/CrunchReLU-Paper"
+preferred-citation:
+  type: article
+  title: "CrunchReLU: A Controlled Study of Learnable Piecewise-Cubic Activations in Small-Scale Language Model Pretraining"
+  authors:
+    - family-names: Arrabal Ferreira
+      given-names: Andrew
+      alias: TheAndrewF
+  year: 2026
+  month: 12
+  license: CC-BY-4.0
+  url: "https://github.com/TheAndrewF/CrunchReLU-Paper"
