@@ -1,22 +1,22 @@
 # CrunchReLU Research Artifact
 
 Public repository: <https://github.com/TheAndrewF/CrunchReLU-Paper> (release
-`v1.0.0`).
+`v1.0.1`).
 
 Self-contained, structured snapshot of **all benchmark code, data, outputs,
 figures, environment metadata, and manuscript sources** for the CrunchReLU
 study. The snapshot was refreshed on 2026-12-28 from the live workspace
 (`results/` is append-only); the workspace root remains the source of truth.
 
-`MANIFEST.sha256` currently tracks **478 files**. The snapshot contains 25
+`MANIFEST.sha256` currently tracks **486 files**. The snapshot contains 26
 timestamped run directories, 58 completed run subdirectories, and one
 interrupted run retained for provenance. The canonical three-seed analysis
 selects 30 completed runs (ten activation configurations across three seeds).
 
 **Publication status:** the reproducibility artifact is published at
-<https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.0`. The
+<https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.1`. The
 manuscript is prepared for arXiv submission (see `ARXIV_SUBMISSION.md` and
-`manuscript/arxiv_source_v1.0.0.tar.gz`); no arXiv or journal submission has
+`manuscript/arxiv_source_v1.0.1.tar.gz`); no arXiv or journal submission has
 been made yet, and no new PyPI release was performed as part of this snapshot.
 
 **Licenses:** code and experiment outputs are MIT (`LICENSE`), the manuscript
@@ -33,13 +33,13 @@ scope table and attribution, and `CITATION.cff` for citation metadata.
 | Markdown manuscript for local reading | `manuscript/paper.md` |
 | Rendered HTML / PDF (13 pages, MathJax) | `manuscript/paper.html`, `manuscript/paper.pdf` |
 | Generated tables and copied figures | `manuscript/generated/` |
-| Canonical 30-run analysis report | `results/20261228_120322_analysis_20m_3seed_canonical_final/` |
-| Canonical report JSON | `results/20261228_120322_analysis_20m_3seed_canonical_final/report.json` |
+| Canonical 30-run analysis report | `results/20261228_131037_analysis_20m_3seed_canonical_final/` |
+| Canonical report JSON | `results/20261228_131037_analysis_20m_3seed_canonical_final/report.json` |
 | Activation-shape analysis | `results/20261228_113936_analysis_activation_shapes/` |
 | Latest V1 verification run | `results/20261228_115717_verify_CubicCrunchReLU/` |
 | V2, scaled-V1, and V3 verification runs | `results/20261228_110130_verify_CrunchReLUV2/`, `results/20261228_110209_verify_ScaledCrunchReLUV1/`, `results/20261228_113251_verify_CrunchReLUV3/` |
 | arXiv metadata and checklist | `ARXIV_SUBMISSION.md` |
-| arXiv source bundle (12 files) | `manuscript/arxiv_source_v1.0.0.tar.gz` |
+| arXiv source bundle (12 files) | `manuscript/arxiv_source_v1.0.1.tar.gz` |
 | Citation metadata | `CITATION.cff` |
 | License scope and texts | `LICENSES.md`, `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `data/LICENSE` |
 
@@ -89,7 +89,7 @@ Conservative interpretation:
 | `code/polycrunch-0.4.0/` | Source snapshot, metadata, and wheel of `polycrunch==0.4.0`, the public package contract benchmarked here. |
 | `code/AGENTS.md` | Research workspace rules: verification gate, matched baselines, strict CUDA-event timing, append-only `results/`. |
 | `data/tinystories_bpe8k/` | Exact tokenized data cache (`train.bin`, `val.bin`), tokenizer, and `metadata.json` with hashes/counts. |
-| `results/` | Copy of all 25 timestamped workspace run directories: verification gates, smoke tests, probes, pilot, ablations, 3-seed main/V2/V3 runs, activation-shape analysis, and canonical reports. Text files are normalized to LF in this artifact for cross-platform manifest checks; the live workspace copies are untouched. |
+| `results/` | Copy of all 26 timestamped workspace run directories: verification gates, smoke tests, probes, pilot, ablations, 3-seed main/V2/V3 runs, activation-shape analysis, and canonical reports. Text files are normalized to LF in this artifact for cross-platform manifest checks; the live workspace copies are untouched. |
 | `results_index.json` | Machine-readable index of every run subdirectory with status (`completed`, `failed`, `incomplete`) and final validation loss. |
 | `figures/` | Mirror of generated PNG plots organized by source run directory. |
 | `environment/` | Python/PyTorch/CUDA/Triton/GPU versions, `pip freeze`, and public repository revisions. |
@@ -125,7 +125,7 @@ Conservative interpretation:
 - `results/20261228_113211_analysis_20m_3seed_canonical` and
   `results/20261228_115745_analysis_20m_3seed_canonical_v2` are earlier
   snapshots of the canonical report without V3. The final paper uses
-  `results/20261228_120322_analysis_20m_3seed_canonical_final`.
+  `results/20261228_131037_analysis_20m_3seed_canonical_final`.
 
 ## Reproduction
 
@@ -194,7 +194,7 @@ python benchmarks\build_paper_assets.py --report-dir results\<new_report_dir> --
 verification table; running the optional verification gate above therefore
 updates that table's timing row (and is expected to differ slightly). The core
 loss tables are unaffected. The new report/tables can be compared with the recorded canonical report
-`results/20261228_120322_analysis_20m_3seed_canonical_final/` and the assets in
+`results/20261228_131037_analysis_20m_3seed_canonical_final/` and the assets in
 `manuscript/generated/`. Every command is append-only: it creates a new
 timestamped directory and never rewrites a recorded run.
 
@@ -226,8 +226,8 @@ python benchmarks/plot_activation_shapes.py
 python benchmarks/paper_report.py --run-dirs results/20261228_104256_llm_20m_3seed_main results/20261228_111407_llm_20m_v2_3seed results/20261228_113814_llm_20m_v3_3seed --label 20m_3seed_canonical_final
 
 # 5. Build manuscript tables/figures and fill the manuscript
-python benchmarks/build_paper_assets.py --report-dir results/20261228_120322_analysis_20m_3seed_canonical_final --shape-dir results/20261228_113936_analysis_activation_shapes --out paper/manuscript/generated
-python paper/manuscript/fill_from_report.py --report-dir results/20261228_120322_analysis_20m_3seed_canonical_final
+python benchmarks/build_paper_assets.py --report-dir results/20261228_131037_analysis_20m_3seed_canonical_final --shape-dir results/20261228_113936_analysis_activation_shapes --out paper/manuscript/generated
+python paper/manuscript/fill_from_report.py --report-dir results/20261228_131037_analysis_20m_3seed_canonical_final
 
 # 6. Render local Markdown -> MathJax HTML/PDF (needs markdown, pymdown-extensions, Edge/Chrome)
 python paper/manuscript/render_paper.py --pdf

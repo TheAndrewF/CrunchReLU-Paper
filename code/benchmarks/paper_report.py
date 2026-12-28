@@ -423,7 +423,7 @@ def plot_report(report: dict[str, Any], runs: list[dict[str, Any]], out_dir: Pat
     ax.bar(x, means, yerr=stds, capsize=4, color=[COLORS[a] for a in acts], alpha=0.88)
     ax.set_xticks(x)
     ax.set_xticklabels([PLOT_LABEL[a] for a in acts], fontsize=8.2)
-    ax.set_ylabel("Final validation loss (lower is better)")
+    ax.set_ylabel("Final validation loss (nats/token; lower is better)")
     ax.set_title("Final validation loss at 20,004,864 tokens (mean ± std)")
     ymin = min(m - s for m, s in zip(means, stds))
     ymax = max(m + s for m, s in zip(means, stds))

@@ -16,7 +16,7 @@ Paper/preprint sources and build artifacts for the CrunchReLU study.
 | `fill_from_report.py` | Fills V3 macros in `main.tex`, writes `paper.md`, and checks for leftover Markdown placeholders. |
 | `render_paper.py` | Markdown -> HTML; with `--pdf`, uses Edge (or Chrome) headless and MathJax. |
 | `make_arxiv_bundle.py` | Builds the deterministic arXiv source archive from `main.tex`, its `\input` files, and figures. |
-| `arxiv_source_v1.0.0.tar.gz` | arXiv submission source bundle (12 files); see `../ARXIV_SUBMISSION.md`. |
+| `arxiv_source_v1.0.1.tar.gz` | arXiv submission source bundle (12 files); see `../ARXIV_SUBMISSION.md`. |
 | `generated/` | Report-generated tables, copied figures, and `sources.json` with exact source paths. |
 
 ## Generated assets
@@ -36,7 +36,7 @@ Paper/preprint sources and build artifacts for the CrunchReLU study.
 
 Current generated assets come from:
 
-- Canonical report: `results/20261228_120322_analysis_20m_3seed_canonical_final/`
+- Canonical report: `results/20261228_131037_analysis_20m_3seed_canonical_final/`
   (30 completed unique runs, seeds 1337/1338/1339).
 - Source run directories: `20261228_104256_llm_20m_3seed_main`,
   `20261228_111407_llm_20m_v2_3seed`, and
@@ -53,10 +53,10 @@ runs):
 
 ```powershell
 # 1. Build tables, figures, and sources.json from the canonical report
-python benchmarks/build_paper_assets.py --report-dir results/20261228_120322_analysis_20m_3seed_canonical_final --shape-dir results/20261228_113936_analysis_activation_shapes --out paper/manuscript/generated
+python benchmarks/build_paper_assets.py --report-dir results/20261228_131037_analysis_20m_3seed_canonical_final --shape-dir results/20261228_113936_analysis_activation_shapes --out paper/manuscript/generated
 
 # 2. Fill V3 macros in main.tex and regenerate paper.md from paper_template.md
-python paper/manuscript/fill_from_report.py --report-dir results/20261228_120322_analysis_20m_3seed_canonical_final
+python paper/manuscript/fill_from_report.py --report-dir results/20261228_131037_analysis_20m_3seed_canonical_final
 
 # 3. Render the Markdown convenience copy
 python paper/manuscript/render_paper.py --pdf
@@ -90,7 +90,7 @@ Build dependencies: `markdown`, `pymdown-extensions`, and Edge/Chrome for
   `main.pdf`, and the arXiv bundle. Do not edit `paper.md` directly, because it
   is overwritten.
 - The manuscript has a **Code and Data Availability** section pointing to
-  <https://github.com/TheAndrewF/CrunchReLU-Paper> release `v1.0.0`. It has
+  <https://github.com/TheAndrewF/CrunchReLU-Paper> release `v1.0.1`. It has
   not been submitted to arXiv; `../ARXIV_SUBMISSION.md` records the remaining
   author-only steps.
 

@@ -138,7 +138,7 @@ def main() -> int:
     ax.bar(x, means, yerr=stds, capsize=4, color=colors, alpha=0.85)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{a}\n(n={len(curves[a])})" for a in acts], fontsize=8.5)
-    ax.set_ylabel("Final validation loss (lower is better)")
+    ax.set_ylabel("Final validation loss (nats/token; lower is better)")
     ax.set_title("Final validation loss at matched tokens")
     ymin = min(m for m in means if not math.isnan(m))
     ymax = max(m for m in means if not math.isnan(m))

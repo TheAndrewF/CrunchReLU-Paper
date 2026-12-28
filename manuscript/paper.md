@@ -196,7 +196,7 @@ Repeated runs also expose run-to-run GPU nondeterminism. Baseline duplicates dif
 
 ![Final validation loss](generated/figures/final_val_loss.png)
 
-*Final validation loss at 20,004,864 tokens (mean ± std over three seeds). Lower is better.*
+*Final validation loss in nats/token at 20,004,864 tokens (mean ± std over three seeds). Lower is better.*
 
 ### 4.4 V2 matches GELU
 
@@ -249,7 +249,7 @@ CrunchReLU V1, as published, is a clear negative result under matched small-GPT 
 
 ## Code and Data Availability
 
-The complete reproducibility artifact—benchmark code, exact tokenized data cache, verification runs, raw training outputs, figures, environment metadata, manuscript sources, and a SHA-256 manifest—is publicly available at <https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.0`. The included `README.md` documents the reproduction pipeline, and the manuscript source and compiled PDF are in the `manuscript/` directory.
+The complete reproducibility artifact—benchmark code, exact tokenized data cache, verification runs, raw training outputs, figures, environment metadata, manuscript sources, and a SHA-256 manifest—is publicly available at <https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.1`. The included `README.md` documents the reproduction pipeline, and the manuscript source and compiled PDF are in the `manuscript/` directory.
 
 ## Appendix A. Per-seed results
 
@@ -292,7 +292,7 @@ python models/train_llm.py --activations <names> --seeds 1337 1338 1339 \
   --eval-batches 32 --val-batch-size 32
 ```
 
-The canonical tables are regenerated from the append-only `report.json` by `benchmarks/build_paper_assets.py`; the report itself is produced by `benchmarks/paper_report.py` from the source run directories. The canonical report is `20261228_120322_analysis_20m_3seed_canonical_final/` and combines:
+The canonical tables are regenerated from the append-only `report.json` by `benchmarks/build_paper_assets.py`; the report itself is produced by `benchmarks/paper_report.py` from the source run directories. The canonical report is `20261228_131037_analysis_20m_3seed_canonical_final/` and combines:
 
 - `results/20261228_104256_llm_20m_3seed_main/`
 - `results/20261228_111407_llm_20m_v2_3seed/`

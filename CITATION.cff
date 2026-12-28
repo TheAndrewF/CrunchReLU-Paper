@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript, code, or data cache, please cite this artifact (and the TinyStories dataset where applicable)."
 type: software
 title: "CrunchReLU: A Controlled Study of Learnable Piecewise-Cubic Activations in Small-Scale Language Model Pretraining"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-28
 abstract: >-
   Reproducibility artifact for a controlled study of CrunchReLU, a family of
