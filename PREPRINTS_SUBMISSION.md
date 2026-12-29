@@ -1,12 +1,13 @@
 # Preprints.org submission package
 
-**Status: submission-ready, not submitted.** This file records the metadata,
-checks, and upload steps for posting the manuscript on Preprints.org. The
-Preprints.org-ready manuscript is prepared on `main` and points to the stable
-artifact release `v1.0.1`; no separate artifact release is created for this
-package. No preprint has been posted on Preprints.org, arXiv, or any journal,
-and the paper has not been peer reviewed. Do not describe it as published,
-submitted, or live until Preprints.org has actually posted it.
+**Status: submitted to Preprints.org on 2026-12-29; pending Preprints.org
+check.** The author completed the submission. No preprint URL or DOI has been
+assigned yet, and the manuscript has not been posted or peer reviewed. Do not
+describe it as published, live, accepted, or peer reviewed until Preprints.org
+actually posts it. The manuscript points to the stable artifact release
+`v1.0.1`; no separate artifact release is created for this package. No preprint
+has been posted on Preprints.org, arXiv, or any journal, and no journal
+submission has been made.
 
 ## What Preprints.org accepts (checked 2026-12-29)
 
@@ -67,7 +68,8 @@ disclosure.
 - **Code and data:** <https://github.com/TheAndrewF/CrunchReLU-Paper> — release
   `v1.0.1`, <https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1>
 - **Manuscript length:** 12 pages, 4 figures, 5 tables
-- **Prior posting:** none; no journal submission is pending
+- **Prior posting:** none before this Preprints.org submission; no journal
+  submission is pending
 
 ### Upload fields (live form, checked 2026-12-29)
 
@@ -124,7 +126,10 @@ submitted as the manuscript. `manuscript/arxiv_source_v1.0.1.tar.gz` is the
 frozen `v1.0.1` arXiv source bundle; it predates the Preprints.org metadata
 edits and is not a substitute for `preprints_source.zip`.
 
-## Exact upload steps (author only)
+## Upload steps and fields (completed by the author)
+
+The mapping below records what was submitted on 2026-12-29. The author must
+still complete any follow-up requested by Preprints.org during checking.
 
 1. Open <https://preprints.org/user/submission/new> and log in with an MDPI or
    Preprints.org account, or register if needed.
@@ -145,9 +150,10 @@ edits and is not a substitute for `preprints_source.zip`.
 7. Confirm the CC BY 4.0 license and the Preprints.org policy statements
    (perpetual non-exclusive distribution license, right to grant it, and
    awareness that the preprint cannot be completely removed once posted).
-8. Submit and watch for screening email. Screening is normally within one
-   working day; editors may ask for source files, a graphical abstract, or
-   minor corrections.
+8. Submitted on 2026-12-29. The submission is pending Preprints.org checking;
+   watch for screening email. Screening is normally within one working day;
+   editors may ask for source files, a graphical abstract, or minor
+   corrections.
 9. When the preprint is live, record the Preprints.org URL and DOI here and in
    `CITATION.cff`, `README.md`, and `manuscript/main.tex` in a **new** patch
    release; do not rewrite any published release.

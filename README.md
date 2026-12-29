@@ -24,8 +24,10 @@ configurations across three seeds).
 release was created for it. The frozen arXiv notes and `v1.0.1` source bundle
 are retained in `ARXIV_SUBMISSION.md` and
 `manuscript/arxiv_source_v1.0.1.tar.gz`, but they predate the Preprints.org
-metadata edits on `main`. No preprint has been posted on Preprints.org, arXiv,
-or any journal yet, no journal submission has been made, and no new PyPI
+metadata edits on `main`. The author submitted the manuscript to Preprints.org
+on 2026-12-29; it is pending Preprints.org checking and is **not yet posted**
+(no preprint URL or DOI yet). No preprint has been posted on Preprints.org,
+arXiv, or any journal, no journal submission has been made, and no new PyPI
 release was performed.
 
 **Licenses:** code and experiment outputs are MIT (`LICENSE`), the manuscript
