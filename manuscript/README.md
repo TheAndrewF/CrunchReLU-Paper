@@ -17,6 +17,8 @@ Paper/preprint sources and build artifacts for the CrunchReLU study.
 | `render_paper.py` | Markdown -> HTML; with `--pdf`, uses Edge (or Chrome) headless and MathJax. |
 | `make_arxiv_bundle.py` | Builds a deterministic versioned arXiv source archive from `main.tex`, its `\input` files, and figures. Its `v1.0.1` output is frozen; bump `VERSION` before using it for a new release. |
 | `make_preprints_bundle.py` | Builds the deterministic, version-neutral Preprints.org LaTeX source `.zip` from the same files. |
+| `make_graphical_abstract.py` | Builds the purpose-made 2560×1440 Preprints.org graphical abstract PNG from the canonical report values. |
+| `graphical_abstract.png` | Preprints.org graphical abstract (optional upload; not part of `main.pdf` or the source bundle). |
 | `arxiv_source_v1.0.1.tar.gz` | Frozen `v1.0.1` arXiv source bundle (12 files); predates the Preprints.org metadata edits on `main`. See `../ARXIV_SUBMISSION.md`. |
 | `preprints_source.zip` | Current Preprints.org LaTeX source bundle (12 files); see `../PREPRINTS_SUBMISSION.md`. |
 | `generated/` | Report-generated tables, copied figures, and `sources.json` with exact source paths. |
@@ -71,6 +73,9 @@ Pop-Location
 # 5. Build the deterministic Preprints.org source bundle
 #    (the v1.0.1 arXiv bundle is frozen; bump VERSION before building a new one)
 python paper/manuscript/make_preprints_bundle.py
+
+# 6. Build the optional Preprints.org graphical abstract
+python paper/manuscript/make_graphical_abstract.py
 ```
 
 Build dependencies: `markdown`, `pymdown-extensions`, and Edge/Chrome for

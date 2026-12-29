@@ -39,7 +39,9 @@ Source: <https://www.preprints.org/instructions_for_authors> and
   completely removed.
 - **Graphical abstract:** recommended but optional. The form accepts PNG, JPG,
   JPEG, WEBP, or TIFF up to 20 MB; a screenshot of the textual abstract does not
-  qualify. None is supplied.
+  qualify. A purpose-made PNG is supplied at `manuscript/graphical_abstract.png`
+  (2560×1440, about 326 KB), generated from the canonical report by
+  `manuscript/make_graphical_abstract.py`.
 
 The manuscript uses a standard `article` class rather than the MDPI/Preprints
 template because the instructions explicitly allow any style. It now includes
@@ -73,7 +75,7 @@ disclosure.
 |---|---|---|
 | **Manuscript File** | Yes | `manuscript/preprints_source.zip` (ZIP, DOC, DOCX, or TEX only; PDF is not accepted here). |
 | **PDF Version** | No | `manuscript/main.pdf` (PDF only, up to 200 MB). |
-| **Graphic Abstract** | No | Leave empty unless a purpose-made PNG/JPG is available; do not use a screenshot of the abstract. |
+| **Graphic Abstract** | No | `manuscript/graphical_abstract.png` — purpose-made 2560×1440 PNG (about 326 KB); do not use a screenshot of the abstract. |
 | **Figures and Tables** | No | Leave empty; all 4 figures and 5 tables are embedded in `main.pdf` and included in the source archive. |
 | **Supplementary File** | No | Leave empty; do not upload the whole reproducibility artifact. |
 | **Supplementary Files** (URL) | No | `https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1` |
@@ -114,6 +116,7 @@ Learnable activation functions promise to adapt nonlinearity to the task, but cr
 | Manuscript File (required) | `manuscript/preprints_source.zip` | LaTeX source archive: 12 source files with `main.tex` at archive root (`references.tex`, five generated table `.tex` inputs, and five figure `.png` files). No PDF inside. This field accepts ZIP, DOC, DOCX, or TEX, not PDF. |
 | PDF Version (optional) | `manuscript/main.pdf` | Authoritative LaTeX-compiled PDF; 12 pages, 4 figures, 5 tables; Tectonic 0.17.0; zero LaTeX warnings. Use this, not `paper.pdf`. |
 | Source of record (for inspection only) | `manuscript/main.tex` | Uses only standard packages; no `.bib` file is needed because references are inline in `references.tex`. |
+| Graphic Abstract (optional) | `manuscript/graphical_abstract.png` | Purpose-made PNG (2560×1440, about 326 KB) generated from the canonical report; not a screenshot of the textual abstract. |
 | External code/data link | `https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1` | Paste under **Supplementary Files** with caption `Code and data, release v1.0.1`; do not upload the whole artifact unless the editor asks. |
 
 `manuscript/paper.pdf` is a 13-page convenience HTML rendering and must not be
@@ -131,10 +134,10 @@ edits and is not a substitute for `preprints_source.zip`.
 3. In **Manuscript File** (required; ZIP, DOC, DOCX, or TEX only), upload
    `manuscript/preprints_source.zip` (do not extract it).
 4. In **PDF Version** (optional; PDF only), upload `manuscript/main.pdf`.
-5. Leave **Graphic Abstract**, **Figures and Tables**, and **Supplementary
-   File** empty: no purpose-made graphic abstract is supplied, all 4 figures and
-   5 tables are embedded in the PDF and source archive, and the code/data are
-   linked externally rather than uploaded.
+5. In **Graphic Abstract**, upload `manuscript/graphical_abstract.png` (PNG,
+   2560×1440, about 326 KB). Leave **Figures and Tables** and **Supplementary
+   File** empty: all 4 figures and 5 tables are embedded in the PDF and source
+   archive, and the code/data are linked externally rather than uploaded.
 6. In **Supplementary Files** (URL), paste
    <https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1>. In
    **Supplementary Caption**, enter `Code and data, release v1.0.1` (29
@@ -166,5 +169,8 @@ edits and is not a substitute for `preprints_source.zip`.
       efficiency claim is made.
 - [x] `preprints_source.zip` contains every `\input` file and figure;
       a fresh extraction compiles to 12 pages with zero warnings.
+- [x] `manuscript/graphical_abstract.png` is a purpose-made 2560×1440 RGB PNG
+      generated from the canonical report; it is not a screenshot of the
+      textual abstract.
 - [x] LaTeX source archive contains no `main.pdf` and no absolute paths.
 - [x] `MANIFEST.sha256` verifies with zero mismatches.

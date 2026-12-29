@@ -49,6 +49,7 @@ scope table and attribution, and `CITATION.cff` for citation metadata.
 | V2, scaled-V1, and V3 verification runs | `results/20261228_110130_verify_CrunchReLUV2/`, `results/20261228_110209_verify_ScaledCrunchReLUV1/`, `results/20261228_113251_verify_CrunchReLUV3/` |
 | Preprints.org metadata and checklist | `PREPRINTS_SUBMISSION.md` |
 | Preprints.org LaTeX source bundle (12 files) | `manuscript/preprints_source.zip` |
+| Preprints.org graphical abstract (PNG, 2560×1440) | `manuscript/graphical_abstract.png` |
 | arXiv metadata and checklist (frozen `v1.0.1`) | `ARXIV_SUBMISSION.md` |
 | arXiv source bundle (12 files; frozen `v1.0.1`) | `manuscript/arxiv_source_v1.0.1.tar.gz` |
 | Citation metadata | `CITATION.cff` |
