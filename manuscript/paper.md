@@ -256,7 +256,7 @@ CrunchReLU V1, as published, is a clear negative result under matched small-GPT 
 
 ## Code and Data Availability
 
-The complete reproducibility artifact—benchmark code, exact tokenized data cache, verification runs, raw training outputs, figures, environment metadata, manuscript sources, and a SHA-256 manifest—is publicly available at <https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.2`. The included `README.md` documents the reproduction pipeline, and the manuscript source and compiled PDF are in the `manuscript/` directory.
+The complete reproducibility artifact—benchmark code, exact tokenized data cache, verification runs, raw training outputs, figures, environment metadata, manuscript sources, and a SHA-256 manifest—is publicly available at <https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.1`. The included `README.md` documents the reproduction pipeline, and the manuscript source and compiled PDF are in the `manuscript/` directory.
 
 ## Appendix A. Per-seed results
 

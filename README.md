@@ -1,12 +1,14 @@
 # CrunchReLU Research Artifact
 
 Public repository: <https://github.com/TheAndrewF/CrunchReLU-Paper> (release
-`v1.0.2`).
+`v1.0.1`).
 
 Self-contained, structured snapshot of **all benchmark code, data, outputs,
 figures, environment metadata, and manuscript sources** for the CrunchReLU
-study. The snapshot was refreshed on 2026-12-29 from the live workspace
-(`results/` is append-only); the workspace root remains the source of truth.
+study. The stable release snapshot was refreshed on 2026-12-28 from the live
+workspace (`results/` is append-only); current `main` additionally contains the
+Preprints.org-ready manuscript package prepared on 2026-12-29 without creating
+a new artifact release. The workspace root remains the source of truth.
 
 `MANIFEST.sha256` tracks every file in this snapshot (see the manifest for the
 authoritative count). The snapshot contains 26 timestamped run directories, 58
@@ -15,13 +17,16 @@ The canonical three-seed analysis selects 30 completed runs (ten activation
 configurations across three seeds).
 
 **Publication status:** the reproducibility artifact is published at
-<https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.2`. The
-manuscript is prepared for Preprints.org (see `PREPRINTS_SUBMISSION.md`,
-`manuscript/main.pdf`, and `manuscript/preprints_source_v1.0.2.zip`) and, as an
-alternative, for arXiv (`ARXIV_SUBMISSION.md` and
-`manuscript/arxiv_source_v1.0.2.tar.gz`). No preprint has been posted on
-Preprints.org, arXiv, or any journal yet, no journal submission has been made,
-and no new PyPI release was performed as part of this snapshot.
+<https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.1`. Current
+`main` contains the Preprints.org-ready manuscript (see
+`PREPRINTS_SUBMISSION.md`, `manuscript/main.pdf`, and
+`manuscript/preprints_source.zip`) pointing to release `v1.0.1`; no new artifact
+release was created for it. The frozen arXiv notes and `v1.0.1` source bundle
+are retained in `ARXIV_SUBMISSION.md` and
+`manuscript/arxiv_source_v1.0.1.tar.gz`, but they predate the Preprints.org
+metadata edits on `main`. No preprint has been posted on Preprints.org, arXiv,
+or any journal yet, no journal submission has been made, and no new PyPI
+release was performed.
 
 **Licenses:** code and experiment outputs are MIT (`LICENSE`), the manuscript
 and its figures are CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`), and the TinyStories
@@ -43,9 +48,9 @@ scope table and attribution, and `CITATION.cff` for citation metadata.
 | Latest V1 verification run | `results/20261228_115717_verify_CubicCrunchReLU/` |
 | V2, scaled-V1, and V3 verification runs | `results/20261228_110130_verify_CrunchReLUV2/`, `results/20261228_110209_verify_ScaledCrunchReLUV1/`, `results/20261228_113251_verify_CrunchReLUV3/` |
 | Preprints.org metadata and checklist | `PREPRINTS_SUBMISSION.md` |
-| Preprints.org LaTeX source bundle (12 files) | `manuscript/preprints_source_v1.0.2.zip` |
-| arXiv metadata and checklist | `ARXIV_SUBMISSION.md` |
-| arXiv source bundle (12 files) | `manuscript/arxiv_source_v1.0.2.tar.gz` |
+| Preprints.org LaTeX source bundle (12 files) | `manuscript/preprints_source.zip` |
+| arXiv metadata and checklist (frozen `v1.0.1`) | `ARXIV_SUBMISSION.md` |
+| arXiv source bundle (12 files; frozen `v1.0.1`) | `manuscript/arxiv_source_v1.0.1.tar.gz` |
 | Citation metadata | `CITATION.cff` |
 | License scope and texts | `LICENSES.md`, `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `data/LICENSE` |
 
@@ -100,7 +105,7 @@ Conservative interpretation:
 | `figures/` | Mirror of generated PNG plots organized by source run directory. |
 | `environment/` | Python/PyTorch/CUDA/Triton/GPU versions, `pip freeze`, and public repository revisions. |
 | `PREPRINTS_SUBMISSION.md` | Preprints.org metadata, accepted-format notes, plain-text abstract, completed local checks, and remaining author-only upload steps. |
-| `ARXIV_SUBMISSION.md` | Intended arXiv metadata, plain-text abstract, completed local checks, and remaining author-only submission steps. |
+| `ARXIV_SUBMISSION.md` | Frozen `v1.0.1` arXiv metadata, plain-text abstract, completed local checks, and remaining author-only submission steps; predates the Preprints.org metadata edits on `main`. |
 | `CITATION.cff` | CFF 1.2.0 citation metadata for the artifact and manuscript. |
 | `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `LICENSES.md`, `data/LICENSE` | MIT code license, CC BY 4.0 manuscript text, license scope/attribution table, and CDLA-Sharing-1.0 text for the TinyStories-derived cache. |
 | `.gitignore`, `.gitattributes` | Git hygiene and forced LF line endings/binary handling so the SHA-256 manifest verifies after checkout on any platform. |
@@ -244,8 +249,8 @@ Push-Location paper/manuscript
 tectonic main.tex
 Pop-Location
 
-# 8. Build the deterministic arXiv and Preprints.org source bundles
-python paper/manuscript/make_arxiv_bundle.py
+# 8. Build the deterministic Preprints.org source bundle
+#    (the v1.0.1 arXiv bundle is frozen and is not regenerated from current main)
 python paper/manuscript/make_preprints_bundle.py
 
 # 9. Refresh this artifact snapshot, index, and SHA-256 manifest

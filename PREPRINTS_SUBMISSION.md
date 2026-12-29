@@ -1,10 +1,12 @@
 # Preprints.org submission package
 
 **Status: submission-ready, not submitted.** This file records the metadata,
-checks, and upload steps for posting the manuscript on Preprints.org. No
-preprint has been posted on Preprints.org, arXiv, or any journal, and the
-paper has not been peer reviewed. Do not describe it as published, submitted,
-or live until Preprints.org has actually posted it.
+checks, and upload steps for posting the manuscript on Preprints.org. The
+Preprints.org-ready manuscript is prepared on `main` and points to the stable
+artifact release `v1.0.1`; no separate artifact release is created for this
+package. No preprint has been posted on Preprints.org, arXiv, or any journal,
+and the paper has not been peer reviewed. Do not describe it as published,
+submitted, or live until Preprints.org has actually posted it.
 
 ## What Preprints.org accepts (checked 2026-12-29)
 
@@ -20,7 +22,7 @@ Source: <https://www.preprints.org/instructions_for_authors> and
   form shown to the author on 2026-12-29 does contain a PDF upload box. If the
   form accepts `manuscript/main.pdf` there, use that PDF for the box and keep
   the LaTeX `.zip` ready in case the editor requests source files. If the form
-  rejects the PDF, upload `manuscript/preprints_source_v1.0.2.zip` instead.
+  rejects the PDF, upload `manuscript/preprints_source.zip` instead.
 - **First page:** must contain the title, author list, abstract, keywords,
   corresponding author contact details, and affiliations for all authors.
 - **Bibliography and structure:** comprehensive bibliography and the structure
@@ -60,7 +62,7 @@ disclosure.
   language model pretraining; TinyStories; reproducibility
 - **License:** Creative Commons CC BY 4.0 (required by Preprints.org)
 - **Code and data:** <https://github.com/TheAndrewF/CrunchReLU-Paper> — release
-  `v1.0.2`, <https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.2>
+  `v1.0.1`, <https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1>
 - **Manuscript length:** 12 pages, 4 figures, 5 tables
 - **Prior posting:** none; no journal submission is pending
 
@@ -86,20 +88,21 @@ Learnable activation functions promise to adapt nonlinearity to the task, but cr
   manuscript, code, and data.
 - **Code and Data Availability:** the complete reproducibility artifact is
   public at <https://github.com/TheAndrewF/CrunchReLU-Paper> under release
-  `v1.0.2`.
+  `v1.0.1`.
 
 ## Files for upload
 
 | Purpose | File | Notes |
 |---|---|---|
 | Manuscript for the PDF box | `manuscript/main.pdf` | Authoritative LaTeX-compiled PDF; 12 pages, 4 figures, 5 tables; Tectonic 0.17.0; zero LaTeX warnings. Use this, not `paper.pdf`. |
-| LaTeX source archive | `manuscript/preprints_source_v1.0.2.zip` | 12 source files with `main.tex` at archive root: `references.tex`, five generated table `.tex` inputs, and five figure `.png` files. No PDF inside. |
+| LaTeX source archive | `manuscript/preprints_source.zip` | 12 source files with `main.tex` at archive root: `references.tex`, five generated table `.tex` inputs, and five figure `.png` files. No PDF inside. |
 | Source of record (for inspection only) | `manuscript/main.tex` | Uses only standard packages; no `.bib` file is needed because references are inline in `references.tex`. |
-| External code/data link | `https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.2` | Paste into the data/code link field; do not upload the whole artifact unless the editor asks. |
+| External code/data link | `https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1` | Paste into the data/code link field; do not upload the whole artifact unless the editor asks. |
 
 `manuscript/paper.pdf` is a 13-page convenience HTML rendering and must not be
-submitted as the manuscript. `manuscript/arxiv_source_v1.0.2.tar.gz` is the
-equivalent deterministic source archive in `.tar.gz` form for arXiv.
+submitted as the manuscript. `manuscript/arxiv_source_v1.0.1.tar.gz` is the
+frozen `v1.0.1` arXiv source bundle; it predates the Preprints.org metadata
+edits and is not a substitute for `preprints_source.zip`.
 
 ## Exact upload steps (author only)
 
@@ -109,9 +112,9 @@ equivalent deterministic source archive in `.tar.gz` form for arXiv.
    (`Independent researcher`), corresponding email, and subject area from the
    metadata above. Select article type **Article**. ORCID is optional.
 3. Upload `manuscript/main.pdf` in the PDF box. If the form asks for a Word or
-   LaTeX source file, upload `manuscript/preprints_source_v1.0.2.zip`.
+   LaTeX source file, upload `manuscript/preprints_source.zip`.
 4. Add the code/data link
-   <https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.2>.
+   <https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1>.
 5. Confirm the CC BY 4.0 license and the Preprints.org policy statements
    (perpetual non-exclusive distribution license, right to grant it, and
    awareness that the preprint cannot be completely removed once posted).
@@ -120,7 +123,7 @@ equivalent deterministic source archive in `.tar.gz` form for arXiv.
    minor corrections.
 7. When the preprint is live, record the Preprints.org URL and DOI here and in
    `CITATION.cff`, `README.md`, and `manuscript/main.tex` in a **new** patch
-   release (for example `v1.0.3`); do not rewrite any published release.
+   release; do not rewrite any published release.
 
 ## Pre-submission checks completed locally
 
@@ -131,13 +134,13 @@ equivalent deterministic source archive in `.tar.gz` form for arXiv.
 - [x] Methods section contains the "Use of AI tools" subsection.
 - [x] Conflicts of Interest section is placed immediately before the
       references; Author Contributions and Funding statements precede it.
-- [x] Code and Data Availability section links the public release `v1.0.2`.
+- [x] Code and Data Availability section links the public release `v1.0.1`.
 - [x] Numeric claims, figures, and tables match the canonical report
       `results/20261228_131037_analysis_20m_3seed_canonical_final/`.
 - [x] Conservative verdict preserved: V3's three-seed paired 95% interval
       versus ReLU² (`[-0.01642, +0.00113]`) includes zero; no whole-model
       efficiency claim is made.
-- [x] `preprints_source_v1.0.2.zip` contains every `\input` file and figure;
+- [x] `preprints_source.zip` contains every `\input` file and figure;
       a fresh extraction compiles to 12 pages with zero warnings.
 - [x] LaTeX source archive contains no `main.pdf` and no absolute paths.
 - [x] `MANIFEST.sha256` verifies with zero mismatches.

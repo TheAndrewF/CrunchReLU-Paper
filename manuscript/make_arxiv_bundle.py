@@ -19,9 +19,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.2"
+VERSION = "1.0.1"
 OUTPUT = HERE / f"arxiv_source_v{VERSION}.tar.gz"
-FIXED_MTIME = int(datetime(2026, 12, 29, tzinfo=timezone.utc).timestamp())
+FIXED_MTIME = int(datetime(2026, 12, 28, tzinfo=timezone.utc).timestamp())
 
 
 def collect_members() -> list[tuple[Path, str]]:

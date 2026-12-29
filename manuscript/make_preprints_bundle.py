@@ -5,6 +5,10 @@ recreate the PDF must be supplied in a zip archive. This script reuses the
 source-file collection logic of ``make_arxiv_bundle.py`` and writes a
 deterministic ``.zip`` with ``main.tex`` at the archive root.
 
+The archive is version-neutral because the public artifact release remains
+``v1.0.1``: the Preprints.org-ready manuscript is prepared on ``main`` without
+creating a new artifact release.
+
 Run after ``fill_from_report.py`` and the LaTeX build have produced
 ``main.tex`` and ``generated/``:
 
@@ -18,10 +22,10 @@ import zipfile
 from datetime import datetime
 from pathlib import Path
 
-from make_arxiv_bundle import VERSION, collect_members
+from make_arxiv_bundle import collect_members
 
 HERE = Path(__file__).resolve().parent
-OUTPUT = HERE / f"preprints_source_v{VERSION}.zip"
+OUTPUT = HERE / "preprints_source.zip"
 FIXED_TIME = datetime(2026, 12, 29, 0, 0, 0).timetuple()[:6]
 
 

@@ -1,10 +1,13 @@
 # arXiv submission notes
 
-**Status: submission-ready, not submitted.** This file records the intended
-arXiv metadata and the checks completed locally. Submitting requires the
-author's arXiv account and, for a first submission in some categories, arXiv's
-endorsement process. The Preprints.org submission package is prepared
-separately in `PREPRINTS_SUBMISSION.md`.
+**Status: frozen `v1.0.1` notes; not submitted.** This file records the arXiv
+metadata and local checks for the frozen `v1.0.1` artifact release. Submitting
+requires the author's arXiv account and, for a first submission in some
+categories, arXiv's endorsement process. The current `main` branch carries
+later Preprints.org metadata edits (corresponding email, keywords, Methods
+AI-use disclosure, Author Contributions, Funding, and Conflicts of Interest);
+see `PREPRINTS_SUBMISSION.md`. Build a fresh source archive before an arXiv
+submission of the current `main` manuscript.
 
 ## Submission metadata
 
@@ -17,11 +20,14 @@ separately in `PREPRINTS_SUBMISSION.md`.
 - **License:** CC BY 4.0 (recommended for the manuscript; the code and data
   carry their own licenses, see `LICENSES.md`)
 - **Comments:** 12 pages, 4 figures, 5 tables. Code, data, and all raw runs:
-  <https://github.com/TheAndrewF/CrunchReLU-Paper> (release `v1.0.2`).
-- **Source bundle:** `manuscript/arxiv_source_v1.0.2.tar.gz` contains
-  `main.tex`, `references.tex`, the five `generated/*.tex` table inputs, and
-  the five `generated/figures/*.png` images. Upload this archive (or the
-  equivalent files) as the arXiv source. `manuscript/main.pdf` is the locally
+  <https://github.com/TheAndrewF/CrunchReLU-Paper> (release `v1.0.1`).
+- **Source bundle:** `manuscript/arxiv_source_v1.0.1.tar.gz` is the frozen
+  12-file bundle for release `v1.0.1`: `main.tex`, `references.tex`, the five
+  `generated/*.tex` table inputs, and the five `generated/figures/*.png`
+  images. It matches the `v1.0.1` release, not the later Preprints.org edits on
+  `main`. For the current `main` manuscript, upload the current `main.tex`,
+  `references.tex`, and `generated/` preserving relative paths (or rebuild a
+  versioned bundle for a new release). `manuscript/main.pdf` is the locally
   compiled reference PDF (12 pages).
 
 ## Abstract (plain text for the arXiv form)
@@ -30,34 +36,37 @@ Learnable activation functions promise to adapt nonlinearity to the task, but cr
 
 ## Pre-submission checklist completed locally
 
-- [x] `main.tex` compiles cleanly with Tectonic 0.17.0: 12 pages, zero LaTeX
-      warnings, no unresolved references or citations.
+- [x] Current `main.tex` compiles cleanly with Tectonic 0.17.0: 12 pages, zero
+      LaTeX warnings, no unresolved references or citations.
 - [x] LaTeX source uses only standard packages (`amsmath`, `amssymb`,
       `graphicx`, `booktabs`, `hyperref`, `microtype`, `xcolor`, `geometry`,
       `fontenc`) and contains no non-ASCII bytes.
 - [x] No leftover `{{...}}` placeholders in the Markdown or LaTeX manuscript.
-- [x] All `\input` files and `\includegraphics` assets are included in
-      `arxiv_source_v1.0.2.tar.gz`.
+- [x] All `\input` files and `\includegraphics` assets for the frozen `v1.0.1`
+      bundle are included in `arxiv_source_v1.0.1.tar.gz`; the current
+      `main.tex` uses the same inputs plus the Preprints.org metadata and
+      declaration edits on `main`.
 - [x] Author name, title, and PDF metadata (`pdftitle`, `pdfauthor`) are set
       to Andrew Arrabal Ferreira.
 - [x] Numeric claims in the abstract and conclusion match the canonical
       report `results/20261228_131037_analysis_20m_3seed_canonical_final/`.
 - [x] Code and Data Availability section includes the public repository URL
-      and release `v1.0.2`.
+      and release `v1.0.1`.
 - [x] Conservative claims are preserved: V3 beats GELU by 0.0567 nats, but the
       paired V3-learned − ReLU² 95% interval (`[-0.01642, +0.00113]`) includes
       zero; no whole-model efficiency claim is made.
 - [x] Artifact manifest: `MANIFEST.sha256` verified with zero mismatches.
-- [x] Public repository and release `v1.0.2` exist at
+- [x] Public repository and release `v1.0.1` exist at
       <https://github.com/TheAndrewF/CrunchReLU-Paper>.
 
 ## Remaining manual steps (author only)
 
 1. Sign in to arXiv and start a new submission (if the category requires
    endorsement, request it first).
-2. Upload `manuscript/arxiv_source_v1.0.2.tar.gz` as the source; or upload
-   `main.tex`, `references.tex`, and `generated/` preserving their relative
-   paths.
+2. For the frozen `v1.0.1` release, upload
+   `manuscript/arxiv_source_v1.0.1.tar.gz`; for the current `main` manuscript,
+   upload current `main.tex`, `references.tex`, and `generated/` preserving
+   relative paths, or rebuild a versioned bundle for a new release.
 3. Compare the arXiv-generated PDF against `manuscript/main.pdf` for figure
    placement, table widths, and references.
 4. Paste the title, author, comments, and plain-text abstract above; select
