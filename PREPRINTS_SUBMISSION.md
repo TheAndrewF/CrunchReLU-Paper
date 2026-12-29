@@ -19,10 +19,10 @@ Source: <https://www.preprints.org/instructions_for_authors> and
   archive.
 - **PDF:** The written instructions list Word and LaTeX, not PDF, as accepted
   manuscript formats, and say preprints are posted as PDF. The live submission
-  form shown to the author on 2026-12-29 does contain a PDF upload box. If the
-  form accepts `manuscript/main.pdf` there, use that PDF for the box and keep
-  the LaTeX `.zip` ready in case the editor requests source files. If the form
-  rejects the PDF, upload `manuscript/preprints_source.zip` instead.
+  form has a required **Manuscript File** field that accepts ZIP, DOC, DOCX, or
+  TEX (not PDF), plus a separate optional **PDF Version** field that accepts PDF.
+  Upload `manuscript/preprints_source.zip` in Manuscript File and
+  `manuscript/main.pdf` in PDF Version.
 - **First page:** must contain the title, author list, abstract, keywords,
   corresponding author contact details, and affiliations for all authors.
 - **Bibliography and structure:** comprehensive bibliography and the structure
@@ -37,8 +37,9 @@ Source: <https://www.preprints.org/instructions_for_authors> and
 - **Screening:** editorial screening normally takes up to 24 hours on working
   days; it is not peer review. Once a DOI is registered, the preprint cannot be
   completely removed.
-- **Graphical abstract:** recommended but optional (JPG or PNG, not a
-  screenshot of the textual abstract). None is supplied.
+- **Graphical abstract:** recommended but optional. The form accepts PNG, JPG,
+  JPEG, WEBP, or TIFF up to 20 MB; a screenshot of the textual abstract does not
+  qualify. None is supplied.
 
 The manuscript uses a standard `article` class rather than the MDPI/Preprints
 template because the instructions explicitly allow any style. It now includes
@@ -65,6 +66,22 @@ disclosure.
   `v1.0.1`, <https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1>
 - **Manuscript length:** 12 pages, 4 figures, 5 tables
 - **Prior posting:** none; no journal submission is pending
+
+### Upload fields (live form, checked 2026-12-29)
+
+| Form field | Required? | What to put |
+|---|---|---|
+| **Manuscript File** | Yes | `manuscript/preprints_source.zip` (ZIP, DOC, DOCX, or TEX only; PDF is not accepted here). |
+| **PDF Version** | No | `manuscript/main.pdf` (PDF only, up to 200 MB). |
+| **Graphic Abstract** | No | Leave empty unless a purpose-made PNG/JPG is available; do not use a screenshot of the abstract. |
+| **Figures and Tables** | No | Leave empty; all 4 figures and 5 tables are embedded in `main.pdf` and included in the source archive. |
+| **Supplementary File** | No | Leave empty; do not upload the whole reproducibility artifact. |
+| **Supplementary Files** (URL) | No | `https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1` |
+| **Supplementary Caption** | With URL | `Code and data, release v1.0.1` (29 characters; the field limit is 30). |
+
+The optional fields can be left blank. If a second external link is wanted, add
+`https://github.com/TheAndrewF/CrunchReLU-Paper` with the caption
+`Project repository` (18 characters).
 
 ### Abstract (plain text for the form)
 
@@ -94,10 +111,10 @@ Learnable activation functions promise to adapt nonlinearity to the task, but cr
 
 | Purpose | File | Notes |
 |---|---|---|
-| Manuscript for the PDF box | `manuscript/main.pdf` | Authoritative LaTeX-compiled PDF; 12 pages, 4 figures, 5 tables; Tectonic 0.17.0; zero LaTeX warnings. Use this, not `paper.pdf`. |
-| LaTeX source archive | `manuscript/preprints_source.zip` | 12 source files with `main.tex` at archive root: `references.tex`, five generated table `.tex` inputs, and five figure `.png` files. No PDF inside. |
+| Manuscript File (required) | `manuscript/preprints_source.zip` | LaTeX source archive: 12 source files with `main.tex` at archive root (`references.tex`, five generated table `.tex` inputs, and five figure `.png` files). No PDF inside. This field accepts ZIP, DOC, DOCX, or TEX, not PDF. |
+| PDF Version (optional) | `manuscript/main.pdf` | Authoritative LaTeX-compiled PDF; 12 pages, 4 figures, 5 tables; Tectonic 0.17.0; zero LaTeX warnings. Use this, not `paper.pdf`. |
 | Source of record (for inspection only) | `manuscript/main.tex` | Uses only standard packages; no `.bib` file is needed because references are inline in `references.tex`. |
-| External code/data link | `https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1` | Paste into the data/code link field; do not upload the whole artifact unless the editor asks. |
+| External code/data link | `https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1` | Paste under **Supplementary Files** with caption `Code and data, release v1.0.1`; do not upload the whole artifact unless the editor asks. |
 
 `manuscript/paper.pdf` is a 13-page convenience HTML rendering and must not be
 submitted as the manuscript. `manuscript/arxiv_source_v1.0.1.tar.gz` is the
@@ -111,17 +128,24 @@ edits and is not a substitute for `preprints_source.zip`.
 2. Enter the title, abstract, keywords, author name, affiliation
    (`Independent researcher`), corresponding email, and subject area from the
    metadata above. Select article type **Article**. ORCID is optional.
-3. Upload `manuscript/main.pdf` in the PDF box. If the form asks for a Word or
-   LaTeX source file, upload `manuscript/preprints_source.zip`.
-4. Add the code/data link
-   <https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1>.
-5. Confirm the CC BY 4.0 license and the Preprints.org policy statements
+3. In **Manuscript File** (required; ZIP, DOC, DOCX, or TEX only), upload
+   `manuscript/preprints_source.zip` (do not extract it).
+4. In **PDF Version** (optional; PDF only), upload `manuscript/main.pdf`.
+5. Leave **Graphic Abstract**, **Figures and Tables**, and **Supplementary
+   File** empty: no purpose-made graphic abstract is supplied, all 4 figures and
+   5 tables are embedded in the PDF and source archive, and the code/data are
+   linked externally rather than uploaded.
+6. In **Supplementary Files** (URL), paste
+   <https://github.com/TheAndrewF/CrunchReLU-Paper/releases/tag/v1.0.1>. In
+   **Supplementary Caption**, enter `Code and data, release v1.0.1` (29
+   characters; limit 30).
+7. Confirm the CC BY 4.0 license and the Preprints.org policy statements
    (perpetual non-exclusive distribution license, right to grant it, and
    awareness that the preprint cannot be completely removed once posted).
-6. Submit and watch for screening email. Screening is normally within one
+8. Submit and watch for screening email. Screening is normally within one
    working day; editors may ask for source files, a graphical abstract, or
    minor corrections.
-7. When the preprint is live, record the Preprints.org URL and DOI here and in
+9. When the preprint is live, record the Preprints.org URL and DOI here and in
    `CITATION.cff`, `README.md`, and `manuscript/main.tex` in a **new** patch
    release; do not rewrite any published release.
 
