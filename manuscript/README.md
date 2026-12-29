@@ -16,7 +16,9 @@ Paper/preprint sources and build artifacts for the CrunchReLU study.
 | `fill_from_report.py` | Fills V3 macros in `main.tex`, writes `paper.md`, and checks for leftover Markdown placeholders. |
 | `render_paper.py` | Markdown -> HTML; with `--pdf`, uses Edge (or Chrome) headless and MathJax. |
 | `make_arxiv_bundle.py` | Builds the deterministic arXiv source archive from `main.tex`, its `\input` files, and figures. |
-| `arxiv_source_v1.0.1.tar.gz` | arXiv submission source bundle (12 files); see `../ARXIV_SUBMISSION.md`. |
+| `make_preprints_bundle.py` | Builds the deterministic Preprints.org LaTeX source `.zip` from the same files. |
+| `arxiv_source_v1.0.2.tar.gz` | arXiv submission source bundle (12 files); see `../ARXIV_SUBMISSION.md`. |
+| `preprints_source_v1.0.2.zip` | Preprints.org LaTeX source bundle (12 files); see `../PREPRINTS_SUBMISSION.md`. |
 | `generated/` | Report-generated tables, copied figures, and `sources.json` with exact source paths. |
 
 ## Generated assets
@@ -66,8 +68,9 @@ Push-Location paper/manuscript
 tectonic main.tex
 Pop-Location
 
-# 5. Build the deterministic arXiv source bundle
+# 5. Build the deterministic arXiv and Preprints.org source bundles
 python paper/manuscript/make_arxiv_bundle.py
+python paper/manuscript/make_preprints_bundle.py
 ```
 
 Build dependencies: `markdown`, `pymdown-extensions`, and Edge/Chrome for
@@ -87,10 +90,10 @@ Build dependencies: `markdown`, `pymdown-extensions`, and Edge/Chrome for
   whole-model training speedups; the main LLM benchmark uses eager execution.
 - If prose changes, edit `paper_template.md` (and `main.tex` for the LaTeX
   copy), rerun `fill_from_report.py`, then regenerate `paper.html`/`paper.pdf`,
-  `main.pdf`, and the arXiv bundle. Do not edit `paper.md` directly, because it
-  is overwritten.
+  `main.pdf`, and both source bundles. Do not edit `paper.md` directly, because
+  it is overwritten.
 - The manuscript has a **Code and Data Availability** section pointing to
-  <https://github.com/TheAndrewF/CrunchReLU-Paper> release `v1.0.1`. It has
-  not been submitted to arXiv; `../ARXIV_SUBMISSION.md` records the remaining
-  author-only steps.
+  <https://github.com/TheAndrewF/CrunchReLU-Paper> release `v1.0.2`. It has
+  not been posted on Preprints.org or submitted to arXiv; `../PREPRINTS_SUBMISSION.md`
+  and `../ARXIV_SUBMISSION.md` record the remaining author-only steps.
 

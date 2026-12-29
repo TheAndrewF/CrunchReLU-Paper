@@ -1,12 +1,15 @@
 # CrunchReLU: A Controlled Study of Learnable Piecewise-Cubic Activations in Small-Scale Language Model Pretraining
 
 **Andrew Arrabal Ferreira**  
-Independent researcher · <https://github.com/TheAndrewF>  
+Independent researcher  
+Correspondence: <ultraandrew2011@gmail.com> · <https://github.com/TheAndrewF>  
 December 2026
 
 ## Abstract
 
 Learnable activation functions promise to adapt nonlinearity to the task, but credible claims require matched parameter counts, data order, optimization, and hardware timing. We present a controlled study of *CrunchReLU*, a family of learnable piecewise-cubic activations, in 20M-token pretraining of a 6.88M-parameter GPT-style language model on byte-level BPE TinyStories. The published V1 function is clearly worse than standard baselines: $2.5024 \pm 0.0052$ final validation cross-entropy versus $2.3055 \pm 0.0008$ for GELU and $2.2564 \pm 0.0081$ for $\mathrm{ReLU}^2$ (mean ± sample std over three seeds). Ablations rule out the fused Triton CUDA kernel and output amplitude as causes; a local analysis identifies kinked cubic joins and a large saturating negative branch instead. We derive two smooth replacements. V2 uses a zero negative tail and identity positive tail, obtaining $2.3026 \pm 0.0049$, statistically indistinguishable from GELU. V3 uses a quadratic positive tail and a cubic middle branch matching $\mathrm{ReLU}^2$ in value and slope at $x=1$; it attains 2.2488 ± 0.0108 (learned) and 2.2525 ± 0.0107 (fixed). All three V3 learned seeds finish below $\mathrm{ReLU}^2$, but the three-seed 95% interval includes zero, so we report a small, consistent edge rather than a decisive win. Overall, V2 matches GELU and V3 achieves the best validation loss in this benchmark—better than GELU and slightly ahead of $\mathrm{ReLU}^2$—but only in this small-scale, three-seed setting and without a clear efficiency advantage; this is not evidence of universal or easy superiority. Learned parameters show consistent layer-wise drift, fixed smooth defaults are worse on every seed, and all candidates pass gradient, stability, and full-graph compilation checks. We release code, data cache, every timestamped run, and a SHA-256 manifest.
+
+**Keywords:** activation functions; learnable activations; CrunchReLU; language model pretraining; TinyStories; reproducibility
 
 ## 1. Introduction
 
@@ -112,7 +115,7 @@ This function is $C^1$ at both joins at the default. It has a small negative dip
 
 To test whether V1's deficit is mainly an output-amplitude mismatch, we include a fixed control $\mathrm{V1}\times0.4$: the exact V1 contract multiplied by $0.4$, with trainable $(a,b)$ and the fused CUDA path in eager mode. This changes only the output scale, not the location of the kink or the shape of the negative branch.
 
-## 3. Matched experimental protocol
+## 3. Methods: matched experimental protocol
 
 ### 3.1 Data
 
@@ -139,6 +142,10 @@ The same harness measures isolated activation latency with 25 warmup iterations,
 ### 3.5 Metrics and aggregation
 
 The primary metric is final validation cross-entropy loss in nats per token. Lower is better. We report mean and sample standard deviation over seeds, and paired per-seed differences versus GELU and $\mathrm{ReLU}^2$. Because runs are matched by seed, paired differences have lower variance than independent comparisons. We also report event-timed ms/step, event tokens/s, and peak allocated MB. The canonical report combines completed runs from the main, V2, and V3 experiment directories; when a baseline seed appears in multiple directories, the first directory is kept and the duplicate is listed in a drift-check table. No run directory is overwritten or edited.
+
+### 3.6 Use of AI tools
+
+Generative AI and AI-assisted coding tools, including OpenCode coding agents, were used during this work for software implementation, experiment orchestration, data-analysis scripting, and drafting and editing of the manuscript and artifact documentation. The author reviewed the outputs, checked the reported numerical results against the canonical analysis report, and takes full responsibility for the manuscript, code, and data.
 
 ## 4. Results
 
@@ -249,7 +256,7 @@ CrunchReLU V1, as published, is a clear negative result under matched small-GPT 
 
 ## Code and Data Availability
 
-The complete reproducibility artifact—benchmark code, exact tokenized data cache, verification runs, raw training outputs, figures, environment metadata, manuscript sources, and a SHA-256 manifest—is publicly available at <https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.1`. The included `README.md` documents the reproduction pipeline, and the manuscript source and compiled PDF are in the `manuscript/` directory.
+The complete reproducibility artifact—benchmark code, exact tokenized data cache, verification runs, raw training outputs, figures, environment metadata, manuscript sources, and a SHA-256 manifest—is publicly available at <https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.2`. The included `README.md` documents the reproduction pipeline, and the manuscript source and compiled PDF are in the `manuscript/` directory.
 
 ## Appendix A. Per-seed results
 
@@ -297,6 +304,18 @@ The canonical tables are regenerated from the append-only `report.json` by `benc
 - `results/20261228_104256_llm_20m_3seed_main/`
 - `results/20261228_111407_llm_20m_v2_3seed/`
 - `results/20261228_113814_llm_20m_v3_3seed/`
+
+## Author Contributions
+
+Conceptualization, methodology, software, validation, formal analysis, investigation, data curation, visualization, and project administration: Andrew Arrabal Ferreira. Writing—original draft preparation and writing—review and editing: Andrew Arrabal Ferreira. The author has read and agreed to the submitted version of the manuscript.
+
+## Funding
+
+This research received no external funding.
+
+## Conflicts of Interest
+
+The author declares no conflicts of interest.
 
 ## References
 

@@ -3,7 +3,8 @@
 **Status: submission-ready, not submitted.** This file records the intended
 arXiv metadata and the checks completed locally. Submitting requires the
 author's arXiv account and, for a first submission in some categories, arXiv's
-endorsement process.
+endorsement process. The Preprints.org submission package is prepared
+separately in `PREPRINTS_SUBMISSION.md`.
 
 ## Submission metadata
 
@@ -16,8 +17,8 @@ endorsement process.
 - **License:** CC BY 4.0 (recommended for the manuscript; the code and data
   carry their own licenses, see `LICENSES.md`)
 - **Comments:** 12 pages, 4 figures, 5 tables. Code, data, and all raw runs:
-  <https://github.com/TheAndrewF/CrunchReLU-Paper> (release `v1.0.1`).
-- **Source bundle:** `manuscript/arxiv_source_v1.0.1.tar.gz` contains
+  <https://github.com/TheAndrewF/CrunchReLU-Paper> (release `v1.0.2`).
+- **Source bundle:** `manuscript/arxiv_source_v1.0.2.tar.gz` contains
   `main.tex`, `references.tex`, the five `generated/*.tex` table inputs, and
   the five `generated/figures/*.png` images. Upload this archive (or the
   equivalent files) as the arXiv source. `manuscript/main.pdf` is the locally
@@ -36,25 +37,25 @@ Learnable activation functions promise to adapt nonlinearity to the task, but cr
       `fontenc`) and contains no non-ASCII bytes.
 - [x] No leftover `{{...}}` placeholders in the Markdown or LaTeX manuscript.
 - [x] All `\input` files and `\includegraphics` assets are included in
-      `arxiv_source_v1.0.1.tar.gz`.
+      `arxiv_source_v1.0.2.tar.gz`.
 - [x] Author name, title, and PDF metadata (`pdftitle`, `pdfauthor`) are set
       to Andrew Arrabal Ferreira.
 - [x] Numeric claims in the abstract and conclusion match the canonical
       report `results/20261228_131037_analysis_20m_3seed_canonical_final/`.
 - [x] Code and Data Availability section includes the public repository URL
-      and release `v1.0.1`.
+      and release `v1.0.2`.
 - [x] Conservative claims are preserved: V3 beats GELU by 0.0567 nats, but the
       paired V3-learned − ReLU² 95% interval (`[-0.01642, +0.00113]`) includes
       zero; no whole-model efficiency claim is made.
 - [x] Artifact manifest: `MANIFEST.sha256` verified with zero mismatches.
-- [x] Public repository and release `v1.0.1` exist at
+- [x] Public repository and release `v1.0.2` exist at
       <https://github.com/TheAndrewF/CrunchReLU-Paper>.
 
 ## Remaining manual steps (author only)
 
 1. Sign in to arXiv and start a new submission (if the category requires
    endorsement, request it first).
-2. Upload `manuscript/arxiv_source_v1.0.1.tar.gz` as the source; or upload
+2. Upload `manuscript/arxiv_source_v1.0.2.tar.gz` as the source; or upload
    `main.tex`, `references.tex`, and `generated/` preserving their relative
    paths.
 3. Compare the arXiv-generated PDF against `manuscript/main.pdf` for figure

@@ -14,6 +14,7 @@ __pycache__/
 *.synctex.gz
 *.bbl
 *.blg
+*.log
 
 # OS / editor noise
 .DS_Store

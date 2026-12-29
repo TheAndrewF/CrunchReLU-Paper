@@ -1,23 +1,27 @@
 # CrunchReLU Research Artifact
 
 Public repository: <https://github.com/TheAndrewF/CrunchReLU-Paper> (release
-`v1.0.1`).
+`v1.0.2`).
 
 Self-contained, structured snapshot of **all benchmark code, data, outputs,
 figures, environment metadata, and manuscript sources** for the CrunchReLU
-study. The snapshot was refreshed on 2026-12-28 from the live workspace
+study. The snapshot was refreshed on 2026-12-29 from the live workspace
 (`results/` is append-only); the workspace root remains the source of truth.
 
-`MANIFEST.sha256` currently tracks **486 files**. The snapshot contains 26
-timestamped run directories, 58 completed run subdirectories, and one
-interrupted run retained for provenance. The canonical three-seed analysis
-selects 30 completed runs (ten activation configurations across three seeds).
+`MANIFEST.sha256` tracks every file in this snapshot (see the manifest for the
+authoritative count). The snapshot contains 26 timestamped run directories, 58
+completed run subdirectories, and one interrupted run retained for provenance.
+The canonical three-seed analysis selects 30 completed runs (ten activation
+configurations across three seeds).
 
 **Publication status:** the reproducibility artifact is published at
-<https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.1`. The
-manuscript is prepared for arXiv submission (see `ARXIV_SUBMISSION.md` and
-`manuscript/arxiv_source_v1.0.1.tar.gz`); no arXiv or journal submission has
-been made yet, and no new PyPI release was performed as part of this snapshot.
+<https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.2`. The
+manuscript is prepared for Preprints.org (see `PREPRINTS_SUBMISSION.md`,
+`manuscript/main.pdf`, and `manuscript/preprints_source_v1.0.2.zip`) and, as an
+alternative, for arXiv (`ARXIV_SUBMISSION.md` and
+`manuscript/arxiv_source_v1.0.2.tar.gz`). No preprint has been posted on
+Preprints.org, arXiv, or any journal yet, no journal submission has been made,
+and no new PyPI release was performed as part of this snapshot.
 
 **Licenses:** code and experiment outputs are MIT (`LICENSE`), the manuscript
 and its figures are CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`), and the TinyStories
@@ -29,7 +33,7 @@ scope table and attribution, and `CITATION.cff` for citation metadata.
 | Item | Path |
 |---|---|
 | LaTeX manuscript (source of record) | `manuscript/main.tex` |
-| Compiled LaTeX PDF (12 pages) | `manuscript/main.pdf` |
+| Compiled LaTeX PDF (12 pages; submission PDF) | `manuscript/main.pdf` |
 | Markdown manuscript for local reading | `manuscript/paper.md` |
 | Rendered HTML / PDF (13 pages, MathJax) | `manuscript/paper.html`, `manuscript/paper.pdf` |
 | Generated tables and copied figures | `manuscript/generated/` |
@@ -38,8 +42,10 @@ scope table and attribution, and `CITATION.cff` for citation metadata.
 | Activation-shape analysis | `results/20261228_113936_analysis_activation_shapes/` |
 | Latest V1 verification run | `results/20261228_115717_verify_CubicCrunchReLU/` |
 | V2, scaled-V1, and V3 verification runs | `results/20261228_110130_verify_CrunchReLUV2/`, `results/20261228_110209_verify_ScaledCrunchReLUV1/`, `results/20261228_113251_verify_CrunchReLUV3/` |
+| Preprints.org metadata and checklist | `PREPRINTS_SUBMISSION.md` |
+| Preprints.org LaTeX source bundle (12 files) | `manuscript/preprints_source_v1.0.2.zip` |
 | arXiv metadata and checklist | `ARXIV_SUBMISSION.md` |
-| arXiv source bundle (12 files) | `manuscript/arxiv_source_v1.0.1.tar.gz` |
+| arXiv source bundle (12 files) | `manuscript/arxiv_source_v1.0.2.tar.gz` |
 | Citation metadata | `CITATION.cff` |
 | License scope and texts | `LICENSES.md`, `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `data/LICENSE` |
 
@@ -93,6 +99,7 @@ Conservative interpretation:
 | `results_index.json` | Machine-readable index of every run subdirectory with status (`completed`, `failed`, `incomplete`) and final validation loss. |
 | `figures/` | Mirror of generated PNG plots organized by source run directory. |
 | `environment/` | Python/PyTorch/CUDA/Triton/GPU versions, `pip freeze`, and public repository revisions. |
+| `PREPRINTS_SUBMISSION.md` | Preprints.org metadata, accepted-format notes, plain-text abstract, completed local checks, and remaining author-only upload steps. |
 | `ARXIV_SUBMISSION.md` | Intended arXiv metadata, plain-text abstract, completed local checks, and remaining author-only submission steps. |
 | `CITATION.cff` | CFF 1.2.0 citation metadata for the artifact and manuscript. |
 | `LICENSE`, `LICENSE-CC-BY-4.0.txt`, `LICENSES.md`, `data/LICENSE` | MIT code license, CC BY 4.0 manuscript text, license scope/attribution table, and CDLA-Sharing-1.0 text for the TinyStories-derived cache. |
@@ -237,8 +244,9 @@ Push-Location paper/manuscript
 tectonic main.tex
 Pop-Location
 
-# 8. Build the deterministic arXiv source bundle
+# 8. Build the deterministic arXiv and Preprints.org source bundles
 python paper/manuscript/make_arxiv_bundle.py
+python paper/manuscript/make_preprints_bundle.py
 
 # 9. Refresh this artifact snapshot, index, and SHA-256 manifest
 python paper/sync_artifact.py
