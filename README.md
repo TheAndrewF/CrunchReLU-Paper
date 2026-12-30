@@ -1,5 +1,7 @@
 # CrunchReLU Research Artifact
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25792217.svg)](https://doi.org/10.5281/zenodo.25792217)
+
 Public repository: <https://github.com/TheAndrewF/CrunchReLU-Paper> (release
 `v1.0.1`).
 
