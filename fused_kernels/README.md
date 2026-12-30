@@ -8,14 +8,14 @@ releases are left unchanged.
 
 ## Contents
 
-- `main.tex`, `references.tex` ? LaTeX source
-- `main.pdf` ? compiled 15-page manuscript PDF
-- `generated/*.tex` ? generated tables included by `main.tex`
-- `figures/*.png` ? figures referenced by `main.tex`
-- `make_assets.py` ? rebuilds the generated tables/figures from the sibling
+- `main.tex`, `references.tex` — LaTeX source
+- `main.pdf` — compiled 15-page manuscript PDF
+- `generated/*.tex` — generated tables included by `main.tex`
+- `figures/*.png` — figures referenced by `main.tex`
+- `make_assets.py` — rebuilds the generated tables/figures from the sibling
   experiment repository's `results/` tree
-- `assets_summary.json` ? summary values read by `make_assets.py`
-- `paper_fused_kernels_tex_source.zip` ? self-contained Zenodo-ready source
+- `assets_summary.json` — summary values read by `make_assets.py`
+- `paper_fused_kernels_tex_source.zip` — self-contained Zenodo-archived source
   bundle (source, figures, generated tables, script, summary, PDF, README)
 
 ## Build
@@ -33,6 +33,7 @@ or run `pdflatex main.tex` twice.
 Experiment code and append-only results are in
 `TheAndrewF/CrunchReLU-Experiments` at commit `e446644`. Funding: this
 research was supported by an Emergent Ventures grant (grant number #94733)
-from the Mercatus Center at George Mason University. A Zenodo deposit is being
-prepared for the manuscript and artifact; no DOI or posting is claimed in this
-snapshot.
+from the Mercatus Center at George Mason University.
+
+The manuscript and artifact are archived on Zenodo at
+<https://doi.org/10.5281/zenodo.25792217>.

@@ -27,11 +27,11 @@ are unchanged.
 
 - LaTeX source and compiled PDF: `fused_kernels/main.tex`, `fused_kernels/main.pdf`
 - Generated tables and figures: `fused_kernels/generated/`, `fused_kernels/figures/`
-- Zenodo-ready source bundle: `fused_kernels/paper_fused_kernels_tex_source.zip`
+- Zenodo-archived source bundle: `fused_kernels/paper_fused_kernels_tex_source.zip`
 - Details and build instructions: `fused_kernels/README.md`
 
-A Zenodo deposit is being prepared for the fused-kernel manuscript and
-artifact; no DOI or posting is claimed for it in this snapshot.
+The fused-kernel manuscript and artifact are archived on Zenodo:
+<https://doi.org/10.5281/zenodo.25792217>.
 
 **Publication status:** the reproducibility artifact is published at
 <https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.1`. Current
