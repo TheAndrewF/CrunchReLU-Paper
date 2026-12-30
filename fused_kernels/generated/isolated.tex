@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Isolated activation latency in bfloat16 on a $64\times512\times2048$ tensor, measured with warmup and CUDA events. ``Eager fwd+bwd'' uses the Triton path for V2/V3; ``compile fwd+bwd'' uses \texttt{torch.compile(fullgraph=True)}, which traces the pure-PyTorch fallback. Ratios compare median latency with the same run's GELU measurement. The two gate runs have separate GELU anchors, so ratios are comparable within, not across, runs.}
+\label{tab:isolated}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccccc}
+\toprule
+ & & Eager & Eager & Ratio vs & Compile & Ratio vs \\
+Gate run & Activation & fwd (ms) & fwd+bwd (ms) & GELU & fwd+bwd (ms) & GELU \\
+\midrule
+V2 gate & GELU & 0.692 & 1.733 & 1.00$\times$ & 2.325 & 1.00$\times$ \\
+V2 gate & SiLU & 0.691 & 1.713 & 0.99$\times$ & 2.338 & 1.01$\times$ \\
+V2 gate & CrunchReLU V2 & 0.690 & 2.443 & 1.41$\times$ & 2.364 & 1.02$\times$ \\
+V3 gate & GELU & 0.694 & 1.729 & 1.00$\times$ & 2.533 & 1.00$\times$ \\
+V3 gate & SiLU & 0.693 & 1.780 & 1.03$\times$ & 2.556 & 1.01$\times$ \\
+V3 gate & CrunchReLU V3 & 0.692 & 2.532 & 1.46$\times$ & 2.576 & 1.02$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}

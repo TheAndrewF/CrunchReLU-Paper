@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\caption{100M-token 3-seed comparison between the original non-fused track and the fused-kernel track (20,946,836-parameter GPT, 100,007,936 tokens seen, seeds 1337--1339). Entries are means over three seeds; the last column is fused minus non-fused final validation loss. For GELU, ReLU$^2$, and V1 the two columns are independent reruns of pre-existing execution paths; V1 uses its package CUDA path in both archived tracks, not the new fused V2/V3 kernels. For V2 and V3 the rerun changes the execution path.}
+\label{tab:fused-100m}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+ & Val loss & Step (ms) & Peak (MB) & $\Delta$ loss \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}
+Activation & non-fused $\to$ fused & non-fused $\to$ fused & non-fused $\to$ fused & fused $-$ non-fused \\
+\midrule
+GELU & $1.7129 \to 1.7138$ & $50.58 \to 49.69$ & $2229.8 \to 2229.8$ & $+0.0009$ \\
+$\ReLU^2$ & $1.7117 \to 1.7109$ & $70.97 \to 72.25$ & $2702.9 \to 2702.9$ & $-0.0008$ \\
+V1 (learned) & $1.8080 \to 1.8067$ & $53.31 \to 50.34$ & $2229.7 \to 2229.7$ & $-0.0014$ \\
+V2 (learned) & $1.7503 \to 1.7516$ & $101.29 \to 49.13$ & $3418.7 \to 2229.7$ & $+0.0012$ \\
+V3 (learned) & $1.7066 \to 1.7075$ & $110.22 \to 47.50$ & $3418.7 \to 2230.0$ & $+0.0009$ \\
+\bottomrule
+\end{tabular}
+\end{table}

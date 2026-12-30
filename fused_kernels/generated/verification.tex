@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Verification gate results for the fused V2 and V3 paths. Each entry is the outcome of the corresponding check. Float64 gradcheck uses the pure-PyTorch fallback. The fp32 and bf16 range-finiteness checks exercise the eager CUDA path for V2/V3. The full-graph compile checks run the compiled fallback and compare it with eager execution (fused for V2/V3) in the same dtype.}
+\label{tab:verification}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+ & & \multicolumn{2}{c}{Range finiteness} & \multicolumn{2}{c}{Full-graph compile} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Variant & Gradcheck fp64 & fp32 & bf16 & fp32 & bf16 \\
+\midrule
+CrunchReLU V2 & \texttt{Pass} & \texttt{Pass} & \texttt{Pass} & \texttt{Pass} & \texttt{Pass} \\
+CrunchReLU V3 & \texttt{Pass} & \texttt{Pass} & \texttt{Pass} & \texttt{Pass} & \texttt{Pass} \\
+\bottomrule
+\end{tabular}
+\end{table}

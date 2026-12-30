@@ -16,6 +16,23 @@ completed run subdirectories, and one interrupted run retained for provenance.
 The canonical three-seed analysis selects 30 completed runs (ten activation
 configurations across three seeds).
 
+## Fused Triton-kernel manuscript (`v2.0.0`)
+
+This repository also hosts the separate follow-up manuscript *Fused Triton
+Kernels for Learnable Piecewise-Cubic Activations in Small-Scale Language Model
+Pretraining* under [`fused_kernels/`](fused_kernels/). It is a distinct work
+from the original CrunchReLU manuscript documented below; the original
+manuscript files, Preprints.org materials, and the `v1.0.0` / `v1.0.1` releases
+are unchanged.
+
+- LaTeX source and compiled PDF: `fused_kernels/main.tex`, `fused_kernels/main.pdf`
+- Generated tables and figures: `fused_kernels/generated/`, `fused_kernels/figures/`
+- Zenodo-ready source bundle: `fused_kernels/paper_fused_kernels_tex_source.zip`
+- Details and build instructions: `fused_kernels/README.md`
+
+A Zenodo deposit is being prepared for the fused-kernel manuscript and
+artifact; no DOI or posting is claimed for it in this snapshot.
+
 **Publication status:** the reproducibility artifact is published at
 <https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.1`. Current
 `main` contains the Preprints.org-ready manuscript (see

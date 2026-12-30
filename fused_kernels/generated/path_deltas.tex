@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Paired fused-minus-original final validation-loss differences for the five core activations, with two-sided 95\% Student-$t$ intervals over three paired seeds. ``Original'' is the non-fused track, which uses pure PyTorch for V2/V3 and pre-existing paths for the other activations (including V1's package CUDA path); ``fused'' is the kernel-track rerun. Tracks are compared only by seed. These are path-stability checks, not evidence that one path learns a better activation.}
+\label{tab:path-deltas}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrc}
+\toprule
+Budget & Activation & Original loss & Fused loss & $\Delta$ & 95\% CI \\
+\midrule
+20M & GELU & 2.30551 & 2.30549 & $-0.00002$ & $[-0.00729, +0.00726]$ \\
+20M & $\ReLU^2$ & 2.25643 & 2.25504 & $-0.00139$ & $[-0.01440, +0.01162]$ \\
+20M & V1 (learned) & 2.50244 & 2.49031 & $-0.01212$ & $[-0.03545, +0.01120]$ \\
+20M & V2 (learned) & 2.30261 & 2.30240 & $-0.00022$ & $[-0.01541, +0.01498]$ \\
+20M & V3 (learned) & 2.24879 & 2.25047 & $+0.00168$ & $[+0.00027, +0.00309]$ \\
+100M & GELU & 1.71292 & 1.71379 & $+0.00087$ & $[-0.00185, +0.00360]$ \\
+100M & $\ReLU^2$ & 1.71166 & 1.71088 & $-0.00079$ & $[-0.00574, +0.00417]$ \\
+100M & V1 (learned) & 1.80805 & 1.80666 & $-0.00138$ & $[-0.00404, +0.00128]$ \\
+100M & V2 (learned) & 1.75034 & 1.75159 & $+0.00125$ & $[-0.00140, +0.00389]$ \\
+100M & V3 (learned) & 1.70658 & 1.70749 & $+0.00091$ & $[-0.00632, +0.00814]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

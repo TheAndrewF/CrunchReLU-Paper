@@ -1,0 +1,28 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Per-seed final validation losses for the 100M-token comparison. The difference is fused minus non-fused.}
+\label{tab:per-seed-100m}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Activation & Seed & Non-fused loss & Fused loss & $\Delta$ \\
+\midrule
+GELU & 1337 & 1.70993 & 1.71206 & $+0.00212$ \\
+GELU & 1338 & 1.71392 & 1.71433 & $+0.00041$ \\
+GELU & 1339 & 1.71490 & 1.71498 & $+0.00008$ \\
+$\ReLU^2$ & 1337 & 1.71141 & 1.71293 & $+0.00152$ \\
+$\ReLU^2$ & 1338 & 1.71149 & 1.70964 & $-0.00185$ \\
+$\ReLU^2$ & 1339 & 1.71209 & 1.71007 & $-0.00202$ \\
+V1 (learned) & 1337 & 1.80447 & 1.80289 & $-0.00159$ \\
+V1 (learned) & 1338 & 1.81231 & 1.80998 & $-0.00234$ \\
+V1 (learned) & 1339 & 1.80735 & 1.80713 & $-0.00022$ \\
+V2 (learned) & 1337 & 1.75111 & 1.75123 & $+0.00012$ \\
+V2 (learned) & 1338 & 1.74895 & 1.75033 & $+0.00138$ \\
+V2 (learned) & 1339 & 1.75098 & 1.75321 & $+0.00224$ \\
+V3 (learned) & 1337 & 1.70765 & 1.70533 & $-0.00232$ \\
+V3 (learned) & 1338 & 1.70666 & 1.70998 & $+0.00332$ \\
+V3 (learned) & 1339 & 1.70542 & 1.70715 & $+0.00173$ \\
+\bottomrule
+\end{tabular}
+\end{table}

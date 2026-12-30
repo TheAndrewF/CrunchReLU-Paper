@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Fused-kernel 20M-token 3-seed suite (6,884,620-parameter GPT, 30 completed runs, seeds 1337--1339; mean $\pm$ sample std). Learned V2 and V3 use the new fused Triton path. All other activations use their pre-existing execution paths; the fixed V2/V3 controls remain pure PyTorch and are marked accordingly. Lower loss is better.}
+\label{tab:fused-20m}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Activation & Final val loss & $\Delta$ vs GELU & Step (ms) & Peak (MB) \\
+\midrule
+GELU & $2.30549 \pm 0.00216$ & -- & $21.96 \pm 0.11$ & $1369.5 \pm 0.0$ \\
+SiLU & $2.41863 \pm 0.00784$ & $+0.11314 \pm 0.00981$ & $22.06 \pm 0.16$ & $1369.5 \pm 0.0$ \\
+$\ReLU^2$ & $2.25504 \pm 0.00895$ & $-0.05046 \pm 0.01107$ & $29.57 \pm 0.08$ & $1561.5 \pm 0.0$ \\
+V1 (learned) & $2.49031 \pm 0.00452$ & $+0.18482 \pm 0.00642$ & $23.25 \pm 0.00$ & $1369.5 \pm 0.0$ \\
+V1 (fixed) & $2.56103 \pm 0.00243$ & $+0.25553 \pm 0.00442$ & $31.46 \pm 0.27$ & $1369.5 \pm 0.0$ \\
+V1$\times$0.4 (learned) & $2.48024 \pm 0.00399$ & $+0.17474 \pm 0.00613$ & $24.33 \pm 0.13$ & $1369.5 \pm 0.0$ \\
+V2 (learned) & $2.30240 \pm 0.01087$ & $-0.00310 \pm 0.01239$ & $22.39 \pm 0.07$ & $1369.5 \pm 0.0$ \\
+V2 (fixed, pure PyTorch) & $2.31148 \pm 0.00720$ & $+0.00599 \pm 0.00680$ & $38.88 \pm 0.18$ & $1753.5 \pm 0.0$ \\
+V3 (learned) & $2.25047 \pm 0.01135$ & $-0.05503 \pm 0.01349$ & $22.66 \pm 0.12$ & $1369.5 \pm 0.0$ \\
+V3 (fixed, pure PyTorch) & $2.25372 \pm 0.01382$ & $-0.05178 \pm 0.01598$ & $41.24 \pm 0.26$ & $1753.5 \pm 0.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
