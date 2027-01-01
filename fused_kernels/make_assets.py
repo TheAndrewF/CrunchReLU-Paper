@@ -35,8 +35,41 @@ FIG = HERE / "figures"
 GEN.mkdir(parents=True, exist_ok=True)
 FIG.mkdir(parents=True, exist_ok=True)
 
-# Two-sided 95% Student-t critical value for df = 2 (three paired seeds).
-TCRIT_DF2 = 4.302652729911275
+# Two-sided 95% Student-t critical values t_{0.975, df} for small df.
+# The 20M/100M comparisons use three paired seeds (df=2); the 500M
+# suite uses seven paired seeds (df=6) except for V2, which retains three.
+TCRIT_95 = {
+    1: 12.706204736432095,
+    2: 4.302652729911275,
+    3: 3.182446305284263,
+    4: 2.7764451051977987,
+    5: 2.5705818366147395,
+    6: 2.4469118511449692,
+    7: 2.3646242510102993,
+    8: 2.3060041352041654,
+    9: 2.2621571627409915,
+    10: 2.228138851986273,
+    11: 2.200985160082949,
+    12: 2.1788128296634177,
+    13: 2.1603686564610127,
+    14: 2.1447866879169273,
+    15: 2.131449545559323,
+    16: 2.1199052992210112,
+    17: 2.1098155778331806,
+    18: 2.10092204024096,
+    19: 2.093024054408263,
+    20: 2.0859634472658364,
+    21: 2.079613844727662,
+    22: 2.0738730679040147,
+    23: 2.0686576104190406,
+    24: 2.0638985616280205,
+    25: 2.059538552753294,
+    26: 2.055529438642871,
+    27: 2.0518305164802833,
+    28: 2.048407141795244,
+    29: 2.045229642132703,
+    30: 2.0422724563012373,
+}
 
 PATHS = {
     "verify_v2": RESULTS / "fused/20261229_140843_verify_CrunchReLUV2",
@@ -47,7 +80,7 @@ PATHS = {
     "r20_fused": RESULTS / "fused/20261229_145413_analysis_20m_3seed_fused_kernel_canonical",
     "r100_pure": RESULTS / "non-fused/20261229_140007_analysis_100m_3seed_canonical_final",
     "r100_fused": RESULTS / "fused/20261229_175041_analysis_100m_3seed_fused_kernel_canonical",
-    "r500_fused": RESULTS / "fused/20270101_033958_analysis_500m_21m_3seed_modal_linux_canonical",
+    "r500_fused": RESULTS / "fused/20270101_103855_analysis_500m_21m_7seed_modal_linux_canonical",
 }
 
 DISPLAY = {
@@ -99,16 +132,45 @@ def fsign(x, digits=5):
 
 
 def paired_stats(deltas):
+    n = len(deltas)
+    if n < 2:
+        raise ValueError("Paired intervals require at least two pairs.")
+    df = n - 1
+    if df not in TCRIT_95:
+        raise ValueError(f"No stored t critical value for df={df}.")
     m = statistics.fmean(deltas)
-    sd = statistics.stdev(deltas) if len(deltas) > 1 else 0.0
-    half = TCRIT_DF2 * sd / math.sqrt(len(deltas))
+    sd = statistics.stdev(deltas)
+    half = TCRIT_95[df] * sd / math.sqrt(n)
     return {
+        "n_pairs": n,
         "mean": m,
         "std": sd,
         "ci95_low": m - half,
         "ci95_high": m + half,
         "ci95_excludes_zero": (m - half) > 0 or (m + half) < 0,
     }
+
+
+def paired_between_groups(report, first, second):
+    """Paired final-val-loss difference between two reported groups.
+
+    Seeds are matched by value so groups with different seed counts (for
+    example 7-seed V3 versus 3-seed V2) are compared only where both exist.
+    """
+    first_group = report["groups"][first]
+    second_group = report["groups"][second]
+    first_by_seed = dict(
+        zip(first_group["seeds"], first_group["final_val_loss"]["values"])
+    )
+    second_by_seed = dict(
+        zip(second_group["seeds"], second_group["final_val_loss"]["values"])
+    )
+    seeds = sorted(set(first_by_seed) & set(second_by_seed))
+    deltas = [first_by_seed[seed] - second_by_seed[seed] for seed in seeds]
+    out = paired_stats(deltas)
+    out["seeds"] = seeds
+    out["deltas"] = deltas
+    return out
 
 
 def write_tex(name: str, text: str):
@@ -342,19 +404,19 @@ def build_500m_table(r500):
             d = r500["paired_deltas_vs_gelu"][key]
             delta = f"${d['mean']:+.5f} \\pm {d['std']:.5f}$"
         rows.append(
-            f"{labels[key]} & ${loss['mean']:.5f} \\pm {loss['std']:.5f}$ & {delta} & "
+            f"{labels[key]} & {g['n_seeds']} & ${loss['mean']:.5f} \\pm {loss['std']:.5f}$ & {delta} & "
             f"${step['mean']:.2f} \\pm {step['std']:.2f}$ & "
             f"${peak['mean']:.1f} \\pm {peak['std']:.1f}$ \\\\"
         )
     tex = r"""\begin{table}[t]
 \centering
 \footnotesize
-\caption{500M-token 3-seed suite on Modal L40S (20,946,836-parameter GPT, 500,006,912 tokens processed, seeds 1337--1339; mean $\pm$ sample std). Learned V2 and V3 use the fused Triton path; GELU and $\ReLU^2$ use the standard two-matrix MLP. SwiGLU is a parameter-matched gated-MLP architectural baseline (hidden width 1024, three projections), not a pointwise activation. $\Delta$ vs GELU is the paired per-seed mean $\pm$ std. The TinyStories train split contains 467,079,077 unique tokens; the harness samples contiguous chunks with replacement, so the 500M budget is not a single pass over 500M unique tokens. Absolute timings are specific to this GPU/stack and are not comparable to the RTX 5060 Ti runs.}
+\caption{500M-token suite on Modal L40S (20,946,836-parameter GPT, 500,006,912 tokens processed; mean $\pm$ sample std). GELU, $\ReLU^2$, SwiGLU, and V3 use seven seeds (1337--1343); V2 uses three seeds (1337--1339). Learned V2 and V3 use the fused Triton path; GELU and $\ReLU^2$ use the standard two-matrix MLP. SwiGLU is a parameter-matched gated-MLP architectural baseline (hidden width 1024, three projections), not a pointwise activation. $\Delta$ vs GELU is the paired per-seed mean $\pm$ std over matching seeds. The TinyStories train split contains 467,079,077 unique tokens; the harness samples contiguous chunks with replacement, so the 500M budget is not a single pass over 500M unique tokens. Absolute timings are specific to this GPU/stack and are not comparable to the RTX 5060 Ti runs.}
 \label{tab:fused-500m}
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrrrr}
 \toprule
-Activation & Final val loss & $\Delta$ vs GELU & Step (ms) & Peak (MB) \\
+Activation & Seeds & Final val loss & $\Delta$ vs GELU & Step (ms) & Peak (MB) \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -366,30 +428,31 @@ Activation & Final val loss & $\Delta$ vs GELU & Step (ms) & Peak (MB) \\
 
 def build_paired_500m_table(r500):
     comparisons = [
-        (r"$\ReLU^2$ $-$ GELU", r500["paired_deltas_vs_gelu"]["relu2"]),
-        ("SwiGLU $-$ GELU", r500["paired_deltas_vs_gelu"]["swiglu"]),
-        (r"SwiGLU $-$ $\ReLU^2$", r500["paired_deltas_vs_relu2"]["swiglu"]),
-        ("V2 (learned) $-$ GELU", r500["paired_deltas_vs_gelu"]["crunchrelu_v2"]),
-        (r"V2 (learned) $-$ $\ReLU^2$", r500["paired_deltas_vs_relu2"]["crunchrelu_v2"]),
-        ("V3 (learned) $-$ GELU", r500["paired_deltas_vs_gelu"]["crunchrelu_v3"]),
-        (r"V3 (learned) $-$ $\ReLU^2$", r500["paired_deltas_vs_relu2"]["crunchrelu_v3"]),
+        ("relu2_minus_gelu", r"$\ReLU^2$ $-$ GELU", paired_between_groups(r500, "relu2", "gelu")),
+        ("swiglu_minus_gelu", "SwiGLU $-$ GELU", paired_between_groups(r500, "swiglu", "gelu")),
+        ("swiglu_minus_relu2", r"SwiGLU $-$ $\ReLU^2$", paired_between_groups(r500, "swiglu", "relu2")),
+        ("v2_minus_gelu", "V2 (learned) $-$ GELU", paired_between_groups(r500, "crunchrelu_v2", "gelu")),
+        ("v2_minus_relu2", r"V2 (learned) $-$ $\ReLU^2$", paired_between_groups(r500, "crunchrelu_v2", "relu2")),
+        ("v3_minus_swiglu", "V3 (learned) $-$ SwiGLU", paired_between_groups(r500, "crunchrelu_v3", "swiglu")),
+        ("v3_minus_gelu", "V3 (learned) $-$ GELU", paired_between_groups(r500, "crunchrelu_v3", "gelu")),
+        ("v3_minus_relu2", r"V3 (learned) $-$ $\ReLU^2$", paired_between_groups(r500, "crunchrelu_v3", "relu2")),
     ]
     rows = []
-    for label, d in comparisons:
+    for _key, label, d in comparisons:
         rows.append(
-            f"{label} & ${d['mean']:+.5f} \\pm {d['std']:.5f}$ & "
+            f"{label} & {d['n_pairs']} & ${d['mean']:+.5f} \\pm {d['std']:.5f}$ & "
             f"$[{d['ci95_low']:+.5f}, {d['ci95_high']:+.5f}]$ & "
             f"{'Yes' if d['ci95_excludes_zero'] else 'No'} \\\\"
         )
     tex = r"""\begin{table}[t]
 \centering
 \small
-\caption{Paired final-validation-loss comparisons within the 500M-token L40S suite, with two-sided 95\% Student-$t$ intervals over three seeds. Negative values favor the first-named method. SwiGLU is a parameter-matched gated-MLP architectural baseline, not a pointwise activation. The V3$-$GELU interval includes zero, while the V3$-$ $\ReLU^2$ interval excludes zero by a narrow margin; the three-seed data do not establish a robust activation ranking.}
+\caption{Paired final-validation-loss comparisons within the 500M-token L40S suite, with two-sided 95\% Student-$t$ intervals. Seven paired seeds (1337--1343) are used except for comparisons involving V2, which use its three seeds (1337--1339). Negative values favor the first-named method. SwiGLU is a parameter-matched gated-MLP architectural baseline, not a pointwise activation. Under the pre-declared decision rule (primary V3$-$SwiGLU; secondary V3$-$GELU and V3$-$ $\ReLU^2$; superiority requires a negative mean difference and a 95\% interval excluding zero), all three V3 differences are negative and exclude zero, while the SwiGLU, GELU, and $\ReLU^2$ pairwise intervals include zero. This is a scoped result for this suite, not a universal ranking.}
 \label{tab:paired-500m}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccc}
+\begin{tabular}{lrccc}
 \toprule
-Comparison & $\Delta$ mean $\pm$ std & 95\% CI & Excludes 0 \\
+Comparison & Pairs & $\Delta$ mean $\pm$ std & 95\% CI & Excludes 0 \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -397,6 +460,7 @@ Comparison & $\Delta$ mean $\pm$ std & 95\% CI & Excludes 0 \\
 \end{table}
 """
     write_tex("paired_500m.tex", tex)
+    return {key: d for key, _label, d in comparisons}
 
 
 def build_path_delta_table(r20_pure, r20_fused, r100_pure, r100_fused):
@@ -771,7 +835,7 @@ def main():
     build_500m_table(r500_fused)
     build_path_delta_table(r20_pure, r20_fused, r100_pure, r100_fused)
     build_paired_fused_table(r20_fused, r100_fused)
-    build_paired_500m_table(r500_fused)
+    paired_500m = build_paired_500m_table(r500_fused)
     build_per_seed_100m_table(r100_pure, r100_fused)
 
     build_activation_figure()
@@ -811,8 +875,11 @@ def main():
             }
             for k, v in r100_fused["groups"].items()
         },
+        "r500_fused_n_runs": r500_fused.get("n_runs"),
         "r500_fused_groups": {
             k: {
+                "n_seeds": v["n_seeds"],
+                "seeds": v["seeds"],
                 "loss_mean": v["final_val_loss"]["mean"],
                 "loss_std": v["final_val_loss"]["std"],
                 "step_ms_mean": v["event_step_ms"]["mean"],
@@ -820,6 +887,7 @@ def main():
             }
             for k, v in r500_fused["groups"].items()
         },
+        "r500_paired_comparisons": paired_500m,
         "r500_paired_vs_gelu": r500_fused["paired_deltas_vs_gelu"],
         "r500_paired_vs_relu2": r500_fused["paired_deltas_vs_relu2"],
     }

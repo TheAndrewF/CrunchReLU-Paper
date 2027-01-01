@@ -18,16 +18,20 @@ completed run subdirectories, and one interrupted run retained for provenance.
 The canonical three-seed analysis selects 30 completed runs (ten activation
 configurations across three seeds).
 
-## Fused Triton-kernel manuscript (`v2.1.0`; `v2.0.0` archived)
+## Fused Triton-kernel manuscript (`v2.2.0`; `v2.1.0` and `v2.0.0` available)
 
 This repository also hosts the separate follow-up manuscript *Fused Triton
 Kernels for Learnable Piecewise-Cubic Activations in Small-Scale Language Model
-Pretraining* under [`fused_kernels/`](fused_kernels/). Revision `v2.1.0` adds a
-separate 500M-token, three-seed Modal L40S suite, including a
-parameter-matched SwiGLU gated-MLP baseline, to the 1M/20M/100M experiments. It
-is a distinct work from the original CrunchReLU manuscript documented below;
-the original manuscript files, Preprints.org materials, and the `v1.0.0` /
-`v1.0.1` releases are unchanged.
+Pretraining* under [`fused_kernels/`](fused_kernels/). Revision `v2.2.0`
+expands the separate 500M-token Modal L40S suite introduced in `v2.1.0` to
+seven seeds for GELU, ReLU², SwiGLU, and V3 (seeds 1337–1343) while V2 remains
+at three seeds (seeds 1337–1339), giving 31 runs in the canonical report. The
+added seeds 1340–1343, together with a pre-declared paired decision rule, yield
+a scoped V3 advantage in the 21M GPT / TinyStories / 500M-token / L40S setting,
+not universal activation superiority. The suite includes a parameter-matched
+SwiGLU gated-MLP architectural baseline. This is a distinct work from the
+original CrunchReLU manuscript documented below; the original manuscript files,
+Preprints.org materials, and the `v1.0.0` / `v1.0.1` releases are unchanged.
 
 - LaTeX source and compiled PDF: `fused_kernels/main.tex`, `fused_kernels/main.pdf`
 - Generated tables and figures: `fused_kernels/generated/`, `fused_kernels/figures/`
@@ -35,9 +39,10 @@ the original manuscript files, Preprints.org materials, and the `v1.0.0` /
 - Details and build instructions: `fused_kernels/README.md`
 
 The `v2.0.0` manuscript and artifact are archived on Zenodo:
-<https://doi.org/10.5281/zenodo.25792217>. The `v2.1.0` revision is available
-from this repository under tag `v2.1.0`; a new Zenodo version for `v2.1.0` has
-not yet been deposited.
+<https://doi.org/10.5281/zenodo.25792217>. Revision `v2.1.0` (initial
+three-seed 500M suite) is available from this repository under tag `v2.1.0`,
+and revision `v2.2.0` (expanded seven-seed 500M suite) under tag `v2.2.0`; a
+new Zenodo version for `v2.2.0` has not yet been deposited.
 
 **Publication status:** the reproducibility artifact is published at
 <https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.1`. Current
