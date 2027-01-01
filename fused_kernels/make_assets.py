@@ -22,8 +22,13 @@ import numpy as np
 from matplotlib.ticker import FuncFormatter
 
 HERE = Path(__file__).resolve().parent
-PAPER_DIR = HERE.parent
-WORKSPACE = PAPER_DIR.parent
+if HERE.name == "manuscript":
+    PAPER_DIR = HERE.parent
+    WORKSPACE = PAPER_DIR.parent
+else:
+    # Archived copy in CrunchReLU-Paper/fused_kernels/: sibling experiment repo.
+    PAPER_DIR = HERE
+    WORKSPACE = HERE.parent.parent
 RESULTS = WORKSPACE / "CrunchReLU-Experiments" / "results"
 GEN = HERE / "generated"
 FIG = HERE / "figures"
@@ -42,12 +47,14 @@ PATHS = {
     "r20_fused": RESULTS / "fused/20261229_145413_analysis_20m_3seed_fused_kernel_canonical",
     "r100_pure": RESULTS / "non-fused/20261229_140007_analysis_100m_3seed_canonical_final",
     "r100_fused": RESULTS / "fused/20261229_175041_analysis_100m_3seed_fused_kernel_canonical",
+    "r500_fused": RESULTS / "fused/20270101_033958_analysis_500m_21m_3seed_modal_linux_canonical",
 }
 
 DISPLAY = {
     "gelu": "GELU",
     "silu": "SiLU",
     "relu2": r"$\ReLU^2$",
+    "swiglu": "SwiGLU (gated MLP)",
     "crunchrelu": "V1 (learned)",
     "crunchrelu_fixed": "V1 (fixed)",
     "crunchrelu_v1_scaled": r"V1$\times$0.4 (learned)",
@@ -67,6 +74,7 @@ PROBE_DIRS = {
 COLORS = {
     "gelu": "#6b6b6b",
     "relu2": "#2ca02c",
+    "swiglu": "#8c6bb1",
     "crunchrelu": "#9467bd",
     "crunchrelu_v1_scaled": "#8c564b",
     "crunchrelu_v2": "#1f77b4",
@@ -314,6 +322,83 @@ Activation & non-fused $\to$ fused & non-fused $\to$ fused & non-fused $\to$ fus
     write_tex("fused_100m.tex", tex)
 
 
+def build_500m_table(r500):
+    labels = {
+        "gelu": "GELU",
+        "relu2": r"$\ReLU^2$",
+        "swiglu": "SwiGLU (gated MLP)",
+        "crunchrelu_v2": "V2 (learned, fused)",
+        "crunchrelu_v3": "V3 (learned, fused)",
+    }
+    rows = []
+    for key in ["gelu", "relu2", "swiglu", "crunchrelu_v2", "crunchrelu_v3"]:
+        g = r500["groups"][key]
+        loss = g["final_val_loss"]
+        step = g["event_step_ms"]
+        peak = g["peak_mem_allocated_mb"]
+        if key == "gelu":
+            delta = "--"
+        else:
+            d = r500["paired_deltas_vs_gelu"][key]
+            delta = f"${d['mean']:+.5f} \\pm {d['std']:.5f}$"
+        rows.append(
+            f"{labels[key]} & ${loss['mean']:.5f} \\pm {loss['std']:.5f}$ & {delta} & "
+            f"${step['mean']:.2f} \\pm {step['std']:.2f}$ & "
+            f"${peak['mean']:.1f} \\pm {peak['std']:.1f}$ \\\\"
+        )
+    tex = r"""\begin{table}[t]
+\centering
+\footnotesize
+\caption{500M-token 3-seed suite on Modal L40S (20,946,836-parameter GPT, 500,006,912 tokens processed, seeds 1337--1339; mean $\pm$ sample std). Learned V2 and V3 use the fused Triton path; GELU and $\ReLU^2$ use the standard two-matrix MLP. SwiGLU is a parameter-matched gated-MLP architectural baseline (hidden width 1024, three projections), not a pointwise activation. $\Delta$ vs GELU is the paired per-seed mean $\pm$ std. The TinyStories train split contains 467,079,077 unique tokens; the harness samples contiguous chunks with replacement, so the 500M budget is not a single pass over 500M unique tokens. Absolute timings are specific to this GPU/stack and are not comparable to the RTX 5060 Ti runs.}
+\label{tab:fused-500m}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Activation & Final val loss & $\Delta$ vs GELU & Step (ms) & Peak (MB) \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+"""
+    write_tex("fused_500m.tex", tex)
+
+
+def build_paired_500m_table(r500):
+    comparisons = [
+        (r"$\ReLU^2$ $-$ GELU", r500["paired_deltas_vs_gelu"]["relu2"]),
+        ("SwiGLU $-$ GELU", r500["paired_deltas_vs_gelu"]["swiglu"]),
+        (r"SwiGLU $-$ $\ReLU^2$", r500["paired_deltas_vs_relu2"]["swiglu"]),
+        ("V2 (learned) $-$ GELU", r500["paired_deltas_vs_gelu"]["crunchrelu_v2"]),
+        (r"V2 (learned) $-$ $\ReLU^2$", r500["paired_deltas_vs_relu2"]["crunchrelu_v2"]),
+        ("V3 (learned) $-$ GELU", r500["paired_deltas_vs_gelu"]["crunchrelu_v3"]),
+        (r"V3 (learned) $-$ $\ReLU^2$", r500["paired_deltas_vs_relu2"]["crunchrelu_v3"]),
+    ]
+    rows = []
+    for label, d in comparisons:
+        rows.append(
+            f"{label} & ${d['mean']:+.5f} \\pm {d['std']:.5f}$ & "
+            f"$[{d['ci95_low']:+.5f}, {d['ci95_high']:+.5f}]$ & "
+            f"{'Yes' if d['ci95_excludes_zero'] else 'No'} \\\\"
+        )
+    tex = r"""\begin{table}[t]
+\centering
+\small
+\caption{Paired final-validation-loss comparisons within the 500M-token L40S suite, with two-sided 95\% Student-$t$ intervals over three seeds. Negative values favor the first-named method. SwiGLU is a parameter-matched gated-MLP architectural baseline, not a pointwise activation. The V3$-$GELU interval includes zero, while the V3$-$ $\ReLU^2$ interval excludes zero by a narrow margin; the three-seed data do not establish a robust activation ranking.}
+\label{tab:paired-500m}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Comparison & $\Delta$ mean $\pm$ std & 95\% CI & Excludes 0 \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\end{table}
+"""
+    write_tex("paired_500m.tex", tex)
+
+
 def build_path_delta_table(r20_pure, r20_fused, r100_pure, r100_fused):
     rows = []
     for budget, pure, fused in [("20M", r20_pure, r20_fused), ("100M", r100_pure, r100_fused)]:
@@ -506,6 +591,51 @@ def build_efficiency_100m_figure(r100_pure, r100_fused):
     plt.close(fig)
 
 
+def build_efficiency_500m_figure(r500):
+    keys = ["gelu", "relu2", "swiglu", "crunchrelu_v2", "crunchrelu_v3"]
+    labels = ["GELU", r"ReLU$^2$", "SwiGLU\n(gated)", "V2\n(fused)", "V3\n(fused)"]
+    colors = [
+        COLORS["gelu"],
+        COLORS["relu2"],
+        COLORS["swiglu"],
+        COLORS["crunchrelu_v2"],
+        COLORS["crunchrelu_v3"],
+    ]
+    step = [r500["groups"][k]["event_step_ms"]["mean"] for k in keys]
+    step_sd = [r500["groups"][k]["event_step_ms"]["std"] for k in keys]
+    mem = [r500["groups"][k]["peak_mem_allocated_mb"]["mean"] for k in keys]
+    mem_sd = [r500["groups"][k]["peak_mem_allocated_mb"]["std"] for k in keys]
+    x = np.arange(len(keys))
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.9), constrained_layout=True)
+    panels = [
+        (axes[0], step, step_sd, "Step time (ms)", "Step time at 500M tokens (L40S)", 28.0, "{:.2f}"),
+        (axes[1], mem, mem_sd, "Peak allocated memory (MB)", "Peak memory at 500M tokens (L40S)", 3000.0, "{:,.1f}"),
+    ]
+    for ax, means, sds, ylabel, title, ymax, fmt in panels:
+        bars = ax.bar(
+            x,
+            means,
+            0.62,
+            yerr=sds,
+            capsize=2.5,
+            color=colors,
+            edgecolor="#333333",
+            linewidth=0.5,
+        )
+        bars[2].set_hatch("//")
+        for i, m in enumerate(means):
+            ax.text(x[i], means[i] + sds[i] + ymax * 0.025, fmt.format(m), ha="center", va="bottom", fontsize=7.2)
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=7.6)
+        ax.set_ylabel(ylabel)
+        ax.set_title(title, fontsize=10)
+        ax.set_ylim(0, ymax)
+        ax.grid(axis="y", alpha=0.2)
+        ax.set_axisbelow(True)
+    fig.savefig(FIG / "efficiency_500m.png", dpi=300)
+    plt.close(fig)
+
+
 def build_efficiency_scaling_figure(probe_pure, probe_fused, r20_pure, r20_fused, r100_pure, r100_fused):
     budgets = ["1M\nprobe", "20M\n3 seeds", "100M\n3 seeds"]
     speedups = {
@@ -610,9 +740,10 @@ def build_loss_stability_figure(r20_pure, r20_fused, r100_pure, r100_fused):
     plt.close(fig)
 
 
-def copy_report_plots(r20_fused, r100_fused):
+def copy_report_plots(r20_fused, r100_fused, r500_fused):
     copies = [
         (r100_fused / "val_loss_curves.png", "val_loss_curves_100m_fused.png"),
+        (r500_fused / "val_loss_curves.png", "val_loss_curves_500m_fused.png"),
         (r100_fused / "learned_params_by_layer.png", "learned_params_100m_fused.png"),
         (r20_fused / "val_loss_curves.png", "val_loss_curves_20m_fused.png"),
     ]
@@ -630,21 +761,25 @@ def main():
     r20_fused = load_json(PATHS["r20_fused"] / "report.json")
     r100_pure = load_json(PATHS["r100_pure"] / "report.json")
     r100_fused = load_json(PATHS["r100_fused"] / "report.json")
+    r500_fused = load_json(PATHS["r500_fused"] / "report.json")
 
     build_verification_table()
     build_isolated_table()
     build_probe_table(probe_pure, probe_fused)
     build_20m_table()
     build_100m_table(r100_pure, r100_fused)
+    build_500m_table(r500_fused)
     build_path_delta_table(r20_pure, r20_fused, r100_pure, r100_fused)
     build_paired_fused_table(r20_fused, r100_fused)
+    build_paired_500m_table(r500_fused)
     build_per_seed_100m_table(r100_pure, r100_fused)
 
     build_activation_figure()
     build_efficiency_100m_figure(r100_pure, r100_fused)
+    build_efficiency_500m_figure(r500_fused)
     build_efficiency_scaling_figure(probe_pure, probe_fused, r20_pure, r20_fused, r100_pure, r100_fused)
     build_loss_stability_figure(r20_pure, r20_fused, r100_pure, r100_fused)
-    copy_report_plots(PATHS["r20_fused"], PATHS["r100_fused"])
+    copy_report_plots(PATHS["r20_fused"], PATHS["r100_fused"], PATHS["r500_fused"])
 
     data_summary = {
         "probe_pure": probe_pure,
@@ -676,6 +811,17 @@ def main():
             }
             for k, v in r100_fused["groups"].items()
         },
+        "r500_fused_groups": {
+            k: {
+                "loss_mean": v["final_val_loss"]["mean"],
+                "loss_std": v["final_val_loss"]["std"],
+                "step_ms_mean": v["event_step_ms"]["mean"],
+                "peak_mb_mean": v["peak_mem_allocated_mb"]["mean"],
+            }
+            for k, v in r500_fused["groups"].items()
+        },
+        "r500_paired_vs_gelu": r500_fused["paired_deltas_vs_gelu"],
+        "r500_paired_vs_relu2": r500_fused["paired_deltas_vs_relu2"],
     }
     (PAPER_DIR / "assets_summary.json").write_text(json.dumps(data_summary, indent=2), encoding="utf-8")
     print("Generated tables in", GEN)

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{500M-token 3-seed suite on Modal L40S (20,946,836-parameter GPT, 500,006,912 tokens processed, seeds 1337--1339; mean $\pm$ sample std). Learned V2 and V3 use the fused Triton path; GELU and $\ReLU^2$ use the standard two-matrix MLP. SwiGLU is a parameter-matched gated-MLP architectural baseline (hidden width 1024, three projections), not a pointwise activation. $\Delta$ vs GELU is the paired per-seed mean $\pm$ std. The TinyStories train split contains 467,079,077 unique tokens; the harness samples contiguous chunks with replacement, so the 500M budget is not a single pass over 500M unique tokens. Absolute timings are specific to this GPU/stack and are not comparable to the RTX 5060 Ti runs.}
+\label{tab:fused-500m}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Activation & Final val loss & $\Delta$ vs GELU & Step (ms) & Peak (MB) \\
+\midrule
+GELU & $1.54715 \pm 0.00036$ & -- & $16.98 \pm 0.05$ & $2178.2 \pm 0.9$ \\
+$\ReLU^2$ & $1.54842 \pm 0.00097$ & $+0.00127 \pm 0.00065$ & $23.66 \pm 0.02$ & $2654.5 \pm 0.6$ \\
+SwiGLU (gated MLP) & $1.54928 \pm 0.00384$ & $+0.00213 \pm 0.00420$ & $18.02 \pm 0.01$ & $2385.1 \pm 0.0$ \\
+V2 (learned, fused) & $1.57620 \pm 0.00272$ & $+0.02905 \pm 0.00293$ & $17.16 \pm 0.02$ & $2179.1 \pm 0.5$ \\
+V3 (learned, fused) & $1.54282 \pm 0.00304$ & $-0.00433 \pm 0.00280$ & $17.37 \pm 0.06$ & $2179.1 \pm 0.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
