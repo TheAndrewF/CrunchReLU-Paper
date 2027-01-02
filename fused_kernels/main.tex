@@ -5,6 +5,9 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{float}
+\usepackage{mathptmx}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
 \usepackage{hyperref}
 \usepackage{microtype}
 \usepackage{xcolor}
@@ -295,7 +298,9 @@ Table~\ref{tab:path-deltas} and Figure~\ref{fig:lossstab} compare fused-minus-or
 \subsection{Activation quality under the fused path}
 \label{sec:results-quality}
 
+\begin{sloppypar}
 Within the fused 20M track, V2 is statistically tied with GELU ($-0.00310$, 95\% CI $[-0.03389,+0.02769]$) and worse than $\ReLU^2$; V3 is below GELU ($-0.05503$, CI $[-0.08854,-0.02152]$) and tied with $\ReLU^2$ ($-0.00457$, CI $[-0.01604,+0.00690]$). Within the fused 100M track, V2 is worse than both GELU ($+0.03780$, CI $[+0.03375,+0.04185]$) and $\ReLU^2$ ($+0.04071$, CI $[+0.03470,+0.04672]$). V3 is below GELU ($-0.00630$, CI $[-0.01072,-0.00188]$) but tied with $\ReLU^2$ ($-0.00339$, CI $[-0.01330,+0.00652]$). All comparisons are collected in Table~\ref{tab:paired-fused}.
+\end{sloppypar}
 
 \input{generated/paired_fused.tex}
 
@@ -339,7 +344,7 @@ The experiments use one dataset (TinyStories), one tokenizer, one GPT family, an
 We presented fused Triton forward and backward kernels for two learnable piecewise-cubic activations, CrunchReLU V2 and V3, together with a compile-safe and gradcheck-safe reference fallback. In matched GPT experiments on TinyStories---a 21M-parameter model at 1M, 100M, and 500M tokens and a 6.88M-parameter model at 20M tokens---the fused path lowers V2/V3 step time by about $2\times$ and peak memory by about 1.19\,GB at 100M tokens, returning both variants to GELU-level training cost. At 20M tokens the step-time reduction is about $2\times$ and peak memory falls by 480\,MB; at 500M tokens on a Modal L40S, fused V2/V3 also remain at GELU-level step time and peak memory, although there is no non-fused 500M arm. The changes in final validation loss are small relative to seed scatter and to drift of control activations. At 20M and 100M tokens, V3 remains competitive with GELU and $\ReLU^2$ but does not robustly beat both in three-seed intervals. At 500M tokens on the Modal L40S, the seven-seed pre-declared paired rule resolves a scoped V3 advantage over SwiGLU, GELU, and $\ReLU^2$ in that suite; V2 remains clearly worse, and a parameter-matched SwiGLU gated-MLP baseline is statistically tied with GELU and $\ReLU^2$ while being slower than the fused variants. This is a scoped result for the 21M GPT / TinyStories / 500M-token / L40S setting, not evidence of universal activation superiority. The practical conclusion is narrow and useful: the eager implementation penalty of these learnable activations can be removed without materially changing what they learn, at least in this controlled small-scale setting.
 
 \section*{Code and Data Availability}
-The experiment code and append-only results are publicly available at \url{https://github.com/TheAndrewF/CrunchReLU-Experiments} (tag \texttt{exp-500m-7seed}, commit \texttt{3c29a7b}; includes the SwiGLU baseline, Modal scripts, initial and extra-seed 500M-token runs, and canonical three-seed and seven-seed reports). The repository keeps the two tracks in \texttt{results/non-fused/} and \texttt{results/fused/}; the 500M suite lives in \texttt{results/fused/} and is analyzed only within itself. The paper source, generated tables, figures, and asset-building script are in the accompanying manuscript workspace. Verification outputs, raw per-step logs, run summaries, and canonical analysis reports are included; no results are overwritten or pooled across tracks or suites. The v2.0.0 release of this manuscript and artifact is archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25792217}; revision v2.2.0, including the expanded seven-seed 500M-token suite, is available from the public repository under tag \texttt{v2.2.0}, and this v2.2.1 revision is available under tag \texttt{v2.2.1}.
+The experiment code and append-only results are publicly available at \url{https://github.com/TheAndrewF/CrunchReLU-Experiments} (tag \texttt{exp-500m-7seed}, commit \texttt{3c29a7b}; includes the SwiGLU baseline, Modal scripts, initial and extra-seed 500M-token runs, and canonical three-seed and seven-seed reports). The repository keeps the two tracks in \texttt{results/non-fused/} and \texttt{results/fused/}; the 500M suite lives in \texttt{results/fused/} and is analyzed only within itself. The paper source, generated tables, figures, and asset-building script are in the accompanying manuscript workspace. Verification outputs, raw per-step logs, run summaries, and canonical analysis reports are included; no results are overwritten or pooled across tracks or suites. The v2.0.0 release of this manuscript and artifact is archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25792217}; revision v2.2.0, including the expanded seven-seed 500M-token suite, is available from the public repository under tag \texttt{v2.2.0}, and this v2.2.2 revision is available under tag \texttt{v2.2.2}.
 
 \appendix
 
@@ -376,7 +381,7 @@ Figure~\ref{fig:curves20} shows the fused 20M-track validation curves, and Figur
 \section{Artifact and reproduction notes}
 \label{app:artifact}
 
-The experiment repository contains \texttt{activations/crunchrelu\_variants\_cuda.py} (fused kernels and autograd wrapper), \texttt{activations/crunchrelu\_variants.py} (reference V2/V3 math and dispatch), \texttt{benchmarks/verify\_activation.py} (verification gate and isolated timing), \texttt{benchmarks/paper\_report.py} (canonical reports and paired intervals), \texttt{models/train\_llm.py} (training harness), \texttt{models/gpt.py} (backbone registry including the parameter-matched SwiGLU gated-MLP baseline), \texttt{cloud/modal\_app.py} and \texttt{cloud/modal\_build\_data.py} (Modal verification, data, and training deployment), and the append-only \texttt{results/} tree. A fused-track 100M run can be reproduced from the repository root with the matched command template
+The experiment repository contains \path{activations/crunchrelu_variants_cuda.py} (fused kernels and autograd wrapper), \path{activations/crunchrelu_variants.py} (reference V2/V3 math and dispatch), \path{benchmarks/verify_activation.py} (verification gate and isolated timing), \path{benchmarks/paper_report.py} (canonical reports and paired intervals), \path{models/train_llm.py} (training harness), \path{models/gpt.py} (backbone registry including the parameter-matched SwiGLU gated-MLP baseline), \path{cloud/modal_app.py} and \path{cloud/modal_build_data.py} (Modal verification, data, and training deployment), and the append-only \path{results/} tree. A fused-track 100M run can be reproduced from the repository root with the matched command template
 \begin{verbatim}
 python models/train_llm.py \
   --results-dir results/fused \
@@ -387,9 +392,13 @@ python models/train_llm.py \
   --warmup-steps 500 --eval-interval 500 --log-interval 250 \
   --run-label llm_100m_21m_3seed_fused_kernel
 \end{verbatim}
+\begin{sloppypar}
 The fused 20M suite uses the 6-layer/4-head/$d_{\mathrm{model}}=256$/$d_{\mathrm{ff}}=1024$ configuration, \texttt{--data-dir data/tinystories\_bpe8k}, \texttt{--max-tokens 20000000}, warmup 100, log interval 100, eval interval 250, and the ten-activation list in Section~\ref{sec:training-setup}, with a fused run label. The 1M probe uses the 10-layer model with \texttt{--max-tokens 1000000}, seed 1337, warmup 100, log interval 100, eval interval 500, and the four-activation list in Section~\ref{sec:training-setup}; its two runs set \texttt{--no-cuda-kernel} and enable the kernel path, respectively.
+\end{sloppypar}
 
+\begin{sloppypar}
 The 500M suite was run on Modal using the scripts in \texttt{cloud/}. \path{cloud/modal_build_data.py::build_data} built the shared 500M-requested cache (467,079,077 unique training tokens; 2M validation tokens) while hash-checking the tokenizer, validation split, and first 100M training tokens against the archived 100M cache. \path{cloud/modal_app.py::preflight} ran the full V2/V3 verification gates on the Linux L40S stack and 1M-token V3 and SwiGLU smoke runs. For each activation, \path{cloud/modal_app.py::train_500m} was launched with \texttt{modal run --detach} (500,000,000 requested tokens, 10 layers, 6 heads, $d_{\mathrm{model}}=384$, $d_{\mathrm{ff}}=1536$, warmup 500, eval interval 500, log interval 250); the \texttt{--detach} flag was used so a local client disconnect would not stop the remote app. Seeds 1337--1339 were run first for all five configurations; four additional seeds (1340--1343) were then run for GELU, $\ReLU^2$, SwiGLU, and V3 using \path{cloud/run_500m_extra_seeds_detached.py}, while V2 remained at three seeds because its deficit was already decisive. The four extra-seed activations ran in parallel, with about 98 minutes of wall time for the slowest ($\ReLU^2$). Completed directories were copied to \texttt{results/fused/} and analyzed only with one another using \texttt{benchmarks/paper\_report.py}; the canonical seven-seed report is \path{results/fused/20270101_103855_analysis_500m_21m_7seed_modal_linux_canonical} (31 runs, no duplicates). The earlier three-seed canonical report (20270101\_033958\_analysis\_500m\_21m\_3seed\_modal\_linux\_canonical) is retained unchanged in the append-only results tree. An earlier attached launch was interrupted by local client disconnects; its partial directories remain only on the Modal volume and are excluded from all reported results.
+\end{sloppypar}
 
 The 500M suite was produced from tags \texttt{exp-500m} (commit \texttt{29e30d3}; initial three-seed suite, SwiGLU baseline, and Modal scripts) and \texttt{exp-500m-7seed} (commit \texttt{3c29a7b}; extra seeds 1340--1343 and the 31-run seven-seed canonical report). The original non-fused 20M and 100M runs were produced before the new kernels existed, from tags \texttt{exp-20m} (commit \texttt{7e7e38a}) and \texttt{exp-100m} (commit \texttt{88120de}). Those runs enabled the then-existing CUDA kernel option (i.e., they did not pass \texttt{--no-cuda-kernel}): V2 and V3 ran in pure PyTorch, while V1 used its pre-existing package CUDA path. Rerunning current code with \texttt{--no-cuda-kernel} is therefore not equivalent to the archived non-fused track for V1, because the flag also disables V1's package kernel; it is the correct switch for the four-activation 1M probe, which excludes V1. To reproduce the non-fused 100M table exactly, check out \texttt{exp-100m}, use its flat \texttt{results/} directory, and omit \texttt{--no-cuda-kernel}. Every analysis writes a new timestamped directory under its own track; \texttt{benchmarks/paper\_report.py} is run separately on each track and never across tracks, and the 500M suite is analyzed separately from the 20M/100M runs.
 
@@ -402,7 +411,6 @@ This research was supported by an Emergent Ventures grant (grant number \#94733)
 \section*{Conflicts of Interest}
 The author declares no conflicts of interest.
 
-\clearpage
 \input{references.tex}
 
 \end{document}

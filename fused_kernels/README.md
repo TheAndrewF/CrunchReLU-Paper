@@ -1,4 +1,4 @@
-# Fused Triton-kernel manuscript (`v2.2.1`)
+# Fused Triton-kernel manuscript (`v2.2.2`)
 
 Manuscript source for *Fused Triton Kernels for Learnable Piecewise-Cubic
 Activations in Small-Scale Language Model Pretraining* by Andrew Arrabal
@@ -9,7 +9,7 @@ releases are left unchanged.
 ## Contents
 
 - `main.tex`, `references.tex` — LaTeX source
-- `main.pdf` — compiled 20-page manuscript PDF
+- `main.pdf` — compiled 19-page manuscript PDF
 - `generated/*.tex` — generated tables included by `main.tex`
 - `figures/*.png` — figures referenced by `main.tex`
 - `make_assets.py` — rebuilds the generated tables/figures from the sibling
@@ -29,6 +29,8 @@ tectonic main.tex
 or run `pdflatex main.tex` twice.
 
 ## Revision and provenance
+
+Revision `v2.2.2` sets the manuscript text in Times New Roman via `fontspec` (with `mathptmx` Times-style math; the source falls back to TeX Gyre Termes if Times New Roman is unavailable) and adjusts a few line-break-sensitive paragraphs for the new font metrics. No results or claims changed.
 
 Revision `v2.2.1` is a layout and reference-metadata revision of `v2.2.0`; it makes no changes to results or claims. It suppresses the page number on page 1, adds a List of Figures with entries formatted as ``Figure N, ...'', adds DOIs to the reference list (with an explicit no-DOI note and official URL for the ICML 2010 ReLU paper), fixes appendix float placement so figures appear before the back matter, and resolves an overfull line.
 
@@ -60,5 +62,6 @@ The `v2.0.0` manuscript and artifact are archived on Zenodo at
 <https://doi.org/10.5281/zenodo.25792217>. Revision `v2.1.0` (initial three-seed
 500M suite) is available from `TheAndrewF/CrunchReLU-Paper` under tag
 `v2.1.0`, revision `v2.2.0` (expanded seven-seed 500M suite) under tag
-`v2.2.0`, and revision `v2.2.1` (layout and reference-DOI revision) under tag
-`v2.2.1`; a new Zenodo version for `v2.2.0`/`v2.2.1` has not yet been deposited.
+`v2.2.0`, revision `v2.2.1` (layout and reference-DOI revision) under tag
+`v2.2.1`, and revision `v2.2.2` (Times New Roman typography) under tag
+`v2.2.2`; a new Zenodo version for `v2.2.0`/`v2.2.1`/`v2.2.2` has not yet been deposited.
