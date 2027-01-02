@@ -132,7 +132,7 @@ def fsign(x, digits=5):
 
 
 MINUS = "\u2212"
-PM = "\u00b1"
+PM = " \u00b1 "
 DELTA = "\u0394"
 
 
@@ -825,16 +825,114 @@ def build_loss_stability_figure(r20_pure, r20_fused, r100_pure, r100_fused):
     plt.close(fig)
 
 
+CURVE_DISPLAY = {
+    "gelu": "GELU",
+    "silu": "SiLU",
+    "relu2": "ReLU\u00b2",
+    "swiglu": "SwiGLU (gated MLP)",
+    "crunchrelu": "CrunchReLU V1 (learned)",
+    "crunchrelu_fixed": "CrunchReLU V1 (fixed)",
+    "crunchrelu_v1_scaled": "CrunchReLU V1 \u00d70.4 (learned)",
+    "crunchrelu_v2": "CrunchReLU V2 (learned)",
+    "crunchrelu_v2_fixed": "CrunchReLU V2 (fixed)",
+    "crunchrelu_v3": "CrunchReLU V3 (learned)",
+    "crunchrelu_v3_fixed": "CrunchReLU V3 (fixed)",
+}
+CURVE_COLORS = {
+    "gelu": "#1f77b4",
+    "silu": "#ff7f0e",
+    "relu2": "#2ca02c",
+    "swiglu": "#c5b0d5",
+    "crunchrelu": "#d62728",
+    "crunchrelu_fixed": "#9467bd",
+    "crunchrelu_v1_scaled": "#8c564b",
+    "crunchrelu_v2": "#17becf",
+    "crunchrelu_v2_fixed": "#e377c2",
+    "crunchrelu_v3": "#bcbd22",
+    "crunchrelu_v3_fixed": "#7f7f7f",
+}
+CURVE_MARKERS = {
+    "gelu": "o",
+    "silu": "s",
+    "relu2": "^",
+    "swiglu": "p",
+    "crunchrelu": "D",
+    "crunchrelu_fixed": "v",
+    "crunchrelu_v1_scaled": "P",
+    "crunchrelu_v2": "X",
+    "crunchrelu_v2_fixed": "*",
+    "crunchrelu_v3": "d",
+    "crunchrelu_v3_fixed": "h",
+}
+
+
+def build_val_loss_curve_figure(report_dir, out_name):
+    """Validation-loss curves with a compact framed legend inside the axes."""
+    report = load_json(report_dir / "report.json")
+    base = report_dir.parent
+    groups = report["groups"]
+    n_seeds_max = max(g["n_seeds"] for g in groups.values())
+    final_tokens = max(g["tokens_seen"] for g in groups.values())
+    fig, ax = plt.subplots(figsize=(8.4, 5.2), dpi=180)
+    for act in CURVE_DISPLAY:
+        g = groups.get(act)
+        if not g:
+            continue
+        by_step = {}
+        tokens_by_step = {}
+        for rel in g["source_runs"]:
+            summary = load_json(base / rel / "summary.json")
+            for point in summary["validation"]["history"]:
+                by_step.setdefault(point["step"], []).append(point["val_loss"])
+                tokens_by_step[point["step"]] = point["tokens_seen"]
+        steps = [s for s in sorted(by_step) if len(by_step[s]) == g["n_seeds"]]
+        tokens = np.array([tokens_by_step[s] for s in steps], dtype=float) / 1e6
+        vals = np.array([by_step[s] for s in steps], dtype=float)
+        mean = vals.mean(axis=1)
+        std = vals.std(axis=1, ddof=1) if vals.shape[1] > 1 else np.zeros(len(steps))
+        ax.plot(
+            tokens,
+            mean,
+            label=f"{CURVE_DISPLAY[act]} (n={g['n_seeds']})",
+            color=CURVE_COLORS[act],
+            marker=CURVE_MARKERS[act],
+            markersize=3.3,
+            linewidth=1.6,
+        )
+        if vals.shape[1] > 1:
+            ax.fill_between(tokens, mean - std, mean + std, color=CURVE_COLORS[act], alpha=0.14)
+    ax.set_xlabel("Training tokens (millions)")
+    ax.set_ylabel("Validation cross-entropy loss (nats/token)")
+    ax.set_title(
+        "Small-GPT validation loss by MLP activation "
+        f"({final_tokens:,} tokens, mean \u00b1 std over {n_seeds_max} seeds)"
+    )
+    ax.grid(True, alpha=0.25)
+    ax.legend(
+        frameon=True,
+        framealpha=0.92,
+        edgecolor="0.82",
+        fontsize=6.9,
+        loc="upper right",
+        borderaxespad=0.5,
+        labelspacing=0.32,
+        handlelength=1.9,
+    )
+    fig.tight_layout()
+    fig.savefig(FIG / out_name)
+    plt.close(fig)
+
+
 def copy_report_plots(r20_fused, r100_fused, r500_fused):
     copies = [
         (r100_fused / "val_loss_curves.png", "val_loss_curves_100m_fused.png"),
-        (r500_fused / "val_loss_curves.png", "val_loss_curves_500m_fused.png"),
         (r100_fused / "learned_params_by_layer.png", "learned_params_100m_fused.png"),
-        (r20_fused / "val_loss_curves.png", "val_loss_curves_20m_fused.png"),
     ]
     for src, dst in copies:
         if src.exists():
             shutil.copyfile(src, FIG / dst)
+    build_val_loss_curve_figure(r500_fused, "val_loss_curves_500m_fused.png")
+    build_val_loss_curve_figure(r20_fused, "val_loss_curves_20m_fused.png")
 
 
 def main():

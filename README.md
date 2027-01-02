@@ -18,7 +18,7 @@ completed run subdirectories, and one interrupted run retained for provenance.
 The canonical three-seed analysis selects 30 completed runs (ten activation
 configurations across three seeds).
 
-## Fused Triton-kernel manuscript (`v2.2.3`; `v2.2.2`, `v2.2.1`, `v2.2.0`, `v2.1.0` and `v2.0.0` available)
+## Fused Triton-kernel manuscript (`v2.2.4`; `v2.2.3`, `v2.2.2`, `v2.2.1`, `v2.2.0`, `v2.1.0` and `v2.0.0` available)
 
 This repository also hosts the separate follow-up manuscript *Fused Triton
 Kernels for Learnable Piecewise-Cubic Activations in Small-Scale Language Model
@@ -29,7 +29,7 @@ at three seeds (seeds 1337–1339), giving 31 runs in the canonical report. The
 added seeds 1340–1343, together with a pre-declared paired decision rule, yield
 a scoped V3 advantage in the 21M GPT / TinyStories / 500M-token / L40S setting,
 not universal activation superiority. The suite includes a parameter-matched
-SwiGLU gated-MLP architectural baseline. Revision `v2.2.1` is a layout and reference-metadata revision of `v2.2.0` with no result or claim changes: page 1 has no printed page number, the manuscript includes a List of Figures with entries formatted as ``Figure N, ...'', every reference carries a DOI (or an explicit no-DOI note with the official URL for the ICML 2010 ReLU paper), and appendix float placement is fixed so figures appear before the back matter. Revision `v2.2.2` sets the manuscript text in Times New Roman (Times-style math, 19 pages) with no result or claim changes. Revision `v2.2.3` keeps the 19-page Times New Roman layout while replacing legacy Type1 math with OpenType `unicode-math` (TeX Gyre Termes Math), regenerating the tables with text-mode Times New Roman numerals and Unicode symbols, and using text-mode ReLU² and Student-*t* annotations; no result or claim changes. This is a distinct work from the
+SwiGLU gated-MLP architectural baseline. Revision `v2.2.1` is a layout and reference-metadata revision of `v2.2.0` with no result or claim changes: page 1 has no printed page number, the manuscript includes a List of Figures with entries formatted as ``Figure N, ...'', every reference carries a DOI (or an explicit no-DOI note with the official URL for the ICML 2010 ReLU paper), and appendix float placement is fixed so figures appear before the back matter. Revision `v2.2.2` sets the manuscript text in Times New Roman (Times-style math, 19 pages) with no result or claim changes. Revision `v2.2.3` keeps the 19-page Times New Roman layout while replacing legacy Type1 math with OpenType `unicode-math` (TeX Gyre Termes Math), regenerating the tables with text-mode Times New Roman numerals and Unicode symbols, and using text-mode ReLU² and Student-*t* annotations; no result or claim changes. Revision `v2.2.4` is an appendix-layout and table-spacing polish on top of `v2.2.3`: numeric cells use spaced `mean ± std` formatting, and the two Appendix B validation-curve figures are regenerated with compact framed legends and reduced display widths; no result or claim changes. This is a distinct work from the
 original CrunchReLU manuscript documented below; the original manuscript files,
 Preprints.org materials, and the `v1.0.0` / `v1.0.1` releases are unchanged.
 
@@ -44,8 +44,9 @@ three-seed 500M suite) is available from this repository under tag `v2.1.0`,
 revision `v2.2.0` (expanded seven-seed 500M suite) under tag `v2.2.0`, and
 revision `v2.2.1` (layout and reference-DOI revision) under tag `v2.2.1`,
 revision `v2.2.2` (Times New Roman typography) under tag `v2.2.2`, and
-revision `v2.2.3` (OpenType math and table consistency) under tag `v2.2.3`; a new
-Zenodo version for `v2.2.0`/`v2.2.1`/`v2.2.2`/`v2.2.3` has not yet been deposited.
+revision `v2.2.3` (OpenType math and table consistency) under tag `v2.2.3`, and
+revision `v2.2.4` (appendix layout and table spacing polish) under tag `v2.2.4`; a new
+Zenodo version for `v2.2.0`/`v2.2.1`/`v2.2.2`/`v2.2.3`/`v2.2.4` has not yet been deposited.
 
 **Publication status:** the reproducibility artifact is published at
 <https://github.com/TheAndrewF/CrunchReLU-Paper> under release `v1.0.1`. Current

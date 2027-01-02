@@ -1,4 +1,4 @@
-# Fused Triton-kernel manuscript (`v2.2.3`)
+# Fused Triton-kernel manuscript (`v2.2.4`)
 
 Manuscript source for *Fused Triton Kernels for Learnable Piecewise-Cubic
 Activations in Small-Scale Language Model Pretraining* by Andrew Arrabal
@@ -29,6 +29,8 @@ tectonic main.tex
 or run `pdflatex main.tex` twice.
 
 ## Revision and provenance
+
+Revision `v2.2.4` is a final typography and appendix-layout polish on top of `v2.2.3`: numeric table cells use spaced `mean ± std` formatting, the two validation-curve figures in Appendix B are regenerated with compact framed legends fully inside the axes, and their display widths are reduced so the appendix figures no longer crowd their pages. The appendix sentence order now follows the figure numbering. Tables and figure values are unchanged. No results or claims changed.
 
 Revision `v2.2.3` fixes math-font and generated-table consistency on top of `v2.2.2`: the preamble now uses `fontspec` plus `unicode-math` with the TeX Gyre Termes Math OpenType math font (removing the legacy Type1 `mathptmx` math fonts), generated tables use text-mode Times New Roman numerals with Unicode `±`, `−`, `×`, and `²` symbols and consistently aligned columns, prose uses text-mode ReLU² and Student-*t* annotations, and a figure axis/title label was clarified. No results or claims changed.
 
@@ -66,5 +68,6 @@ The `v2.0.0` manuscript and artifact are archived on Zenodo at
 `v2.1.0`, revision `v2.2.0` (expanded seven-seed 500M suite) under tag
 `v2.2.0`, revision `v2.2.1` (layout and reference-DOI revision) under tag
 `v2.2.1`, revision `v2.2.2` (Times New Roman typography) under tag
-`v2.2.2`, and revision `v2.2.3` (OpenType math and table consistency) under tag
-`v2.2.3`; a new Zenodo version for `v2.2.0`/`v2.2.1`/`v2.2.2`/`v2.2.3` has not yet been deposited.
+`v2.2.2`, revision `v2.2.3` (OpenType math and table consistency) under tag
+`v2.2.3`, and revision `v2.2.4` (appendix layout and table spacing polish) under tag
+`v2.2.4`; a new Zenodo version for `v2.2.0`/`v2.2.1`/`v2.2.2`/`v2.2.3`/`v2.2.4` has not yet been deposited.

@@ -355,18 +355,18 @@ The experiment code and append-only results are publicly available at \url{https
 \section{Additional fused-track diagnostics}
 \label{app:diagnostics}
 
-Figure~\ref{fig:curves20} shows the fused 20M-track validation curves, and Figure~\ref{fig:curves500} shows the 500M L40S validation curves. Figure~\ref{fig:learnedparams} shows the final learned activation parameters by layer for the fused 100M track; these parameters follow similar layer-wise patterns and remain in the same ranges as in the non-fused track, which is consistent with the small loss shifts in Table~\ref{tab:path-deltas}.
+Figure~\ref{fig:curves500} shows the 500M L40S validation curves, and Figure~\ref{fig:curves20} shows the fused 20M-track validation curves. Figure~\ref{fig:learnedparams} shows the final learned activation parameters by layer for the fused 100M track; these parameters follow similar layer-wise patterns and remain in the same ranges as in the non-fused track, which is consistent with the small loss shifts in Table~\ref{tab:path-deltas}.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\linewidth]{val_loss_curves_500m_fused.png}
+\includegraphics[width=0.84\linewidth]{val_loss_curves_500m_fused.png}
 \caption[500M-token L40S validation curves]{Validation cross-entropy curves for the 500M-token L40S suite (mean $\pm$ sample std over seven seeds for GELU, ReLU², SwiGLU, and V3 and three seeds for V2), from the separate 500M canonical report. SwiGLU is a parameter-matched gated-MLP architectural baseline; the suite uses chunk resampling from the 467M unique TinyStories training tokens and is not pooled with the 20M/100M runs.}
 \label{fig:curves500}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\linewidth]{val_loss_curves_20m_fused.png}
+\includegraphics[width=0.84\linewidth]{val_loss_curves_20m_fused.png}
 \caption[Fused-kernel 20M-token validation curves]{Validation cross-entropy curves for the fused-kernel 20M-token track (mean $\pm$ sample std over three seeds), from the separate fused-track canonical report.}
 \label{fig:curves20}
 \end{figure}
