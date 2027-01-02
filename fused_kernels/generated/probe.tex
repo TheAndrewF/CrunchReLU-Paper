@@ -1,7 +1,7 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Matched 1M-token probe (seed 1337, 20,946,836-parameter GPT, 123 steps, 1,007,616 tokens seen). ``Kernel disabled'' and ``Kernel enabled'' refer to the harness flag; the flag changes only V2/V3, which run in pure PyTorch when disabled and through the fused Triton path when enabled. GELU and $\ReLU^2$ are unaffected controls. Step time and event throughput use the steady-state logged interval; wall time covers the full run. The control rows are independent reruns and therefore also expose ordinary run-to-run variation.}
+\caption{Matched 1M-token probe (seed 1337, 20,946,836-parameter GPT, 123 steps, 1,007,616 tokens seen). ``Kernel disabled'' and ``Kernel enabled'' refer to the harness flag; the flag changes only V2/V3, which run in pure PyTorch when disabled and through the fused Triton path when enabled. GELU and ReLU² are unaffected controls. Step time and event throughput use the steady-state logged interval; wall time covers the full run. The control rows are independent reruns and therefore also expose ordinary run-to-run variation.}
 \label{tab:probe}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llrrrrr}
@@ -10,8 +10,8 @@ Activation & Execution & Wall (s) & Step (ms) & Event tok/s & Peak (MB) & Final 
 \midrule
 GELU & Kernel disabled & 6.74 & 49.85 & 164,328 & 2229.6 & 4.00411 \\
 GELU & Kernel enabled & 6.77 & 50.32 & 162,791 & 2229.6 & 4.00217 \\
-$\ReLU^2$ & Kernel disabled & 9.53 & 70.51 & 116,178 & 2702.9 & 3.98633 \\
-$\ReLU^2$ & Kernel enabled & 9.47 & 70.69 & 115,888 & 2702.9 & 3.99233 \\
+ReLU² & Kernel disabled & 9.53 & 70.51 & 116,178 & 2702.9 & 3.98633 \\
+ReLU² & Kernel enabled & 9.47 & 70.69 & 115,888 & 2702.9 & 3.99233 \\
 V2 (learned) & Kernel disabled & 14.17 & 105.26 & 77,825 & 3418.7 & 4.15477 \\
 V2 (learned) & Kernel enabled & 6.73 & 50.30 & 162,876 & 2229.1 & 4.15380 \\
 V3 (learned) & Kernel disabled & 14.96 & 111.53 & 73,449 & 3418.7 & 3.98676 \\

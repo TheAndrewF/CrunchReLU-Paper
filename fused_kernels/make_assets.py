@@ -86,11 +86,11 @@ PATHS = {
 DISPLAY = {
     "gelu": "GELU",
     "silu": "SiLU",
-    "relu2": r"$\ReLU^2$",
+    "relu2": "ReLU\u00b2",
     "swiglu": "SwiGLU (gated MLP)",
     "crunchrelu": "V1 (learned)",
     "crunchrelu_fixed": "V1 (fixed)",
-    "crunchrelu_v1_scaled": r"V1$\times$0.4 (learned)",
+    "crunchrelu_v1_scaled": "V1\u00d70.4 (learned)",
     "crunchrelu_v2": "V2 (learned)",
     "crunchrelu_v2_fixed": "V2 (fixed, pure PyTorch)",
     "crunchrelu_v3": "V3 (learned)",
@@ -129,6 +129,28 @@ def fcomma(x, digits=0):
 
 def fsign(x, digits=5):
     return f"{x:+.{digits}f}"
+
+
+MINUS = "\u2212"
+PM = "\u00b1"
+DELTA = "\u0394"
+
+
+def fsigned(x, digits=5):
+    """Signed decimal with a Unicode minus sign for text-mode tables."""
+    return fsign(x, digits).replace("-", MINUS)
+
+
+def fci(lo, hi, digits=5):
+    return f"[{fsigned(lo, digits)}, {fsigned(hi, digits)}]"
+
+
+def fpm(m, s, digits):
+    return f"{m:.{digits}f}{PM}{s:.{digits}f}"
+
+
+def fpms(m, s, digits):
+    return f"{fsigned(m, digits)}{PM}{s:.{digits}f}"
 
 
 def paired_stats(deltas):
@@ -174,7 +196,7 @@ def paired_between_groups(report, first, second):
 
 
 def write_tex(name: str, text: str):
-    (GEN / name).write_text(text, encoding="utf-8")
+    (GEN / name).write_text(text, encoding="utf-8", newline="\n")
 
 
 def load_probe(base: Path):
@@ -257,12 +279,12 @@ def build_isolated_table():
             comp = lookup[(act, "fwd_bwd", "compile")]["median_ms"]
             all_rows.append(
                 f"{gate_label} & {label} & {fwd:.3f} & {fwd_bwd:.3f} & "
-                f"{fwd_bwd / gelu_sum:.2f}$\\times$ & {comp:.3f} & {comp / gelu_comp:.2f}$\\times$ \\\\"
+                f"{fwd_bwd / gelu_sum:.2f}\u00d7 & {comp:.3f} & {comp / gelu_comp:.2f}\u00d7 \\\\"
             )
     tex = r"""\begin{table}[t]
 \centering
 \small
-\caption{Isolated activation latency in bfloat16 on a $64\times512\times2048$ tensor, measured with warmup and CUDA events. ``Eager fwd+bwd'' uses the Triton path for V2/V3; ``compile fwd+bwd'' uses \texttt{torch.compile(fullgraph=True)}, which traces the pure-PyTorch fallback. Ratios compare median latency with the same run's GELU measurement. The two gate runs have separate GELU anchors, so ratios are comparable within, not across, runs.}
+\caption{Isolated activation latency in bfloat16 on a 64×512×2048 tensor, measured with warmup and CUDA events. ``Eager fwd+bwd'' uses the Triton path for V2/V3; ``compile fwd+bwd'' uses \texttt{torch.compile(fullgraph=True)}, which traces the pure-PyTorch fallback. Ratios compare median latency with the same run's GELU measurement. The two gate runs have separate GELU anchors, so ratios are comparable within, not across, runs.}
 \label{tab:isolated}
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{llccccc}
@@ -289,7 +311,7 @@ def build_probe_table(probe_pure, probe_fused):
     tex = r"""\begin{table}[t]
 \centering
 \small
-\caption{Matched 1M-token probe (seed 1337, 20,946,836-parameter GPT, 123 steps, 1,007,616 tokens seen). ``Kernel disabled'' and ``Kernel enabled'' refer to the harness flag; the flag changes only V2/V3, which run in pure PyTorch when disabled and through the fused Triton path when enabled. GELU and $\ReLU^2$ are unaffected controls. Step time and event throughput use the steady-state logged interval; wall time covers the full run. The control rows are independent reruns and therefore also expose ordinary run-to-run variation.}
+\caption{Matched 1M-token probe (seed 1337, 20,946,836-parameter GPT, 123 steps, 1,007,616 tokens seen). ``Kernel disabled'' and ``Kernel enabled'' refer to the harness flag; the flag changes only V2/V3, which run in pure PyTorch when disabled and through the fused Triton path when enabled. GELU and ReLU² are unaffected controls. Step time and event throughput use the steady-state logged interval; wall time covers the full run. The control rows are independent reruns and therefore also expose ordinary run-to-run variation.}
 \label{tab:probe}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llrrrrr}
@@ -327,21 +349,21 @@ def build_20m_table():
             delta = "--"
         else:
             d = r["paired_deltas_vs_gelu"][key]
-            delta = f"${d['mean']:+.5f} \\pm {d['std']:.5f}$"
+            delta = fpms(d["mean"], d["std"], 5)
         rows.append(
-            f"{DISPLAY[key]} & ${loss['mean']:.5f} \\pm {loss['std']:.5f}$ & {delta} & "
-            f"${step['mean']:.2f} \\pm {step['std']:.2f}$ & "
-            f"${peak['mean']:.1f} \\pm {peak['std']:.1f}$ \\\\"
+            f"{DISPLAY[key]} & {fpm(loss['mean'], loss['std'], 5)} & {delta} & "
+            f"{fpm(step['mean'], step['std'], 2)} & "
+            f"{fpm(peak['mean'], peak['std'], 1)} \\\\"
         )
     tex = r"""\begin{table}[t]
 \centering
 \footnotesize
-\caption{Fused-kernel 20M-token 3-seed suite (6,884,620-parameter GPT, 30 completed runs, seeds 1337--1339; mean $\pm$ sample std). Learned V2 and V3 use the new fused Triton path. All other activations use their pre-existing execution paths; the fixed V2/V3 controls remain pure PyTorch and are marked accordingly. Lower loss is better.}
+\caption{Fused-kernel 20M-token 3-seed suite (6,884,620-parameter GPT, 30 completed runs, seeds 1337--1339; mean ± sample std). Learned V2 and V3 use the new fused Triton path. All other activations use their pre-existing execution paths; the fixed V2/V3 controls remain pure PyTorch and are marked accordingly. Lower loss is better.}
 \label{tab:fused-20m}
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lrrrr}
 \toprule
-Activation & Final val loss & $\Delta$ vs GELU & Step (ms) & Peak (MB) \\
+Activation & Final val loss & Δ vs GELU & Step (ms) & Peak (MB) \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -360,21 +382,20 @@ def build_100m_table(r100_pure, r100_fused):
         sp, sf = p["event_step_ms"]["mean"], f["event_step_ms"]["mean"]
         mp, mf = p["peak_mem_allocated_mb"]["mean"], f["peak_mem_allocated_mb"]["mean"]
         rows.append(
-            f"{DISPLAY[key]} & ${lp:.4f} \\to {lf:.4f}$ & "
-            f"${sp:.2f} \\to {sf:.2f}$ & ${mp:.1f} \\to {mf:.1f}$ & "
-            f"${lf - lp:+.4f}$ \\\\"
+            f"{DISPLAY[key]} & {lp:.4f} & {lf:.4f} & {sp:.2f} & {sf:.2f} & "
+            f"{mp:.1f} & {mf:.1f} & {fsigned(lf - lp, 4)} \\\\"
         )
     tex = r"""\begin{table}[t]
 \centering
 \small
-\caption{100M-token 3-seed comparison between the original non-fused track and the fused-kernel track (20,946,836-parameter GPT, 100,007,936 tokens seen, seeds 1337--1339). Entries are means over three seeds; the last column is fused minus non-fused final validation loss. For GELU, ReLU$^2$, and V1 the two columns are independent reruns of pre-existing execution paths; V1 uses its package CUDA path in both archived tracks, not the new fused V2/V3 kernels. For V2 and V3 the rerun changes the execution path.}
+\caption{100M-token 3-seed comparison between the original non-fused track and the fused-kernel track (20,946,836-parameter GPT, 100,007,936 tokens seen, seeds 1337--1339). Entries are means over three seeds; the last column is fused minus non-fused final validation loss. For GELU, ReLU², and V1 the two columns are independent reruns of pre-existing execution paths; V1 uses its package CUDA path in both archived tracks, not the new fused V2/V3 kernels. For V2 and V3 the rerun changes the execution path.}
 \label{tab:fused-100m}
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lcccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
 \toprule
- & Val loss & Step (ms) & Peak (MB) & $\Delta$ loss \\
-\cmidrule(lr){2-2}\cmidrule(lr){3-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}
-Activation & non-fused $\to$ fused & non-fused $\to$ fused & non-fused $\to$ fused & fused $-$ non-fused \\
+ & \multicolumn{2}{c}{Val loss} & \multicolumn{2}{c}{Step (ms)} & \multicolumn{2}{c}{Peak (MB)} & Δ loss \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+Activation & non-fused & fused & non-fused & fused & non-fused & fused & fused − non-fused \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -387,7 +408,7 @@ Activation & non-fused $\to$ fused & non-fused $\to$ fused & non-fused $\to$ fus
 def build_500m_table(r500):
     labels = {
         "gelu": "GELU",
-        "relu2": r"$\ReLU^2$",
+        "relu2": "ReLU²",
         "swiglu": "SwiGLU (gated MLP)",
         "crunchrelu_v2": "V2 (learned, fused)",
         "crunchrelu_v3": "V3 (learned, fused)",
@@ -402,21 +423,21 @@ def build_500m_table(r500):
             delta = "--"
         else:
             d = r500["paired_deltas_vs_gelu"][key]
-            delta = f"${d['mean']:+.5f} \\pm {d['std']:.5f}$"
+            delta = fpms(d["mean"], d["std"], 5)
         rows.append(
-            f"{labels[key]} & {g['n_seeds']} & ${loss['mean']:.5f} \\pm {loss['std']:.5f}$ & {delta} & "
-            f"${step['mean']:.2f} \\pm {step['std']:.2f}$ & "
-            f"${peak['mean']:.1f} \\pm {peak['std']:.1f}$ \\\\"
+            f"{labels[key]} & {g['n_seeds']} & {fpm(loss['mean'], loss['std'], 5)} & {delta} & "
+            f"{fpm(step['mean'], step['std'], 2)} & "
+            f"{fpm(peak['mean'], peak['std'], 1)} \\\\"
         )
     tex = r"""\begin{table}[t]
 \centering
 \footnotesize
-\caption{500M-token suite on Modal L40S (20,946,836-parameter GPT, 500,006,912 tokens processed; mean $\pm$ sample std). GELU, $\ReLU^2$, SwiGLU, and V3 use seven seeds (1337--1343); V2 uses three seeds (1337--1339). Learned V2 and V3 use the fused Triton path; GELU and $\ReLU^2$ use the standard two-matrix MLP. SwiGLU is a parameter-matched gated-MLP architectural baseline (hidden width 1024, three projections), not a pointwise activation. $\Delta$ vs GELU is the paired per-seed mean $\pm$ std over matching seeds. The TinyStories train split contains 467,079,077 unique tokens; the harness samples contiguous chunks with replacement, so the 500M budget is not a single pass over 500M unique tokens. Absolute timings are specific to this GPU/stack and are not comparable to the RTX 5060 Ti runs.}
+\caption{500M-token suite on Modal L40S (20,946,836-parameter GPT, 500,006,912 tokens processed; mean ± sample std). GELU, ReLU², SwiGLU, and V3 use seven seeds (1337--1343); V2 uses three seeds (1337--1339). Learned V2 and V3 use the fused Triton path; GELU and ReLU² use the standard two-matrix MLP. SwiGLU is a parameter-matched gated-MLP architectural baseline (hidden width 1024, three projections), not a pointwise activation. Δ vs GELU is the paired per-seed mean ± std over matching seeds. The TinyStories train split contains 467,079,077 unique tokens; the harness samples contiguous chunks with replacement, so the 500M budget is not a single pass over 500M unique tokens. Absolute timings are specific to this GPU/stack and are not comparable to the RTX 5060 Ti runs.}
 \label{tab:fused-500m}
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lrrrrr}
 \toprule
-Activation & Seeds & Final val loss & $\Delta$ vs GELU & Step (ms) & Peak (MB) \\
+Activation & Seeds & Final val loss & Δ vs GELU & Step (ms) & Peak (MB) \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -428,31 +449,31 @@ Activation & Seeds & Final val loss & $\Delta$ vs GELU & Step (ms) & Peak (MB) \
 
 def build_paired_500m_table(r500):
     comparisons = [
-        ("relu2_minus_gelu", r"$\ReLU^2$ $-$ GELU", paired_between_groups(r500, "relu2", "gelu")),
-        ("swiglu_minus_gelu", "SwiGLU $-$ GELU", paired_between_groups(r500, "swiglu", "gelu")),
-        ("swiglu_minus_relu2", r"SwiGLU $-$ $\ReLU^2$", paired_between_groups(r500, "swiglu", "relu2")),
-        ("v2_minus_gelu", "V2 (learned) $-$ GELU", paired_between_groups(r500, "crunchrelu_v2", "gelu")),
-        ("v2_minus_relu2", r"V2 (learned) $-$ $\ReLU^2$", paired_between_groups(r500, "crunchrelu_v2", "relu2")),
-        ("v3_minus_swiglu", "V3 (learned) $-$ SwiGLU", paired_between_groups(r500, "crunchrelu_v3", "swiglu")),
-        ("v3_minus_gelu", "V3 (learned) $-$ GELU", paired_between_groups(r500, "crunchrelu_v3", "gelu")),
-        ("v3_minus_relu2", r"V3 (learned) $-$ $\ReLU^2$", paired_between_groups(r500, "crunchrelu_v3", "relu2")),
+        ("relu2_minus_gelu", "ReLU² − GELU", paired_between_groups(r500, "relu2", "gelu")),
+        ("swiglu_minus_gelu", "SwiGLU − GELU", paired_between_groups(r500, "swiglu", "gelu")),
+        ("swiglu_minus_relu2", "SwiGLU − ReLU²", paired_between_groups(r500, "swiglu", "relu2")),
+        ("v2_minus_gelu", "V2 (learned) − GELU", paired_between_groups(r500, "crunchrelu_v2", "gelu")),
+        ("v2_minus_relu2", "V2 (learned) − ReLU²", paired_between_groups(r500, "crunchrelu_v2", "relu2")),
+        ("v3_minus_swiglu", "V3 (learned) − SwiGLU", paired_between_groups(r500, "crunchrelu_v3", "swiglu")),
+        ("v3_minus_gelu", "V3 (learned) − GELU", paired_between_groups(r500, "crunchrelu_v3", "gelu")),
+        ("v3_minus_relu2", "V3 (learned) − ReLU²", paired_between_groups(r500, "crunchrelu_v3", "relu2")),
     ]
     rows = []
     for _key, label, d in comparisons:
         rows.append(
-            f"{label} & {d['n_pairs']} & ${d['mean']:+.5f} \\pm {d['std']:.5f}$ & "
-            f"$[{d['ci95_low']:+.5f}, {d['ci95_high']:+.5f}]$ & "
+            f"{label} & {d['n_pairs']} & {fpms(d['mean'], d['std'], 5)} & "
+            f"{fci(d['ci95_low'], d['ci95_high'])} & "
             f"{'Yes' if d['ci95_excludes_zero'] else 'No'} \\\\"
         )
     tex = r"""\begin{table}[t]
 \centering
 \small
-\caption{Paired final-validation-loss comparisons within the 500M-token L40S suite, with two-sided 95\% Student-$t$ intervals. Seven paired seeds (1337--1343) are used except for comparisons involving V2, which use its three seeds (1337--1339). Negative values favor the first-named method. SwiGLU is a parameter-matched gated-MLP architectural baseline, not a pointwise activation. Under the pre-declared decision rule (primary V3$-$SwiGLU; secondary V3$-$GELU and V3$-$ $\ReLU^2$; superiority requires a negative mean difference and a 95\% interval excluding zero), all three V3 differences are negative and exclude zero, while the SwiGLU, GELU, and $\ReLU^2$ pairwise intervals include zero. This is a scoped result for this suite, not a universal ranking.}
+\caption{Paired final-validation-loss comparisons within the 500M-token L40S suite, with two-sided 95\% Student-\textit{t} intervals. Seven paired seeds (1337--1343) are used except for comparisons involving V2, which use its three seeds (1337--1339). Negative values favor the first-named method. SwiGLU is a parameter-matched gated-MLP architectural baseline, not a pointwise activation. Under the pre-declared decision rule (primary V3−SwiGLU; secondary V3−GELU and V3−ReLU²; superiority requires a negative mean difference and a 95\% interval excluding zero), all three V3 differences are negative and exclude zero, while the SwiGLU, GELU, and ReLU² pairwise intervals include zero. This is a scoped result for this suite, not a universal ranking.}
 \label{tab:paired-500m}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrccc}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrcc}
 \toprule
-Comparison & Pairs & $\Delta$ mean $\pm$ std & 95\% CI & Excludes 0 \\
+Comparison & Pairs & Δ mean ± std & 95\% CI & Excludes 0 \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -473,17 +494,17 @@ def build_path_delta_table(r20_pure, r20_fused, r100_pure, r100_fused):
             rows.append(
                 f"{budget} & {DISPLAY[key]} & {pure['groups'][key]['final_val_loss']['mean']:.5f} & "
                 f"{fused['groups'][key]['final_val_loss']['mean']:.5f} & "
-                f"${d['mean']:+.5f}$ & $[{d['ci95_low']:+.5f}, {d['ci95_high']:+.5f}]$ \\\\"
+                f"{fsigned(d['mean'], 5)} & {fci(d['ci95_low'], d['ci95_high'])} \\\\"
             )
     tex = r"""\begin{table}[t]
 \centering
 \small
-\caption{Paired fused-minus-original final validation-loss differences for the five core activations, with two-sided 95\% Student-$t$ intervals over three paired seeds. ``Original'' is the non-fused track, which uses pure PyTorch for V2/V3 and pre-existing paths for the other activations (including V1's package CUDA path); ``fused'' is the kernel-track rerun. Tracks are compared only by seed. These are path-stability checks, not evidence that one path learns a better activation.}
+\caption{Paired fused-minus-original final validation-loss differences for the five core activations, with two-sided 95\% Student-\textit{t} intervals over three paired seeds. ``Original'' is the non-fused track, which uses pure PyTorch for V2/V3 and pre-existing paths for the other activations (including V1's package CUDA path); ``fused'' is the kernel-track rerun. Tracks are compared only by seed. These are path-stability checks, not evidence that one path learns a better activation.}
 \label{tab:path-deltas}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{llrrrc}
 \toprule
-Budget & Activation & Original loss & Fused loss & $\Delta$ & 95\% CI \\
+Budget & Activation & Original loss & Fused loss & Δ & 95\% CI \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -499,24 +520,24 @@ def build_paired_fused_table(r20_fused, r100_fused):
         for key in ["crunchrelu_v2", "crunchrelu_v3"]:
             for base, label, table_key in [
                 ("gelu", "GELU", "paired_deltas_vs_gelu"),
-                ("relu2", r"$\ReLU^2$", "paired_deltas_vs_relu2"),
+                ("relu2", "ReLU²", "paired_deltas_vs_relu2"),
             ]:
                 d = r[table_key][key]
-                comp = f"{DISPLAY[key]} $-$ {label}".replace(" (learned)", "")
+                comp = f"{DISPLAY[key]} − {label}".replace(" (learned)", "")
                 rows.append(
-                    f"{budget} & {comp} & ${d['mean']:+.5f} \\pm {d['std']:.5f}$ & "
-                    f"$[{d['ci95_low']:+.5f}, {d['ci95_high']:+.5f}]$ & "
+                    f"{budget} & {comp} & {fpms(d['mean'], d['std'], 5)} & "
+                    f"{fci(d['ci95_low'], d['ci95_high'])} & "
                     f"{'Yes' if d['ci95_excludes_zero'] else 'No'} \\\\"
                 )
     tex = r"""\begin{table}[t]
 \centering
 \small
-\caption{Paired final-validation-loss comparisons within the fused-kernel tracks, with two-sided 95\% Student-$t$ intervals over three seeds. Negative values favor the CrunchReLU variant. The borderline V3 intervals differ between the 20M and 100M settings and should not be read as a universal activation ranking.}
+\caption{Paired final-validation-loss comparisons within the fused-kernel tracks, with two-sided 95\% Student-\textit{t} intervals over three seeds. Negative values favor the CrunchReLU variant. The borderline V3 intervals differ between the 20M and 100M settings and should not be read as a universal activation ranking.}
 \label{tab:paired-fused}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llccc}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrcc}
 \toprule
-Budget & Comparison & $\Delta$ mean $\pm$ std & 95\% CI & Excludes 0 \\
+Budget & Comparison & Δ mean ± std & 95\% CI & Excludes 0 \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -532,16 +553,16 @@ def build_per_seed_100m_table(r100_pure, r100_fused):
         gp = r100_pure["groups"][key]
         gf = r100_fused["groups"][key]
         for seed, vp, vf in zip(gp["seeds"], gp["final_val_loss"]["values"], gf["final_val_loss"]["values"]):
-            rows.append(f"{DISPLAY[key]} & {seed} & {vp:.5f} & {vf:.5f} & ${vf - vp:+.5f}$ \\\\")
+            rows.append(f"{DISPLAY[key]} & {seed} & {vp:.5f} & {vf:.5f} & {fsigned(vf - vp, 5)} \\\\")
     tex = r"""\begin{table}[H]
 \centering
 \small
 \caption{Per-seed final validation losses for the 100M-token comparison. The difference is fused minus non-fused.}
 \label{tab:per-seed-100m}
-\setlength{\tabcolsep}{5pt}
+\setlength{\tabcolsep}{6pt}
 \begin{tabular}{lrrrr}
 \toprule
-Activation & Seed & Non-fused loss & Fused loss & $\Delta$ \\
+Activation & Seed & Non-fused loss & Fused loss & Δ \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
@@ -745,9 +766,9 @@ def build_efficiency_scaling_figure(probe_pure, probe_fused, r20_pure, r20_fused
     ax.axhline(1.0, color="0.4", lw=0.8)
     ax.set_xticks(x)
     ax.set_xticklabels(budgets)
-    ax.set_ylabel("Step-time speedup (non-fused / fused)")
+    ax.set_ylabel("Step-time speedup (×)")
     ax.set_ylim(0, 3.0)
-    ax.set_title("Step-time reduction", fontsize=10)
+    ax.set_title("Step-time speedup", fontsize=10)
     ax.grid(axis="y", alpha=0.2)
     ax.legend(fontsize=7.5, frameon=False, loc="upper center", ncol=2)
     for i in range(len(budgets)):
@@ -768,7 +789,7 @@ def build_efficiency_scaling_figure(probe_pure, probe_fused, r20_pure, r20_fused
     ax.set_xticklabels(budgets)
     ax.set_ylabel("Peak allocated memory (GB)")
     ax.set_ylim(0, 3.7)
-    ax.set_title("Peak-memory reduction", fontsize=10)
+    ax.set_title("Peak allocated memory", fontsize=10)
     ax.grid(axis="y", alpha=0.2)
     ax.legend(fontsize=6.5, frameon=False, ncol=2, loc="lower left")
     fig.savefig(FIG / "efficiency_scaling.png", dpi=300)
@@ -891,7 +912,7 @@ def main():
         "r500_paired_vs_gelu": r500_fused["paired_deltas_vs_gelu"],
         "r500_paired_vs_relu2": r500_fused["paired_deltas_vs_relu2"],
     }
-    (PAPER_DIR / "assets_summary.json").write_text(json.dumps(data_summary, indent=2), encoding="utf-8")
+    (PAPER_DIR / "assets_summary.json").write_text(json.dumps(data_summary, indent=2), encoding="utf-8", newline="\n")
     print("Generated tables in", GEN)
     print("Generated figures in", FIG)
 

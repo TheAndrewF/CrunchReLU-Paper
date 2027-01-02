@@ -1,21 +1,21 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Paired final-validation-loss comparisons within the fused-kernel tracks, with two-sided 95\% Student-$t$ intervals over three seeds. Negative values favor the CrunchReLU variant. The borderline V3 intervals differ between the 20M and 100M settings and should not be read as a universal activation ranking.}
+\caption{Paired final-validation-loss comparisons within the fused-kernel tracks, with two-sided 95\% Student-\textit{t} intervals over three seeds. Negative values favor the CrunchReLU variant. The borderline V3 intervals differ between the 20M and 100M settings and should not be read as a universal activation ranking.}
 \label{tab:paired-fused}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llccc}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrcc}
 \toprule
-Budget & Comparison & $\Delta$ mean $\pm$ std & 95\% CI & Excludes 0 \\
+Budget & Comparison & Δ mean ± std & 95\% CI & Excludes 0 \\
 \midrule
-20M & V2 $-$ GELU & $-0.00310 \pm 0.01239$ & $[-0.03389, +0.02769]$ & No \\
-20M & V2 $-$ $\ReLU^2$ & $+0.04736 \pm 0.00635$ & $[+0.03159, +0.06313]$ & Yes \\
-20M & V3 $-$ GELU & $-0.05503 \pm 0.01349$ & $[-0.08854, -0.02152]$ & Yes \\
-20M & V3 $-$ $\ReLU^2$ & $-0.00457 \pm 0.00462$ & $[-0.01604, +0.00690]$ & No \\
-100M & V2 $-$ GELU & $+0.03780 \pm 0.00163$ & $[+0.03375, +0.04185]$ & Yes \\
-100M & V2 $-$ $\ReLU^2$ & $+0.04071 \pm 0.00242$ & $[+0.03470, +0.04672]$ & Yes \\
-100M & V3 $-$ GELU & $-0.00630 \pm 0.00178$ & $[-0.01072, -0.00188]$ & Yes \\
-100M & V3 $-$ $\ReLU^2$ & $-0.00339 \pm 0.00399$ & $[-0.01330, +0.00652]$ & No \\
+20M & V2 − GELU & −0.00310±0.01239 & [−0.03389, +0.02769] & No \\
+20M & V2 − ReLU² & +0.04736±0.00635 & [+0.03159, +0.06313] & Yes \\
+20M & V3 − GELU & −0.05503±0.01349 & [−0.08854, −0.02152] & Yes \\
+20M & V3 − ReLU² & −0.00457±0.00462 & [−0.01604, +0.00690] & No \\
+100M & V2 − GELU & +0.03780±0.00163 & [+0.03375, +0.04185] & Yes \\
+100M & V2 − ReLU² & +0.04071±0.00242 & [+0.03470, +0.04672] & Yes \\
+100M & V3 − GELU & −0.00630±0.00178 & [−0.01072, −0.00188] & Yes \\
+100M & V3 − ReLU² & −0.00339±0.00399 & [−0.01330, +0.00652] & No \\
 \bottomrule
 \end{tabular}
 \end{table}

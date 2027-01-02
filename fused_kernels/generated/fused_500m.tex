@@ -1,18 +1,18 @@
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{500M-token suite on Modal L40S (20,946,836-parameter GPT, 500,006,912 tokens processed; mean $\pm$ sample std). GELU, $\ReLU^2$, SwiGLU, and V3 use seven seeds (1337--1343); V2 uses three seeds (1337--1339). Learned V2 and V3 use the fused Triton path; GELU and $\ReLU^2$ use the standard two-matrix MLP. SwiGLU is a parameter-matched gated-MLP architectural baseline (hidden width 1024, three projections), not a pointwise activation. $\Delta$ vs GELU is the paired per-seed mean $\pm$ std over matching seeds. The TinyStories train split contains 467,079,077 unique tokens; the harness samples contiguous chunks with replacement, so the 500M budget is not a single pass over 500M unique tokens. Absolute timings are specific to this GPU/stack and are not comparable to the RTX 5060 Ti runs.}
+\caption{500M-token suite on Modal L40S (20,946,836-parameter GPT, 500,006,912 tokens processed; mean ± sample std). GELU, ReLU², SwiGLU, and V3 use seven seeds (1337--1343); V2 uses three seeds (1337--1339). Learned V2 and V3 use the fused Triton path; GELU and ReLU² use the standard two-matrix MLP. SwiGLU is a parameter-matched gated-MLP architectural baseline (hidden width 1024, three projections), not a pointwise activation. Δ vs GELU is the paired per-seed mean ± std over matching seeds. The TinyStories train split contains 467,079,077 unique tokens; the harness samples contiguous chunks with replacement, so the 500M budget is not a single pass over 500M unique tokens. Absolute timings are specific to this GPU/stack and are not comparable to the RTX 5060 Ti runs.}
 \label{tab:fused-500m}
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lrrrrr}
 \toprule
-Activation & Seeds & Final val loss & $\Delta$ vs GELU & Step (ms) & Peak (MB) \\
+Activation & Seeds & Final val loss & Δ vs GELU & Step (ms) & Peak (MB) \\
 \midrule
-GELU & 7 & $1.54667 \pm 0.00390$ & -- & $16.83 \pm 0.14$ & $2178.3 \pm 0.8$ \\
-$\ReLU^2$ & 7 & $1.54837 \pm 0.00157$ & $+0.00170 \pm 0.00258$ & $23.66 \pm 0.03$ & $2654.5 \pm 0.5$ \\
-SwiGLU (gated MLP) & 7 & $1.54916 \pm 0.00379$ & $+0.00249 \pm 0.00481$ & $18.00 \pm 0.02$ & $2385.1 \pm 0.0$ \\
-V2 (learned, fused) & 3 & $1.57620 \pm 0.00272$ & $+0.02905 \pm 0.00293$ & $17.16 \pm 0.02$ & $2179.1 \pm 0.5$ \\
-V3 (learned, fused) & 7 & $1.54322 \pm 0.00310$ & $-0.00345 \pm 0.00282$ & $17.18 \pm 0.19$ & $2179.1 \pm 0.4$ \\
+GELU & 7 & 1.54667±0.00390 & -- & 16.83±0.14 & 2178.3±0.8 \\
+ReLU² & 7 & 1.54837±0.00157 & +0.00170±0.00258 & 23.66±0.03 & 2654.5±0.5 \\
+SwiGLU (gated MLP) & 7 & 1.54916±0.00379 & +0.00249±0.00481 & 18.00±0.02 & 2385.1±0.0 \\
+V2 (learned, fused) & 3 & 1.57620±0.00272 & +0.02905±0.00293 & 17.16±0.02 & 2179.1±0.5 \\
+V3 (learned, fused) & 7 & 1.54322±0.00310 & −0.00345±0.00282 & 17.18±0.19 & 2179.1±0.4 \\
 \bottomrule
 \end{tabular}
 \end{table}

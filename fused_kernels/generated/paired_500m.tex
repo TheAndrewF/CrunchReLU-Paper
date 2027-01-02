@@ -1,21 +1,21 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Paired final-validation-loss comparisons within the 500M-token L40S suite, with two-sided 95\% Student-$t$ intervals. Seven paired seeds (1337--1343) are used except for comparisons involving V2, which use its three seeds (1337--1339). Negative values favor the first-named method. SwiGLU is a parameter-matched gated-MLP architectural baseline, not a pointwise activation. Under the pre-declared decision rule (primary V3$-$SwiGLU; secondary V3$-$GELU and V3$-$ $\ReLU^2$; superiority requires a negative mean difference and a 95\% interval excluding zero), all three V3 differences are negative and exclude zero, while the SwiGLU, GELU, and $\ReLU^2$ pairwise intervals include zero. This is a scoped result for this suite, not a universal ranking.}
+\caption{Paired final-validation-loss comparisons within the 500M-token L40S suite, with two-sided 95\% Student-\textit{t} intervals. Seven paired seeds (1337--1343) are used except for comparisons involving V2, which use its three seeds (1337--1339). Negative values favor the first-named method. SwiGLU is a parameter-matched gated-MLP architectural baseline, not a pointwise activation. Under the pre-declared decision rule (primary V3−SwiGLU; secondary V3−GELU and V3−ReLU²; superiority requires a negative mean difference and a 95\% interval excluding zero), all three V3 differences are negative and exclude zero, while the SwiGLU, GELU, and ReLU² pairwise intervals include zero. This is a scoped result for this suite, not a universal ranking.}
 \label{tab:paired-500m}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrccc}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrcc}
 \toprule
-Comparison & Pairs & $\Delta$ mean $\pm$ std & 95\% CI & Excludes 0 \\
+Comparison & Pairs & Δ mean ± std & 95\% CI & Excludes 0 \\
 \midrule
-$\ReLU^2$ $-$ GELU & 7 & $+0.00170 \pm 0.00258$ & $[-0.00069, +0.00409]$ & No \\
-SwiGLU $-$ GELU & 7 & $+0.00249 \pm 0.00481$ & $[-0.00196, +0.00694]$ & No \\
-SwiGLU $-$ $\ReLU^2$ & 7 & $+0.00079 \pm 0.00385$ & $[-0.00277, +0.00436]$ & No \\
-V2 (learned) $-$ GELU & 3 & $+0.02905 \pm 0.00293$ & $[+0.02176, +0.03634]$ & Yes \\
-V2 (learned) $-$ $\ReLU^2$ & 3 & $+0.02778 \pm 0.00308$ & $[+0.02013, +0.03543]$ & Yes \\
-V3 (learned) $-$ SwiGLU & 7 & $-0.00594 \pm 0.00482$ & $[-0.01040, -0.00148]$ & Yes \\
-V3 (learned) $-$ GELU & 7 & $-0.00345 \pm 0.00282$ & $[-0.00606, -0.00084]$ & Yes \\
-V3 (learned) $-$ $\ReLU^2$ & 7 & $-0.00515 \pm 0.00178$ & $[-0.00680, -0.00351]$ & Yes \\
+ReLU² − GELU & 7 & +0.00170±0.00258 & [−0.00069, +0.00409] & No \\
+SwiGLU − GELU & 7 & +0.00249±0.00481 & [−0.00196, +0.00694] & No \\
+SwiGLU − ReLU² & 7 & +0.00079±0.00385 & [−0.00277, +0.00436] & No \\
+V2 (learned) − GELU & 3 & +0.02905±0.00293 & [+0.02176, +0.03634] & Yes \\
+V2 (learned) − ReLU² & 3 & +0.02778±0.00308 & [+0.02013, +0.03543] & Yes \\
+V3 (learned) − SwiGLU & 7 & −0.00594±0.00482 & [−0.01040, −0.00148] & Yes \\
+V3 (learned) − GELU & 7 & −0.00345±0.00282 & [−0.00606, −0.00084] & Yes \\
+V3 (learned) − ReLU² & 7 & −0.00515±0.00178 & [−0.00680, −0.00351] & Yes \\
 \bottomrule
 \end{tabular}
 \end{table}
