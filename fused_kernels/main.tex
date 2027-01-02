@@ -4,12 +4,24 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{hyperref}
 \usepackage{microtype}
 \usepackage{xcolor}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdftitle={Fused Triton Kernels for Learnable Piecewise-Cubic Activations in Small-Scale Language Model Pretraining},pdfauthor={Andrew Arrabal Ferreira}}
 \graphicspath{{figures/}}
 \setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\makeatletter
+\renewcommand*\l@figure[2]{%
+  \begingroup
+  \def\numberline##1{\figurename~##1, }%
+  \noindent#1\dotfill\ #2\par
+  \endgroup}
+\makeatother
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 
 \newcommand{\ReLU}{\mathrm{ReLU}}
 \newcommand{\Vtwo}{\mathrm{V2}}
@@ -21,6 +33,7 @@
 
 \begin{document}
 \maketitle
+\thispagestyle{empty}
 
 \begin{abstract}
 Learnable activation functions can match fixed baselines, but in eager deep-learning frameworks a branchy piecewise-cubic activation may expand into many elementwise kernels and large temporary tensors. We study this implementation cost for two learnable CrunchReLU variants, V2 and V3, and present fused Triton forward and backward kernels for them. Each pass is fused into a single kernel per direction, computes internal arithmetic in fp32, and uses block-level fp32 partial sums for the scalar activation gradients; eager non-CUDA execution, float64 gradcheck, and \texttt{torch.compile} tracing deliberately fall back to a reference PyTorch implementation. Both variants pass a verification gate covering float64 gradcheck, range finiteness in fp32 and bfloat16, and full-graph compilation, including on a Linux L40S stack. On a 21M-parameter GPT trained on byte-level BPE TinyStories with one NVIDIA RTX 5060 Ti 16\,GB GPU, the fused path reduces V2 and V3 step time from 105.3 to 50.3\,ms and from 111.5 to 50.4\,ms in a matched 1M-token probe, and from 101.3 to 49.1\,ms and from 110.2 to 47.5\,ms in three-seed 100M-token runs. Peak allocated memory falls from 3418.7\,MB to about 2230\,MB at 100M tokens; in a separate 6.88M-parameter three-seed 20M-token suite it falls from 1849.5\,MB to 1369.5\,MB. V2/V3 final validation losses change by at most 0.0017 nats at 20M and 0.0013 nats at 100M relative to the non-fused track; control activations outside the new kernel path drift by up to about 0.012 nats across reruns. In a further 500M-token suite on a Modal L40S GPU, using the same 21M-parameter model and the fused V2/V3 path, with seven seeds for GELU, $\ReLU^2$, SwiGLU, and V3 and three seeds for V2, V3 reaches $1.54322\pm0.00310$ nats/token compared with $1.54667\pm0.00390$ for GELU, $1.54837\pm0.00157$ for $\ReLU^2$, and $1.54916\pm0.00379$ for a parameter-matched SwiGLU gated-MLP baseline; V2 is clearly worse ($1.57620\pm0.00272$). Under a pre-declared paired decision rule with two-sided 95\% Student-$t$ intervals, V3's advantage is resolved against SwiGLU ($-0.00594$, CI $[-0.01040,-0.00148]$), GELU ($-0.00345$, CI $[-0.00606,-0.00084]$), and $\ReLU^2$ ($-0.00515$, CI $[-0.00680,-0.00351]$), while SwiGLU is statistically tied with GELU and $\ReLU^2$. Because the 500M suite uses a different GPU stack and resamples chunks from the 467M unique TinyStories training tokens, it is reported separately and not pooled with the RTX 5060 Ti path comparisons. This is a scoped win for V3 in the 21M GPT / TinyStories / 500M-token / L40S setting, not evidence of universal activation superiority. We release code, verification outputs, and append-only run data.
@@ -28,6 +41,9 @@ Learnable activation functions can match fixed baselines, but in eager deep-lear
 
 \vspace{0.75em}
 \noindent\textbf{Keywords:} activation functions; learnable activations; CrunchReLU; Triton; kernel fusion; language model pretraining; TinyStories; reproducibility
+
+\clearpage
+\listoffigures
 
 \section{Introduction}
 
@@ -99,7 +115,7 @@ At the default $(a,b)=(0,0)$, V2 is $0$ below $-1$, $(x+1)^2/4$ on $[-1,1]$, and
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.96\linewidth]{activation_functions.png}
-\caption{Activation values (left) and derivatives (right) at the default $(a,b)=(0,0)$ used to initialize learned V2 and V3. V2 follows a smooth ReLU-like cubic and then the identity; V3 follows a smooth $\ReLU^2$-like cubic and then $x^2$. Both are $C^1$ at $x=\pm1$ at the default.}
+\caption[V2 and V3 activation functions and derivatives at default parameters]{Activation values (left) and derivatives (right) at the default $(a,b)=(0,0)$ used to initialize learned V2 and V3. V2 follows a smooth ReLU-like cubic and then the identity; V3 follows a smooth $\ReLU^2$-like cubic and then $x^2$. Both are $C^1$ at $x=\pm1$ at the default.}
 \label{fig:activations}
 \end{figure}
 
@@ -231,7 +247,7 @@ Table~\ref{tab:fused-100m} and Figure~\ref{fig:eff100} summarize the main 100M-t
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.96\linewidth]{efficiency_100m.png}
-\caption{100M-token step time (left) and peak allocated memory (right). Light bars are the original non-fused 100M track; dark bars are the fused-kernel track. For V2 and V3 the rerun changes the execution path. For GELU, $\ReLU^2$, and V1 the bars are independent reruns of pre-existing paths; V1 uses its package CUDA path in both tracks, not the new V2/V3 kernels. Annotations give step-time speedup for V2 and V3.}
+\caption[100M-token step time and peak memory, non-fused versus fused]{100M-token step time (left) and peak allocated memory (right). Light bars are the original non-fused 100M track; dark bars are the fused-kernel track. For V2 and V3 the rerun changes the execution path. For GELU, $\ReLU^2$, and V1 the bars are independent reruns of pre-existing paths; V1 uses its package CUDA path in both tracks, not the new V2/V3 kernels. Annotations give step-time speedup for V2 and V3.}
 \label{fig:eff100}
 \end{figure}
 
@@ -242,7 +258,7 @@ Figure~\ref{fig:scaling} summarizes the speedup and memory behavior across budge
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.96\linewidth]{efficiency_scaling.png}
-\caption{Step-time speedup (left; non-fused divided by fused) and peak allocated memory (right) for learned V2/V3 across the three budgets. The 1M probe uses the 21M-parameter model and one seed; the 20M suite uses the 6.88M-parameter model and three seeds; the 100M suite uses the 21M-parameter model and three seeds. Only within-budget non-fused/fused contrasts are comparable.}
+\caption[Fused-kernel speedup and peak memory across token budgets]{Step-time speedup (left; non-fused divided by fused) and peak allocated memory (right) for learned V2/V3 across the three budgets. The 1M probe uses the 21M-parameter model and one seed; the 20M suite uses the 6.88M-parameter model and three seeds; the 100M suite uses the 21M-parameter model and three seeds. Only within-budget non-fused/fused contrasts are comparable.}
 \label{fig:scaling}
 \end{figure}
 
@@ -258,7 +274,7 @@ The fused V2/V3 path keeps step time and peak memory at GELU level: 17.16 and 17
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.96\linewidth]{efficiency_500m.png}
-\caption{500M-token suite on Modal L40S: step time (left) and peak allocated memory (right), mean $\pm$ sample std over seven seeds for GELU, $\ReLU^2$, SwiGLU, and V3 and three seeds for V2. Learned V2 and V3 use the fused Triton path; GELU and $\ReLU^2$ use the standard two-matrix MLP. SwiGLU (hatched; ``gated'') is a parameter-matched gated-MLP architectural baseline, not a pointwise activation. There is no non-fused 500M arm; bars are within-suite comparisons only.}
+\caption[500M-token L40S step time and peak memory]{500M-token suite on Modal L40S: step time (left) and peak allocated memory (right), mean $\pm$ sample std over seven seeds for GELU, $\ReLU^2$, SwiGLU, and V3 and three seeds for V2. Learned V2 and V3 use the fused Triton path; GELU and $\ReLU^2$ use the standard two-matrix MLP. SwiGLU (hatched; ``gated'') is a parameter-matched gated-MLP architectural baseline, not a pointwise activation. There is no non-fused 500M arm; bars are within-suite comparisons only.}
 \label{fig:eff500}
 \end{figure}
 
@@ -270,7 +286,7 @@ Table~\ref{tab:path-deltas} and Figure~\ref{fig:lossstab} compare fused-minus-or
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.96\linewidth]{loss_stability.png}
-\caption{Fused-minus-non-fused final validation loss per seed (small dots) and mean with two-sided 95\% Student-$t$ interval (diamonds and bars) for the 20M and 100M suites. Each point is one seed pair; tracks are never pooled. Most intervals cross zero, and all shifts are small relative to seed scatter and to drift of control activations. The 20M V3 interval excludes zero only because its three shifts are tightly grouped near $+0.0017$ nats.}
+\caption[Fused-minus-non-fused final validation loss for 20M and 100M]{Fused-minus-non-fused final validation loss per seed (small dots) and mean with two-sided 95\% Student-$t$ interval (diamonds and bars) for the 20M and 100M suites. Each point is one seed pair; tracks are never pooled. Most intervals cross zero, and all shifts are small relative to seed scatter and to drift of control activations. The 20M V3 interval excludes zero only because its three shifts are tightly grouped near $+0.0017$ nats.}
 \label{fig:lossstab}
 \end{figure}
 
@@ -284,8 +300,10 @@ Within the fused 20M track, V2 is statistically tied with GELU ($-0.00310$, 95\%
 \input{generated/paired_fused.tex}
 
 \begin{sloppypar}
-Within the 500M L40S suite, V2 is again clearly worse than both GELU ($+0.02905$, 95\% CI $[+0.02176,+0.03634]$) and $\ReLU^2$ ($+0.02778$, CI $[+0.02013,+0.03543]$). Under the pre-declared decision rule, V3 resolves a negative paired difference against the primary comparison SwiGLU ($-0.00594$, CI $[-0.01040,-0.00148]$) and against both secondary pointwise baselines: GELU ($-0.00345$, CI $[-0.00606,-0.00084]$) and $\ReLU^2$ ($-0.00515$, CI $[-0.00680,-0.00351]$). V3 is lower on all seven seeds against SwiGLU and $\ReLU^2$ and on six of seven seeds against GELU. SwiGLU is statistically tied with GELU ($+0.00249$, CI $[-0.00196,+0.00694]$) and $\ReLU^2$ ($+0.00079$, CI $[-0.00277,+0.00436]$), and $\ReLU^2$ is tied with GELU ($+0.00170$, CI $[-0.00069,+0.00409]$); these comparisons are collected in Table~\ref{tab:paired-500m}. The 500M suite therefore yields a scoped win for V3 in this 21M GPT / TinyStories / 500M-token / L40S setting, while V2 remains clearly worse; it does not establish universal activation superiority.
+Within the 500M L40S suite, V2 is again clearly worse than both GELU ($+0.02905$, 95\% CI $[+0.02176,+0.03634]$) and $\ReLU^2$ ($+0.02778$, CI $[+0.02013,+0.03543]$). Under the pre-declared decision rule, V3 resolves a negative paired difference against the primary comparison SwiGLU ($-0.00594$, CI $[-0.01040,-0.00148]$) and against both secondary pointwise baselines: GELU ($-0.00345$, CI $[-0.00606,-0.00084]$) and $\ReLU^2$ ($-0.00515$, CI $[-0.00680,-0.00351]$). V3 is lower on all seven seeds against SwiGLU and $\ReLU^2$ and on six of seven seeds against GELU.
 \end{sloppypar}
+
+SwiGLU is statistically tied with GELU ($+0.00249$, CI $[-0.00196,+0.00694]$) and $\ReLU^2$ ($+0.00079$, CI $[-0.00277,+0.00436]$), and $\ReLU^2$ is tied with GELU ($+0.00170$, CI $[-0.00069,+0.00409]$); these comparisons are collected in Table~\ref{tab:paired-500m}. The 500M suite therefore yields a scoped win for V3 in this 21M GPT / TinyStories / 500M-token / L40S setting, while V2 remains clearly worse; it does not establish universal activation superiority.
 
 \input{generated/paired_500m.tex}
 
@@ -294,7 +312,7 @@ The conservative reading is that V2 is tied with GELU at 20M but worse at 100M a
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.92\linewidth]{val_loss_curves_100m_fused.png}
-\caption{Validation cross-entropy curves for the fused-kernel 100M-token track (mean $\pm$ sample std over three seeds). This figure is from the separate fused-track canonical report and is not pooled with the non-fused track.}
+\caption[Fused-kernel 100M-token validation curves]{Validation cross-entropy curves for the fused-kernel 100M-token track (mean $\pm$ sample std over three seeds). This figure is from the separate fused-track canonical report and is not pooled with the non-fused track.}
 \label{fig:curves100}
 \end{figure}
 
@@ -321,7 +339,7 @@ The experiments use one dataset (TinyStories), one tokenizer, one GPT family, an
 We presented fused Triton forward and backward kernels for two learnable piecewise-cubic activations, CrunchReLU V2 and V3, together with a compile-safe and gradcheck-safe reference fallback. In matched GPT experiments on TinyStories---a 21M-parameter model at 1M, 100M, and 500M tokens and a 6.88M-parameter model at 20M tokens---the fused path lowers V2/V3 step time by about $2\times$ and peak memory by about 1.19\,GB at 100M tokens, returning both variants to GELU-level training cost. At 20M tokens the step-time reduction is about $2\times$ and peak memory falls by 480\,MB; at 500M tokens on a Modal L40S, fused V2/V3 also remain at GELU-level step time and peak memory, although there is no non-fused 500M arm. The changes in final validation loss are small relative to seed scatter and to drift of control activations. At 20M and 100M tokens, V3 remains competitive with GELU and $\ReLU^2$ but does not robustly beat both in three-seed intervals. At 500M tokens on the Modal L40S, the seven-seed pre-declared paired rule resolves a scoped V3 advantage over SwiGLU, GELU, and $\ReLU^2$ in that suite; V2 remains clearly worse, and a parameter-matched SwiGLU gated-MLP baseline is statistically tied with GELU and $\ReLU^2$ while being slower than the fused variants. This is a scoped result for the 21M GPT / TinyStories / 500M-token / L40S setting, not evidence of universal activation superiority. The practical conclusion is narrow and useful: the eager implementation penalty of these learnable activations can be removed without materially changing what they learn, at least in this controlled small-scale setting.
 
 \section*{Code and Data Availability}
-The experiment code and append-only results are publicly available at \url{https://github.com/TheAndrewF/CrunchReLU-Experiments} (tag \texttt{exp-500m-7seed}, commit \texttt{3c29a7b}; includes the SwiGLU baseline, Modal scripts, initial and extra-seed 500M-token runs, and canonical three-seed and seven-seed reports). The repository keeps the two tracks in \texttt{results/non-fused/} and \texttt{results/fused/}; the 500M suite lives in \texttt{results/fused/} and is analyzed only within itself. The paper source, generated tables, figures, and asset-building script are in the accompanying manuscript workspace. Verification outputs, raw per-step logs, run summaries, and canonical analysis reports are included; no results are overwritten or pooled across tracks or suites. The v2.0.0 release of this manuscript and artifact is archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25792217}; the present v2.2.0 revision, including the expanded seven-seed 500M-token suite, is available from the public repository under tag \texttt{v2.2.0}.
+The experiment code and append-only results are publicly available at \url{https://github.com/TheAndrewF/CrunchReLU-Experiments} (tag \texttt{exp-500m-7seed}, commit \texttt{3c29a7b}; includes the SwiGLU baseline, Modal scripts, initial and extra-seed 500M-token runs, and canonical three-seed and seven-seed reports). The repository keeps the two tracks in \texttt{results/non-fused/} and \texttt{results/fused/}; the 500M suite lives in \texttt{results/fused/} and is analyzed only within itself. The paper source, generated tables, figures, and asset-building script are in the accompanying manuscript workspace. Verification outputs, raw per-step logs, run summaries, and canonical analysis reports are included; no results are overwritten or pooled across tracks or suites. The v2.0.0 release of this manuscript and artifact is archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25792217}; revision v2.2.0, including the expanded seven-seed 500M-token suite, is available from the public repository under tag \texttt{v2.2.0}, and this v2.2.1 revision is available under tag \texttt{v2.2.1}.
 
 \appendix
 
@@ -334,24 +352,24 @@ The experiment code and append-only results are publicly available at \url{https
 
 Figure~\ref{fig:curves20} shows the fused 20M-track validation curves, and Figure~\ref{fig:curves500} shows the 500M L40S validation curves. Figure~\ref{fig:learnedparams} shows the final learned activation parameters by layer for the fused 100M track; these parameters follow similar layer-wise patterns and remain in the same ranges as in the non-fused track, which is consistent with the small loss shifts in Table~\ref{tab:path-deltas}.
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\linewidth]{val_loss_curves_500m_fused.png}
-\caption{Validation cross-entropy curves for the 500M-token L40S suite (mean $\pm$ sample std over seven seeds for GELU, $\ReLU^2$, SwiGLU, and V3 and three seeds for V2), from the separate 500M canonical report. SwiGLU is a parameter-matched gated-MLP architectural baseline; the suite uses chunk resampling from the 467M unique TinyStories training tokens and is not pooled with the 20M/100M runs.}
+\caption[500M-token L40S validation curves]{Validation cross-entropy curves for the 500M-token L40S suite (mean $\pm$ sample std over seven seeds for GELU, $\ReLU^2$, SwiGLU, and V3 and three seeds for V2), from the separate 500M canonical report. SwiGLU is a parameter-matched gated-MLP architectural baseline; the suite uses chunk resampling from the 467M unique TinyStories training tokens and is not pooled with the 20M/100M runs.}
 \label{fig:curves500}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\linewidth]{val_loss_curves_20m_fused.png}
-\caption{Validation cross-entropy curves for the fused-kernel 20M-token track (mean $\pm$ sample std over three seeds), from the separate fused-track canonical report.}
+\caption[Fused-kernel 20M-token validation curves]{Validation cross-entropy curves for the fused-kernel 20M-token track (mean $\pm$ sample std over three seeds), from the separate fused-track canonical report.}
 \label{fig:curves20}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.94\linewidth]{learned_params_100m_fused.png}
-\caption{Final learned activation parameters for V1, V2, and V3 by transformer block in the fused 100M-token track, averaged over three seeds (shaded band: std across seeds).}
+\caption[Final learned activation parameters by transformer block]{Final learned activation parameters for V1, V2, and V3 by transformer block in the fused 100M-token track, averaged over three seeds (shaded band: std across seeds).}
 \label{fig:learnedparams}
 \end{figure}
 
@@ -384,7 +402,7 @@ This research was supported by an Emergent Ventures grant (grant number \#94733)
 \section*{Conflicts of Interest}
 The author declares no conflicts of interest.
 
-\vspace{-1.2em}
+\clearpage
 \input{references.tex}
 
 \end{document}

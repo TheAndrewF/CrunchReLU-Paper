@@ -533,7 +533,7 @@ def build_per_seed_100m_table(r100_pure, r100_fused):
         gf = r100_fused["groups"][key]
         for seed, vp, vf in zip(gp["seeds"], gp["final_val_loss"]["values"], gf["final_val_loss"]["values"]):
             rows.append(f"{DISPLAY[key]} & {seed} & {vp:.5f} & {vf:.5f} & ${vf - vp:+.5f}$ \\\\")
-    tex = r"""\begin{table}[ht]
+    tex = r"""\begin{table}[H]
 \centering
 \small
 \caption{Per-seed final validation losses for the 100M-token comparison. The difference is fused minus non-fused.}

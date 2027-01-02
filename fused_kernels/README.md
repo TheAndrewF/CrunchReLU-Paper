@@ -1,4 +1,4 @@
-# Fused Triton-kernel manuscript (`v2.2.0`)
+# Fused Triton-kernel manuscript (`v2.2.1`)
 
 Manuscript source for *Fused Triton Kernels for Learnable Piecewise-Cubic
 Activations in Small-Scale Language Model Pretraining* by Andrew Arrabal
@@ -30,6 +30,8 @@ or run `pdflatex main.tex` twice.
 
 ## Revision and provenance
 
+Revision `v2.2.1` is a layout and reference-metadata revision of `v2.2.0`; it makes no changes to results or claims. It suppresses the page number on page 1, adds a List of Figures with entries formatted as ``Figure N, ...'', adds DOIs to the reference list (with an explicit no-DOI note and official URL for the ICML 2010 ReLU paper), fixes appendix float placement so figures appear before the back matter, and resolves an overfull line.
+
 Revision `v2.2.0` expands the 500M-token suite on a Modal NVIDIA L40S GPU from
 three to seven seeds for GELU, ReLU², SwiGLU, and V3 (seeds 1337–1343) while
 V2 remains at three seeds (1337–1339), giving 31 runs in the canonical report.
@@ -57,5 +59,6 @@ the initial three-seed 500M snapshot remains at commit `29e30d3` (tag
 The `v2.0.0` manuscript and artifact are archived on Zenodo at
 <https://doi.org/10.5281/zenodo.25792217>. Revision `v2.1.0` (initial three-seed
 500M suite) is available from `TheAndrewF/CrunchReLU-Paper` under tag
-`v2.1.0`, and revision `v2.2.0` (expanded seven-seed 500M suite) under tag
-`v2.2.0`; a new Zenodo version for `v2.2.0` has not yet been deposited.
+`v2.1.0`, revision `v2.2.0` (expanded seven-seed 500M suite) under tag
+`v2.2.0`, and revision `v2.2.1` (layout and reference-DOI revision) under tag
+`v2.2.1`; a new Zenodo version for `v2.2.0`/`v2.2.1` has not yet been deposited.
